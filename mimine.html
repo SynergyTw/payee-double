@@ -1,0 +1,1854 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#86ad5c">
+<meta name="robots" content="noindex,nofollow">
+<title>Thurins → Neyron</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800;900&family=Fraunces:wght@600;800&display=swap">
+<style>
+:root{--ink:#1e2944;--ink-2:#5b6479;--paper:#fffdf8;--lemon:#f2cf3b;--red:#c33a2f}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#2c2f36;overscroll-behavior:none}
+body{font-family:Figtree,system-ui,-apple-system,sans-serif;color:var(--ink);-webkit-text-size-adjust:100%}
+button{font-family:inherit;color:inherit}
+.jeu{position:fixed;top:0;left:0;right:0;bottom:0;overflow:hidden;background:#86ad5c;touch-action:none;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.jeu canvas{position:absolute;top:0;left:0;width:100%;height:100%;display:block}
+
+/* le tableau de bord */
+.hud{position:absolute;top:0;left:0;right:0;z-index:3;padding:calc(env(safe-area-inset-top,0px) + 10px) 12px 0;pointer-events:none;
+  opacity:0;transition:opacity .4s}
+.hud.vu{opacity:1}
+.hud .ligne{display:flex;align-items:center;gap:7px}
+.pilule{background:rgba(255,253,248,.93);border-radius:999px;padding:7px 12px;box-shadow:0 2px 10px rgba(20,24,40,.2);
+  font:700 13px/1 Figtree,sans-serif;color:var(--ink);display:flex;align-items:center;gap:7px;white-space:nowrap}
+.pilule.km{padding:6px 13px 6px 12px}
+.pilule.km b{font:900 22px/1 Figtree,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.vies{color:var(--red);font-size:16px;letter-spacing:1px}
+.cit{display:flex;align-items:center;gap:3px;font-variant-numeric:tabular-nums}
+.cit svg{width:17px;height:17px}
+.vide{flex:1}
+.rond{pointer-events:auto;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,253,248,.93);
+  box-shadow:0 2px 10px rgba(20,24,40,.2);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.rond svg{width:18px;height:18px}
+.trajet{margin-top:9px;display:flex;align-items:center;gap:8px;font:800 10.5px/1 Figtree,sans-serif;color:#fff;
+  text-shadow:0 1px 3px rgba(0,0,0,.55);letter-spacing:.06em;text-transform:uppercase}
+.trajet i{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.5);position:relative;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.trajet i em{position:absolute;top:0;left:0;bottom:0;width:0;border-radius:3px;background:#fff}
+.trajet u{position:absolute;top:50%;left:0;width:15px;height:15px;margin:-7.5px 0 0 -7.5px;border-radius:50%;
+  background:var(--lemon);border:2.5px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+
+/* les petites phrases */
+.bulle{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 86px);z-index:3;width:max-content;max-width:88%;
+  transform:translate(-50%,-6px);opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;
+  background:var(--paper);color:var(--ink);border-radius:16px;padding:10px 15px;text-align:center;
+  font:700 15px/1.3 Figtree,sans-serif;box-shadow:0 6px 22px rgba(20,24,40,.28)}
+.bulle.vue{opacity:1;transform:translate(-50%,0)}
+.bulle.choc{background:#fff0ec;color:#8f2a20}
+
+/* les écrans */
+.ecran{position:absolute;top:0;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:center;justify-content:center;
+  padding:24px 20px calc(env(safe-area-inset-bottom,0px) + 24px);background:rgba(18,22,36,.38)}
+.ecran[hidden]{display:none}
+.carte{width:100%;max-width:340px;background:var(--paper);border-radius:26px;padding:24px 22px 20px;text-align:center;
+  box-shadow:0 18px 50px rgba(10,14,30,.4);animation:monte .45s cubic-bezier(.2,.9,.3,1.15) both}
+@keyframes monte{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+.surtitre{font:800 11px/1 Figtree,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.carte h1{font:800 31px/1.05 Fraunces,Georgia,serif;letter-spacing:-.01em;margin-top:8px}
+.carte h1 .fl{color:var(--red);font-weight:600}
+.carte p{font:500 16px/1.4 Figtree,sans-serif;color:var(--ink-2);margin-top:10px}
+.carte p.dit{font-weight:700;color:var(--ink)}
+.carte .petit{font-size:13px;margin-top:12px}
+.carte .gros{font:900 46px/1 Figtree,sans-serif;letter-spacing:-.03em;color:var(--ink);margin-top:6px;font-variant-numeric:tabular-nums}
+.carte .gros small{font-size:22px;font-weight:800;letter-spacing:0}
+.btn{display:block;width:100%;margin-top:18px;border:0;border-radius:999px;padding:15px 20px;background:var(--ink);color:#fff;
+  font:800 17px/1 Figtree,sans-serif;cursor:pointer;box-shadow:0 4px 0 #0f1730}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #0f1730}
+.btn[disabled]{opacity:.5}
+.btn.clair{background:transparent;color:var(--ink);border:2px solid var(--ink);box-shadow:none;margin-top:10px;padding:13px 20px}
+.av{width:86px;height:86px;display:block;margin:0 auto}
+.retour{display:inline-block;margin-top:14px;font:700 14px/1 Figtree,sans-serif;color:var(--ink-2);text-decoration:none;padding:6px 4px}
+textarea.copie{width:100%;margin-top:10px;border:2px solid var(--line,#e4dac6);border-radius:12px;padding:10px;font:600 15px/1.35 Figtree,sans-serif;
+  color:var(--ink);background:#fff;resize:none;-webkit-user-select:text;user-select:text}
+.paysage{position:absolute;top:0;left:0;right:0;bottom:0;z-index:9;background:#1e2944;color:#fff;display:none;align-items:center;
+  justify-content:center;text-align:center;padding:30px;font:700 18px/1.4 Figtree,sans-serif}
+@media (orientation:landscape) and (max-height:500px){.paysage{display:flex}}
+@media (prefers-reduced-motion:reduce){.carte{animation:none}.bulle{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <clipPath id="clipAv"><circle cx="50" cy="50" r="50"/></clipPath>
+    <symbol id="citron" viewBox="0 0 120 120">
+      <path d="M18 64C23 64 25 46 42 40C53 36 67 36 78 40C95 46 97 64 102 64C97 64 95 82 78 88C67 92 53 92 42 88C25 82 23 64 18 64Z" fill="#f2cf3b" stroke="#c9a51e" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M38 54C45 47 54 45 62 45" fill="none" stroke="#fff6c8" stroke-width="4" stroke-linecap="round"/>
+      <path d="M66 39C70 28 81 22 92 24C88 34 78 40 66 39Z" fill="#6a9a42" stroke="#4f7a2f" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M68 38C75 33 82 29 90 26" fill="none" stroke="#4f7a2f" stroke-width="1.2"/>
+    </symbol>
+    <!-- Enzo, le secrétaire du comité (le même dessin que dans le site n°2) -->
+    <symbol id="av-enzo" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="50" fill="#d6dcf0"/>
+      <g clip-path="url(#clipAv)">
+        <path d="M10 104Q12 80 50 76Q88 80 90 104Z" fill="#f8f7f2"/>
+        <path d="M42 60L42 76Q50 81 58 76L58 60Z" fill="#e3b18c"/>
+        <path d="M39.5 76.5Q50 84 60.5 76.5" fill="none" stroke="#dedbd1" stroke-width="2"/>
+        <path d="M41.5 77Q50 89 58.5 77" fill="none" stroke="#d6a83a" stroke-width="1.3"/>
+        <ellipse cx="30.5" cy="47" rx="3.6" ry="5.2" fill="#e8b994"/>
+        <ellipse cx="69.5" cy="47" rx="3.6" ry="5.2" fill="#e8b994"/>
+        <ellipse cx="50" cy="46" rx="19.5" ry="22.5" fill="#f2caa7"/>
+        <path d="M30.8 47Q31.5 67 50 69.5Q68.5 67 69.2 47Q67 58 61 60.5Q50 64 39 60.5Q33 58 30.8 47Z" fill="#9b774f" opacity=".85"/>
+        <path d="M43 55.6Q50 53 57 55.6" fill="none" stroke="#9b774f" stroke-width="2.4" stroke-linecap="round" opacity=".8"/>
+        <path d="M44.5 58.6Q50 62 55.5 58.6" fill="none" stroke="#7a3f33" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M50 45Q53 51 49.5 52.5" fill="none" stroke="#d29b78" stroke-width="1.4" stroke-linecap="round"/>
+        <ellipse cx="42" cy="44" rx="2.1" ry="2.4" fill="#3b2d24"/>
+        <ellipse cx="58" cy="44" rx="2.1" ry="2.4" fill="#3b2d24"/>
+        <path d="M37.5 38.6Q42 36.6 46 38.1" fill="none" stroke="#7d5c3a" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M54 38.1Q58 36.6 62.5 38.6" fill="none" stroke="#7d5c3a" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M29 46Q25 32 32 25Q35 15 46 15Q51 9 58 14Q69 13 71 24Q76 33 71 46Q69 37 64 33Q63 36 60 35Q57 31 52 32Q53 27 48 29Q44 33 40 31Q40 35 36 34Q32 38 29 46Z" fill="#8b6943"/>
+        <path d="M37 20Q43 16 47 21M55 18Q61 16 64 21M32 29Q35 26 38 28" fill="none" stroke="#b08e60" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M47 15Q45 8 50 6Q48 11 52.5 14Z" fill="#8b6943"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="jeu" id="jeu">
+  <canvas id="route" aria-label="La route de Thurins à Neyron"></canvas>
+
+  <div class="hud" id="hud">
+    <div class="ligne">
+      <div class="pilule km"><b id="h-km">0,0</b>km</div>
+      <div class="vide"></div>
+      <div class="pilule"><span class="vies" id="h-vies">♥♥♥</span><span class="cit"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#citron" xlink:href="#citron"/></svg><b><span id="h-cit">0</span>/10</b></span></div>
+      <button class="rond" id="b-son" type="button" aria-label="Couper le son"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="i-son" d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="#1e2944"/><path id="i-ondes" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11" fill="none" stroke="#1e2944" stroke-width="2" stroke-linecap="round"/><path id="i-barre" d="M15.5 9.5l5 5M20.5 9.5l-5 5" fill="none" stroke="#c33a2f" stroke-width="2.2" stroke-linecap="round" style="display:none"/></svg></button>
+      <button class="rond" id="b-pause" type="button" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5.5" width="4" height="13" rx="1.4" fill="#1e2944"/><rect x="13.5" y="5.5" width="4" height="13" rx="1.4" fill="#1e2944"/></svg></button>
+    </div>
+    <div class="trajet"><span id="h-de">Thurins</span><i><em id="h-fait"></em><u id="h-mimine"></u></i><span id="h-vers">Neyron</span></div>
+  </div>
+
+  <div class="bulle" id="bulle" role="status" aria-live="polite"></div>
+
+  <div class="ecran" id="e-intro">
+    <div class="carte">
+      <div class="surtitre">Casier n°5 · samedi, on bosse</div>
+      <h1>Thurins <span class="fl">→</span> Neyron</h1>
+      <p>Le secrétaire attend à l’arrêt de bus.<br>Sa maman a pris la voiture.</p>
+      <p class="dit">Toi, t’as Mimine. Indépendante.</p>
+      <button class="btn" id="b-go" type="button" disabled>Démarrer Mimine</button>
+      <p class="petit">Glisse le doigt pour tourner. <span id="intro-record"></span></p>
+      <a class="retour" href="./">← Retour au vestiaire</a>
+    </div>
+  </div>
+
+  <div class="ecran" id="e-arrivee" hidden>
+    <div class="carte">
+      <svg class="av" viewBox="0 0 100 100" aria-hidden="true"><use href="#av-enzo" xlink:href="#av-enzo"/></svg>
+      <h1>Neyron.</h1>
+      <p>Le secrétaire monte.</p>
+      <p class="dit">« La prochaine fois, je viens en giga&nbsp;chad. »</p>
+      <button class="btn" id="b-repart" type="button">On repart</button>
+      <p class="petit">Le retour vers Thurins compte aussi.</p>
+    </div>
+  </div>
+
+  <div class="ecran" id="e-pause" hidden>
+    <div class="carte">
+      <h1>Pause</h1>
+      <p>Mimine attend, moteur allumé.</p>
+      <button class="btn" id="b-reprendre" type="button">Reprendre</button>
+    </div>
+  </div>
+
+  <div class="ecran" id="e-fin" hidden>
+    <div class="carte">
+      <div class="surtitre" id="f-titre">Mimine s’arrête là</div>
+      <div class="gros" id="f-km">0,0<small> km</small></div>
+      <p class="dit" id="f-verdict"></p>
+      <p class="petit" id="f-record"></p>
+      <button class="btn" id="b-rejouer" type="button">Rejouer</button>
+      <button class="btn clair" id="b-copier" type="button">Copier mon score</button>
+      <textarea class="copie" id="copie" rows="2" readonly hidden></textarea>
+      <a class="retour" href="./">← Retour au vestiaire</a>
+    </div>
+  </div>
+
+  <div class="paysage">Mets ton téléphone droit :<br>la route est verticale.</div>
+</div>
+
+<script>
+'use strict';
+(() => {
+  const $ = (s) => document.querySelector(s);
+  const params = new URLSearchParams(location.search);
+  const DEMO = params.has('demo');                                   // pilote automatique (essais, vidéo)
+  const RATER = new Set((params.get('rater') || '').split(',').filter(Boolean)); // en démo : chocs voulus
+  const reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const FIN = ' ';            // espace fine avant : ! ?
+  const NBS = ' ';
+  const virgule = (x) => x.toFixed(1).replace('.', ',');
+
+  /* ================= hasard reproductible ================= */
+  function graine(a) {
+    return function () {
+      a |= 0; a = a + 0x6D2B79F5 | 0;
+      let t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  function h01(i, s) {           // hasard fixe pour une case du décor
+    let x = (i | 0) ^ Math.imul((s | 0) + 0x632be5ab, 0x9e3779b1);
+    x = Math.imul(x ^ (x >>> 16), 0x85ebca6b);
+    x = Math.imul(x ^ (x >>> 13), 0xc2b2ae35);
+    x ^= x >>> 16;
+    return (x >>> 0) / 4294967296;
+  }
+  let rnd = graine(params.has('seed') ? Number(params.get('seed')) : (Math.random() * 1e9) | 0);
+
+  /* ================= le trajet ================= */
+  const W = 360;                 // largeur logique de l'écran
+  const KM = 1000;               // unités par kilomètre
+  const TRAJET = 38;             // Thurins → Neyron, environ 38 km
+  const ZONES = [
+    { id: 'monts', de: 0, a: 9, voies: 3, larg: 180, ampl: 40, densite: 1.18, trafic: 0.4 },
+    { id: 'descente', de: 9, a: 17, voies: 3, larg: 192, ampl: 26, densite: 1.0, trafic: 0.5 },
+    { id: 'lyon', de: 17, a: 29, voies: 4, larg: 228, ampl: 0, densite: 0.88, trafic: 0.28 },
+    { id: 'rhone', de: 29, a: 35, voies: 3, larg: 192, ampl: 14, densite: 1.08, trafic: 0.58 },
+    { id: 'neyron', de: 35, a: 38, voies: 3, larg: 180, ampl: 7, densite: 1.3, trafic: 0.42 },
+  ];
+  ZONES.forEach((z, i) => { z.i = i; });
+  const BORD = { monts: '#bba98a', descente: '#c3b69b', lyon: '#cfcac1', rhone: '#c6bba6', neyron: '#bfae8f' };
+  const TUNNEL = [24.4, 26.2];   // dans Lyon (km du trajet)
+
+  const legDe = (dkm) => Math.floor(dkm / TRAJET);
+  function posTrajet(dkm) {      // où l'on est entre Thurins (0) et Neyron (38), à l'aller comme au retour
+    const leg = Math.floor(dkm / TRAJET);
+    const r = dkm - leg * TRAJET;
+    return (leg & 1) ? TRAJET - r : r;
+  }
+  function zoneP(p) {
+    for (let i = 0; i < ZONES.length; i++) if (p < ZONES[i].a) return ZONES[i];
+    return ZONES[ZONES.length - 1];
+  }
+  const lisse = (u) => u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u);
+  function param(dkm, cle) {     // un réglage de la route, fondu aux frontières des zones
+    const p = posTrajet(dkm);
+    const z = zoneP(p);
+    const i = z.i;
+    if (i > 0 && p - z.de < 0.3) return ZONES[i - 1][cle] + (z[cle] - ZONES[i - 1][cle]) * lisse((p - z.de + 0.3) / 0.6);
+    if (i < ZONES.length - 1 && z.a - p < 0.3) return z[cle] + (ZONES[i + 1][cle] - z[cle]) * lisse((p - z.a + 0.3) / 0.6);
+    return z[cle];
+  }
+  function centre(w) {           // le milieu de la route à la position w : elle serpente dans les monts
+    const A = param(w / KM, 'ampl');
+    if (A < 0.05) return W / 2;
+    return W / 2 + A * (0.62 * Math.sin(w * 0.004488) + 0.38 * Math.sin(w * 0.0026738 + 1.7));
+  }
+  const largeur = (w) => param(w / KM, 'larg');
+  const vitesseBase = (dkm) => Math.min(300 + 8.6 * dkm, 860);
+  function dansTunnel(w) {
+    const dkm = w / KM, p = posTrajet(dkm);
+    return p > TUNNEL[0] && p < TUNNEL[1];
+  }
+  function wDe(leg, p) { return (leg * TRAJET + ((leg & 1) ? TRAJET - p : p)) * KM; }
+
+  // les rendez-vous fixes de chaque trajet (panneaux, Gérard, Part-Dieu, l'arrêt de bus)
+  const cacheEv = new Map();
+  function evenements(leg) {
+    if (leg < 0) return [];
+    if (cacheEv.has(leg)) return cacheEv.get(leg);
+    const aller = !(leg & 1);
+    const e = [];
+    const ev = (p, type, extra) => e.push(Object.assign({ w: wDe(leg, p), type, fait: false }, extra));
+    if (aller) {
+      ev(0.12, 'agglo', { nom: 'THURINS', barre: true });
+      ev(0.34, 'direction', { nom: 'Neyron', km: '38' });
+      ev(12.4, 'gerard');
+      ev(17.05, 'agglo', { nom: 'LYON' });
+      ev(21.3, 'partdieu');
+      ev(37.15, 'agglo', { nom: 'NEYRON', poisson: true });
+      if (leg === 0) ev(38, 'arret');
+    } else {
+      ev(37.75, 'agglo', { nom: 'NEYRON', barre: true, poisson: true });
+      ev(28.95, 'agglo', { nom: 'LYON' });
+      ev(19.6, 'partdieu');
+      ev(13.2, 'gerard');
+      ev(0.75, 'agglo', { nom: 'THURINS' });
+    }
+    e.sort((a, b) => a.w - b.w);
+    cacheEv.set(leg, e);
+    return e;
+  }
+
+  /* ================= l'écran ================= */
+  const jeu = $('#jeu');
+  const cv = $('#route');
+  const ctx = cv.getContext('2d');
+  let cssW = 390, cssH = 760, dpr = 2, k = 2, H = 700, carY = 490;
+  let nuit = null, nctx = null;  // calque du tunnel
+
+  function mesurer() {
+    const r = jeu.getBoundingClientRect();
+    cssW = Math.max(240, r.width); cssH = Math.max(320, r.height);
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    k = cssW / W * dpr;
+    H = cssH / cssW * W;
+    carY = Math.round(H * 0.7);
+    cv.width = Math.round(cssW * dpr); cv.height = Math.round(cssH * dpr);
+    if (nuit) { nuit.width = cv.width; nuit.height = cv.height; }
+  }
+
+  /* ================= les dessins ================= */
+  const S = {};                  // nom → { img, w, h }
+  let kSprites = 0;
+  function teinte(hex, f) {      // f > 0 : plus clair ; f < 0 : plus sombre
+    const n = parseInt(hex.slice(1), 16);
+    let r = n >> 16, g = (n >> 8) & 255, b = n & 255;
+    if (f >= 0) { r += (255 - r) * f; g += (255 - g) * f; b += (255 - b) * f; } else { r *= 1 + f; g *= 1 + f; b *= 1 + f; }
+    return '#' + ((1 << 24) | (Math.round(r) << 16) | (Math.round(g) << 8) | Math.round(b)).toString(16).slice(1);
+  }
+  function chargerSvg(svg, wPx, hPx) {
+    return new Promise((res) => {
+      const img = new Image();
+      img.onload = () => res(img);
+      img.onerror = () => res(null);
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.replace('<svg ', '<svg width="' + wPx + '" height="' + hPx + '" '));
+    });
+  }
+  async function sprite(nom, svg, w, h) {
+    const c = document.createElement('canvas');
+    c.width = Math.max(1, Math.ceil(w * k)); c.height = Math.max(1, Math.ceil(h * k));
+    const img = await chargerSvg(svg, c.width, c.height);
+    if (img) c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    S[nom] = { img: c, w, h };
+  }
+  function spriteCanvas(nom, w, h, dessin) {
+    const c = document.createElement('canvas');
+    c.width = Math.max(1, Math.ceil(w * k)); c.height = Math.max(1, Math.ceil(h * k));
+    const g = c.getContext('2d');
+    g.scale(k, k);
+    dessin(g);
+    S[nom] = { img: c, w, h };
+  }
+  const NS = 'xmlns="http://www.w3.org/2000/svg"';
+
+  // Une voiture vue du dessus, l'avant en haut (la lumière vient d'en haut à gauche)
+  function svgBerline(c) {
+    const s = teinte(c, -0.22), l = teinte(c, 0.32), t = teinte(c, -0.08), v = '#27323f';
+    return `<svg ${NS} viewBox="0 0 46 80">
+      <rect x="1" y="12" width="7" height="14" rx="2.5" fill="#1b1c20"/><rect x="38" y="12" width="7" height="14" rx="2.5" fill="#1b1c20"/>
+      <rect x="1" y="55" width="7" height="14" rx="2.5" fill="#1b1c20"/><rect x="38" y="55" width="7" height="14" rx="2.5" fill="#1b1c20"/>
+      <path d="M10 3Q23 0 36 3Q42 5 42 14L42 68Q42 77 34 78L12 78Q4 77 4 68L4 14Q4 5 10 3Z" fill="${c}"/>
+      <path d="M34 4Q42 5 42 14L42 68Q42 77 34 78L36.5 75.5Q39.6 73.5 39.6 67L39.6 15Q39.6 7.5 34 4Z" fill="${s}"/>
+      <path d="M12 7Q23 4.6 34 7L33 9.2Q23 7.2 13 9.2Z" fill="${l}" opacity=".85"/>
+      <path d="M8 27L10.5 18.5Q23 15.6 35.5 18.5L38 27Q23 24.4 8 27Z" fill="${v}"/>
+      <path d="M12.5 19.6Q17 18.3 21.5 18.1L14.5 24.6Z" fill="#fff" opacity=".22"/>
+      <rect x="9" y="27" width="28" height="24" rx="4" fill="${t}"/>
+      <path d="M11 29L20 29L13 37Z" fill="#fff" opacity=".13"/>
+      <path d="M6.6 28L8.8 28L8.8 50L6.6 49Z" fill="${v}"/><path d="M37.2 28L39.4 28L39.4 49L37.2 50Z" fill="${v}"/>
+      <path d="M9.5 51.5L36.5 51.5L35 57.5Q23 59 11 57.5Z" fill="${v}"/>
+      <path d="M11 61Q23 62.6 35 61" stroke="${s}" stroke-width="1" fill="none" opacity=".7"/>
+      <ellipse cx="3" cy="22" rx="2.6" ry="2" fill="${c}"/><ellipse cx="43" cy="22" rx="2.6" ry="2" fill="${s}"/>
+      <path d="M8 5.6Q11 3.8 14 4.2L13 6.9Q10 7.1 8.4 7.7Z" fill="#fff7dc"/><path d="M38 5.6Q35 3.8 32 4.2L33 6.9Q36 7.1 37.6 7.7Z" fill="#fff7dc"/>
+      <rect x="6" y="74.6" width="8" height="2.6" rx="1.2" fill="#d23a2e"/><rect x="32" y="74.6" width="8" height="2.6" rx="1.2" fill="#d23a2e"/>
+    </svg>`;
+  }
+  // Mimine : sa Peugeot 208 grise… avec un côté chat (Mimine, c'est un nom de chat) : oreilles sur le toit,
+  // phares en yeux de chat, truffe, moustaches. La queue, elle, est dessinée à part pour qu'elle bouge.
+  function svgMimine(c) {
+    const s = teinte(c, -0.24), l = teinte(c, 0.38), t = teinte(c, -0.06), v = '#26303c', o = teinte(c, -0.38);
+    return `<svg ${NS} viewBox="-8 -6 62 82">
+      <g stroke="#3a3326" stroke-width=".65" stroke-linecap="round" opacity=".85">
+        <path d="M14 6.6L-6 2.4M14 7.6L-7 7.4M14 8.6L-6 12.4M32 6.6L52 2.4M32 7.6L53 7.4M32 8.6L52 12.4"/>
+      </g>
+      <rect x="1.5" y="10" width="7" height="13" rx="2.5" fill="#1b1c20"/><rect x="37.5" y="10" width="7" height="13" rx="2.5" fill="#1b1c20"/>
+      <rect x="1.5" y="50" width="7" height="13" rx="2.5" fill="#1b1c20"/><rect x="37.5" y="50" width="7" height="13" rx="2.5" fill="#1b1c20"/>
+      <path d="M11 2.6Q23 0.2 35 2.6Q42 4.4 42 13L42 62Q42 70 35 70.6L11 70.6Q4 70 4 62L4 13Q4 4.4 11 2.6Z" fill="${c}"/>
+      <path d="M35 3.4Q42 4.6 42 13L42 62Q42 70 35 70.6L37.4 68.4Q39.6 66.4 39.6 61L39.6 14Q39.6 6.6 35 3.4Z" fill="${s}"/>
+      <path d="M12.5 6Q23 4 33.5 6L32.6 8.2Q23 6.6 13.4 8.2Z" fill="${l}" opacity=".9"/>
+      <path d="M7.6 21.5L10 13.8Q23 11 36 13.8L38.4 21.5Q23 19 7.6 21.5Z" fill="${v}"/>
+      <path d="M12 15Q16.5 13.8 21 13.6L13.8 19.6Z" fill="#fff" opacity=".24"/>
+      <rect x="8.6" y="21.4" width="28.8" height="35" rx="5" fill="${t}"/>
+      <path d="M11 24L21 24L13 33Z" fill="#fff" opacity=".14"/>
+      <path d="M6.4 22.6L8.5 22.6L8.5 55L6.4 54Z" fill="${v}"/><path d="M37.5 22.6L39.6 22.6L39.6 54L37.5 55Z" fill="${v}"/>
+      <path d="M8.8 56.4L37.2 56.4L36 63.2Q23 64.8 10 63.2Z" fill="${v}"/>
+      <path d="M12 58Q16 57.4 20 57.4L13 62Z" fill="#fff" opacity=".16"/>
+      <ellipse cx="3" cy="18" rx="2.6" ry="2" fill="${c}"/><ellipse cx="43" cy="18" rx="2.6" ry="2" fill="${s}"/>
+      <!-- les phares : des yeux de chat -->
+      <path d="M7.6 5.6Q11 2.4 15 4.4Q11.6 7.6 7.6 5.6Z" fill="#fff7dc" stroke="${o}" stroke-width=".5"/>
+      <path d="M38.4 5.6Q35 2.4 31 4.4Q34.4 7.6 38.4 5.6Z" fill="#fff7dc" stroke="${o}" stroke-width=".5"/>
+      <ellipse cx="11.4" cy="5" rx=".55" ry="1.7" fill="#2a2414"/><ellipse cx="34.6" cy="5" rx=".55" ry="1.7" fill="#2a2414"/>
+      <path d="M8.6 7.2L9.6 12.6M37.4 7.2L36.4 12.6" stroke="#fffbe8" stroke-width="1.2" stroke-linecap="round"/>
+      <!-- la truffe et la bouche -->
+      <path d="M21.4 3.6L24.6 3.6L23 5.5Z" fill="#f08f9a"/>
+      <path d="M20.8 6.3Q21.9 7.6 23 6.3Q24.1 7.6 25.2 6.3" stroke="${o}" stroke-width=".6" fill="none" stroke-linecap="round"/>
+      <!-- les oreilles, sur le toit (avec leur ombre, pour qu'elles se dressent) -->
+      <path d="M11.8 32.8L13.4 20.6L21.8 28.6Z" fill="#000" opacity=".22"/><path d="M37 32.8L35.6 20.6L27.2 28.6Z" fill="#000" opacity=".22"/>
+      <path d="M10.4 31.5L11.8 19L20.4 27.2Z" fill="${c}" stroke="${o}" stroke-width=".8" stroke-linejoin="round"/>
+      <path d="M12.6 28.6L13.2 22.6L17.8 26.8Z" fill="#f4a7b9"/>
+      <path d="M35.6 31.5L34.2 19L25.6 27.2Z" fill="${s}" stroke="${o}" stroke-width=".8" stroke-linejoin="round"/>
+      <path d="M33.4 28.6L32.8 22.6L28.2 26.8Z" fill="#f4a7b9"/>
+      <rect x="7" y="66.4" width="32" height="3.4" rx="1.6" fill="#1d2026"/>
+      <path d="M8.4 66.8v2.6M10.3 66.8v2.6M12.2 66.8v2.6M33.8 66.8v2.6M35.7 66.8v2.6M37.6 66.8v2.6" stroke="#e8452f" stroke-width="1" stroke-linecap="round"/>
+    </svg>`;
+  }
+  const svgTracteur = `<svg ${NS} viewBox="0 0 58 90">
+      <rect x="1" y="49" width="14" height="35" rx="4.5" fill="#222328"/><rect x="43" y="49" width="14" height="35" rx="4.5" fill="#222328"/>
+      <path d="M2 53h12M2 57h12M2 61h12M2 65h12M2 69h12M2 73h12M2 77h12M2 81h12M44 53h12M44 57h12M44 61h12M44 65h12M44 69h12M44 73h12M44 77h12M44 81h12" stroke="#3b3d45" stroke-width="1.7"/>
+      <rect x="8.5" y="7" width="8.5" height="16" rx="3" fill="#222328"/><rect x="41" y="7" width="8.5" height="16" rx="3" fill="#222328"/>
+      <rect x="15" y="12" width="28" height="5" rx="2" fill="#4a4d55"/>
+      <rect x="19.5" y="1" width="19" height="6.5" rx="2" fill="#5d616b"/>
+      <path d="M19.5 4L38.5 4Q42 4 42 8L42 52L16 52L16 8Q16 4 19.5 4Z" fill="#c8432b"/>
+      <path d="M37 5Q42 4.2 42 9L42 52L39 52L39 9Z" fill="#9b3120"/>
+      <path d="M19 7.5h20" stroke="#e57c63" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M20 4.8h18" stroke="#2a2c31" stroke-width="1.1"/>
+      <path d="M21 26h16M21 30h16M21 34h16" stroke="#a8361f" stroke-width="1" opacity=".7"/>
+      <circle cx="34.5" cy="17" r="3.4" fill="#26282d"/><circle cx="33.6" cy="16.1" r="1.3" fill="#777b84"/>
+      <path d="M0.5 51Q0.5 46 6 46L16 46L16 52L6 52Q3 52 3 55L3 60L0.5 60Z" fill="#c8432b"/>
+      <path d="M57.5 51Q57.5 46 52 46L42 46L42 52L52 52Q55 52 55 55L55 60L57.5 60Z" fill="#9b3120"/>
+      <rect x="12" y="45" width="34" height="31" rx="4.5" fill="#f1ede3"/>
+      <path d="M41.5 46Q46 46 46 50.5L46 71.5Q46 76 41.5 76Z" fill="#d5cfc0"/>
+      <rect x="15" y="48" width="27" height="3" rx="1.5" fill="#fff" opacity=".7"/>
+      <rect x="25" y="81" width="8" height="7" rx="1.6" fill="#4a4d55"/>
+    </svg>`;
+  // La voiturette de Gérard, décapotée : on voit son chapeau d'en haut
+  const svgGerard = `<svg ${NS} viewBox="0 0 40 58">
+      <rect x="1.5" y="8" width="6" height="11" rx="2.2" fill="#1b1c20"/><rect x="32.5" y="8" width="6" height="11" rx="2.2" fill="#1b1c20"/>
+      <rect x="1.5" y="40" width="6" height="11" rx="2.2" fill="#1b1c20"/><rect x="32.5" y="40" width="6" height="11" rx="2.2" fill="#1b1c20"/>
+      <path d="M9 3.5Q20 1 31 3.5Q36 4.8 36 11L36 50Q36 56 30 56L10 56Q4 56 4 50L4 11Q4 4.8 9 3.5Z" fill="#e8ddc4"/>
+      <path d="M31 4.2Q36 5 36 11L36 50Q36 56 30 56L32.4 53.4Q34 51.6 34 49L34 11.5Q34 6.6 31 4.2Z" fill="#c9bb9b"/>
+      <path d="M8 17L10 10.5Q20 8.2 30 10.5L32 17Q20 15 8 17Z" fill="#2d3a48"/>
+      <path d="M12 11.5Q15.5 10.5 19 10.4L13.4 15.4Z" fill="#fff" opacity=".25"/>
+      <rect x="8" y="17.5" width="24" height="27" rx="4" fill="#5a4a3a"/>
+      <ellipse cx="20" cy="33" rx="10.5" ry="6.4" fill="#a8855a"/>
+      <ellipse cx="20" cy="29.5" rx="9" ry="8.4" fill="#3a3a46"/>
+      <ellipse cx="20" cy="29" rx="6" ry="5.6" fill="#2c2c36"/>
+      <path d="M14.2 29.4Q20 24.2 25.8 29.4" stroke="#5e4a30" stroke-width="1.5" fill="none"/>
+      <path d="M16.5 25.6Q19 24.4 21.5 24.6" stroke="#55556a" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+      <circle cx="20" cy="50" r="4.4" fill="#fff" stroke="#c33a2f" stroke-width="1.5"/>
+      <text x="20" y="51.9" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="5.2" text-anchor="middle" fill="#1e2944">30</text>
+    </svg>`;
+  const svgBus = `<svg ${NS} viewBox="0 0 54 160">
+      <rect x="3" y="2" width="48" height="156" rx="7" fill="#eceae4"/>
+      <path d="M45 3Q51 4 51 10L51 151Q51 157 45 157L47.5 154Q49 152 49 149L49 11Q49 6 45 3Z" fill="#cdcac1"/>
+      <rect x="3" y="2" width="48" height="156" rx="7" fill="none" stroke="#c33a2f" stroke-width="2.2"/>
+      <path d="M6 13L8 5Q27 2 46 5L48 13Q27 10.6 6 13Z" fill="#27323f"/>
+      <rect x="14" y="30" width="26" height="16" rx="2.5" fill="#d9d7d0"/><path d="M16 34h22M16 38h22M16 42h22" stroke="#b9b6ad" stroke-width="1.2"/>
+      <rect x="18" y="64" width="18" height="11" rx="2" fill="#c7d3da"/><rect x="18" y="98" width="18" height="11" rx="2" fill="#c7d3da"/>
+      <rect x="12" y="128" width="30" height="22" rx="3" fill="#d4d1c9"/><path d="M15 132h24M15 136h24M15 140h24M15 144h24" stroke="#aeaaa0" stroke-width="1.1"/>
+      <rect x="0" y="12" width="4" height="6" rx="1.5" fill="#3a3d45"/><rect x="50" y="12" width="4" height="6" rx="1.5" fill="#3a3d45"/>
+    </svg>`;
+  const svgPlot = `<svg ${NS} viewBox="0 0 22 22">
+      <rect x="2.5" y="2.5" width="17" height="17" rx="3" fill="#2f3036" transform="rotate(8 11 11)"/>
+      <circle cx="11" cy="11" r="7.4" fill="#f07a24"/><circle cx="11" cy="11" r="5.2" fill="#fff4e6"/><circle cx="11" cy="11" r="3.8" fill="#f07a24"/>
+      <circle cx="10.2" cy="10.2" r="1.5" fill="#ffb97c"/>
+    </svg>`;
+  const svgBarriere = `<svg ${NS} viewBox="0 0 66 16">
+      <rect x="3" y="11" width="6" height="4" rx="1" fill="#3a3c43"/><rect x="57" y="11" width="6" height="4" rx="1" fill="#3a3c43"/>
+      <rect x="1" y="3" width="64" height="9" rx="2" fill="#fff"/>
+      <path d="M5 3l-4 6v-6zM15 3l-9 9h6l9-9zM27 3l-9 9h6l9-9zM39 3l-9 9h6l9-9zM51 3l-9 9h6l9-9zM63 3l-9 9h6l9-9z" fill="#d23a2e"/>
+      <rect x="1" y="3" width="64" height="9" rx="2" fill="none" stroke="#9e2c22" stroke-width="1"/>
+    </svg>`;
+  const svgNid = `<svg ${NS} viewBox="0 0 36 26">
+      <path d="M5 13Q3 6 11 4Q18 1 25 4Q33 6 32 13Q33 21 24 22Q17 25 10 22Q4 20 5 13Z" fill="#7a7c82"/>
+      <path d="M7 13Q6 7.5 12 6Q18 3.6 24 6Q30 8 29.5 13Q30 19 23 20Q17 22.4 11 20Q6.5 18.5 7 13Z" fill="#2b2c31"/>
+      <path d="M10 10Q14 8 18 9" stroke="#45474e" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      <path d="M32 12l3-2M31 17l4 1.5M4 9l-3-2M24 23l2 3" stroke="#45474e" stroke-width="1.1" stroke-linecap="round"/>
+    </svg>`;
+  const svgCitron = `<svg ${NS} viewBox="0 0 120 120"><g transform="rotate(-24 60 60)">
+      <path d="M18 64C23 64 25 46 42 40C53 36 67 36 78 40C95 46 97 64 102 64C97 64 95 82 78 88C67 92 53 92 42 88C25 82 23 64 18 64Z" fill="#f2cf3b" stroke="#c9a51e" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M38 54C45 47 54 45 62 45" fill="none" stroke="#fff6c8" stroke-width="5" stroke-linecap="round"/>
+      <path d="M66 39C70 28 81 22 92 24C88 34 78 40 66 39Z" fill="#6a9a42" stroke="#4f7a2f" stroke-width="1.8" stroke-linejoin="round"/>
+    </g></svg>`;
+  const svgBotte = `<svg ${NS} viewBox="0 0 30 30">
+      <circle cx="15" cy="15" r="13.5" fill="#d7b25a"/><circle cx="15" cy="15" r="13.5" fill="none" stroke="#b48f3e" stroke-width="1.2"/>
+      <path d="M15 15m-9 0a9 9 0 1 1 18 0a9 9 0 1 1-18 0M15 15m-5 0a5 5 0 1 1 10 0a5 5 0 1 1-10 0" fill="none" stroke="#c09a48" stroke-width="1.3"/>
+      <path d="M7 9Q11 5 16 5" stroke="#ecd38c" stroke-width="2" fill="none" stroke-linecap="round"/>
+    </svg>`;
+  function svgMaison(toit, var2) {
+    const c = toit, s = teinte(c, -0.2), l = teinte(c, 0.16), r = teinte(c, -0.38);
+    return `<svg ${NS} viewBox="0 0 64 52">
+      <rect x="2" y="2" width="60" height="48" rx="1.5" fill="${s}"/>
+      <path d="M2 2H62L49 26H15Z" fill="${l}"/><path d="M2 50H62L49 26H15Z" fill="${s}"/>
+      <path d="M2 2L15 26L2 50Z" fill="${c}"/><path d="M62 2L49 26L62 50Z" fill="${r}"/>
+      <path d="M15 26H49" stroke="${r}" stroke-width="1.8"/>
+      <path d="M8 8H56M11 14H53M14 20H50M14 32H50M11 38H53M8 44H56" stroke="${r}" stroke-width=".6" opacity=".35"/>
+      ${var2 ? '<rect x="40" y="8" width="7" height="8" rx="1" fill="#a39d95"/><rect x="41" y="9" width="5" height="2.6" fill="#3d3b39"/>' : '<rect x="18" y="34" width="7" height="8" rx="1" fill="#a39d95"/><rect x="19" y="35" width="5" height="2.6" fill="#3d3b39"/>'}
+    </svg>`;
+  }
+  function svgArbre(n, pal, taille) {          // une couronne d'arbre (platane ou autre), vue du dessus
+    const r = graine(n * 7919 + 13);
+    const t = taille / 2;
+    let s = `<svg ${NS} viewBox="0 0 ${taille} ${taille}">`;
+    for (let i = 0; i < 9; i++) {
+      const a = i / 9 * Math.PI * 2 + r() * 0.5, d = t * (0.38 + r() * 0.18);
+      s += `<circle cx="${(t + Math.cos(a) * d).toFixed(1)}" cy="${(t + Math.sin(a) * d).toFixed(1)}" r="${(t * (0.34 + r() * 0.12)).toFixed(1)}" fill="${pal[0]}"/>`;
+    }
+    s += `<circle cx="${t}" cy="${t}" r="${(t * 0.62).toFixed(1)}" fill="${pal[0]}"/>`;
+    for (let i = 0; i < 8; i++) {
+      const a = r() * Math.PI * 2, d = t * r() * 0.45;
+      s += `<circle cx="${(t + Math.cos(a) * d - t * 0.08).toFixed(1)}" cy="${(t + Math.sin(a) * d - t * 0.08).toFixed(1)}" r="${(t * (0.22 + r() * 0.12)).toFixed(1)}" fill="${pal[1]}"/>`;
+    }
+    for (let i = 0; i < 7; i++) {
+      const a = Math.PI * 1.25 + (r() - 0.5) * 1.6, d = t * (0.15 + r() * 0.35);
+      s += `<circle cx="${(t + Math.cos(a) * d).toFixed(1)}" cy="${(t + Math.sin(a) * d).toFixed(1)}" r="${(t * (0.1 + r() * 0.09)).toFixed(1)}" fill="${pal[2]}"/>`;
+    }
+    for (let i = 0; i < 5; i++) {
+      const a = Math.PI * 1.25 + (r() - 0.5) * 1.3, d = t * (0.2 + r() * 0.3);
+      s += `<circle cx="${(t + Math.cos(a) * d).toFixed(1)}" cy="${(t + Math.sin(a) * d).toFixed(1)}" r="${(t * (0.04 + r() * 0.04)).toFixed(1)}" fill="${pal[3]}"/>`;
+    }
+    return s + '</svg>';
+  }
+  function svgToitPlat(n) {                     // un toit d'immeuble lyonnais
+    const r = graine(n * 104729 + 7);
+    const fond = ['#b3ada2', '#c2b9a8', '#a69d90', '#bdb6ab'][n % 4];
+    let s = `<svg ${NS} viewBox="0 0 70 96"><rect x="1" y="1" width="68" height="94" rx="1.5" fill="${teinte(fond, -0.16)}"/>
+      <rect x="4" y="4" width="62" height="88" fill="${fond}"/>`;
+    for (let i = 0; i < 3 + (n % 3); i++) {
+      const x = 8 + r() * 42, y = 8 + r() * 70, w = 9 + r() * 8, h = 7 + r() * 6;
+      s += `<rect x="${(x + 1.5).toFixed(1)}" y="${(y + 2).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" fill="#000" opacity=".12"/>
+        <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="1" fill="#dedbd4"/>
+        <circle cx="${(x + w / 2).toFixed(1)}" cy="${(y + h / 2).toFixed(1)}" r="${(Math.min(w, h) * 0.3).toFixed(1)}" fill="#b5b1a8"/>`;
+    }
+    if (n % 2) s += `<rect x="40" y="62" width="18" height="12" rx="1" fill="#8fb2c4"/><path d="M40 62L58 74" stroke="#cfe3ec" stroke-width="1.2" opacity=".7"/>`;
+    s += `<path d="M10 30Q22 33 30 28" stroke="#9c958a" stroke-width="2" opacity=".3" fill="none"/>`;
+    return s + '</svg>';
+  }
+  // le berger américain du site n°2 (la vedette promise), en petit, la tête à la fenêtre et la langue dehors
+  const svgChien = `<svg ${NS} viewBox="16 6 68 76">
+      <defs><clipPath id="tb"><path d="M50 22C67 22 76 33 76 48C76 63 69 74 50 78C31 74 24 63 24 48C24 33 33 22 50 22Z"/></clipPath></defs>
+      <path d="M27 40L22 15Q22 10 27 12L45 27Z" fill="#9aa3b0"/>
+      <path d="M22 15Q22 10 27 12L33 17Q27 23 19 22Z" fill="#2b2f38"/>
+      <path d="M73 40L78 15Q78 10 73 12L55 27Z" fill="#2b2f38"/>
+      <path d="M78 15Q78 10 73 12L67 17Q73 23 81 22Z" fill="#5d6573"/>
+      <path d="M50 22C67 22 76 33 76 48C76 63 69 74 50 78C31 74 24 63 24 48C24 33 33 22 50 22Z" fill="#9aa3b0"/>
+      <g clip-path="url(#tb)">
+        <path d="M50 20C62 20 80 26 78 44C76 52 68 50 62 47C57 44 55 36 50 34Z" fill="#2b2f38"/>
+        <ellipse cx="33" cy="30" rx="6" ry="4" fill="#5d6573"/>
+        <ellipse cx="29" cy="52" rx="4" ry="5" fill="#2b2f38"/>
+        <ellipse cx="72" cy="58" rx="3" ry="4" fill="#5d6573"/>
+        <circle cx="40" cy="24" r="2.4" fill="#2b2f38"/>
+      </g>
+      <ellipse cx="35" cy="61" rx="8" ry="6.5" fill="#b86a35"/>
+      <ellipse cx="65" cy="61" rx="8" ry="6.5" fill="#b86a35"/>
+      <path d="M48 26Q50 24 52 26L54.5 46Q62.5 50 63.5 61Q63.5 74 50 76Q36.5 74 36.5 61Q37.5 50 45.5 46Z" fill="#f7f3ea"/>
+      <ellipse cx="38.5" cy="37.5" rx="3.6" ry="2.5" fill="#b86a35"/>
+      <ellipse cx="61.5" cy="37.5" rx="3.6" ry="2.5" fill="#b86a35"/>
+      <circle cx="39.5" cy="45" r="3.8" fill="#6fb3d9"/><circle cx="39.5" cy="45" r="1.8" fill="#1f2a36"/><circle cx="40.8" cy="43.8" r="1.2" fill="#fff"/>
+      <circle cx="60.5" cy="45" r="3.8" fill="#5a3418"/><circle cx="60.5" cy="45" r="1.8" fill="#21130a"/><circle cx="61.8" cy="43.8" r="1.2" fill="#fff"/>
+      <path d="M46 66Q47 77 51.5 76.5Q55.5 76 54 66Z" fill="#e98a94"/><path d="M50 67.5V73.5" stroke="#c9677a" stroke-width="1"/>
+      <path d="M44 56Q50 53 56 56Q56 61 50 62.5Q44 61 44 56Z" fill="#1d1f25"/>
+      <path d="M46.8 56Q48.6 55 50.6 55.4" stroke="#fff" stroke-opacity=".45" stroke-width="1.1" stroke-linecap="round" fill="none"/>
+      <path d="M50 62.5V66M50 66Q46.5 69.5 42.5 67M50 66Q53.5 69.5 57.5 67" stroke="#1d1f25" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      <path d="M50 22C67 22 76 33 76 48C76 63 69 74 50 78C31 74 24 63 24 48C24 33 33 22 50 22Z" fill="none" stroke="#3a3f4a" stroke-width="1.4" opacity=".55"/>
+    </svg>`;
+  const svgPeniche = `<svg ${NS} viewBox="0 0 22 92">
+      <path d="M11 1Q21 8 21 20L21 84Q21 90 15 91L7 91Q1 90 1 84L1 20Q1 8 11 1Z" fill="#3c3f47"/>
+      <rect x="4" y="22" width="14" height="44" rx="2" fill="#6e5a43"/><path d="M4 33h14M4 44h14M4 55h14" stroke="#5a4835" stroke-width="1"/>
+      <rect x="4.5" y="70" width="13" height="14" rx="2" fill="#efe9dc"/><rect x="6.5" y="72" width="9" height="4" fill="#5b7487"/>
+      <rect x="8" y="86" width="6" height="3" fill="#c33a2f"/>
+    </svg>`;
+
+  // les panneaux, dessinés avec la police du site
+  function panneauAgglo(g, nom, barre, poisson) {
+    g.font = '900 11px Figtree, Arial, sans-serif';
+    const tw = g.measureText(nom).width;
+    const largeurP = Math.max(54, tw + (poisson ? 30 : 16));
+    const x0 = (90 - largeurP) / 2;
+    g.fillStyle = 'rgba(0,0,0,.18)'; g.fillRect(x0 + 3, 33, largeurP - 2, 5);
+    g.fillStyle = '#6b6e76'; g.fillRect(x0 + 8, 22, 2.4, 14); g.fillRect(x0 + largeurP - 10, 22, 2.4, 14);
+    g.fillStyle = '#fff'; arrondi(g, x0, 4, largeurP, 21, 3); g.fill();
+    g.lineWidth = 2.4; g.strokeStyle = '#c33a2f'; arrondi(g, x0 + 1.6, 5.6, largeurP - 3.2, 17.8, 2); g.stroke();
+    g.fillStyle = '#1a1a1e'; g.textBaseline = 'middle'; g.textAlign = 'center';
+    const cx = 45 - (poisson ? 7 : 0);
+    g.fillText(nom, cx, 15.2);
+    if (poisson) {                      // « Neyron, on dirait un nom de poisson »
+      const px = cx + tw / 2 + 11;
+      g.fillStyle = '#e08a3c';
+      g.beginPath(); g.ellipse(px, 14.5, 6.2, 3.6, 0, 0, Math.PI * 2); g.fill();
+      g.beginPath(); g.moveTo(px - 5, 14.5); g.lineTo(px - 10, 10.8); g.lineTo(px - 10, 18.2); g.closePath(); g.fill();
+      g.fillStyle = '#fff'; g.beginPath(); g.arc(px + 3, 13.6, 1.3, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#1a1a1e'; g.beginPath(); g.arc(px + 3.3, 13.6, 0.6, 0, Math.PI * 2); g.fill();
+    }
+    if (barre) {
+      g.strokeStyle = '#c33a2f'; g.lineWidth = 2.6; g.lineCap = 'round';
+      g.beginPath(); g.moveTo(x0 + 4, 21.5); g.lineTo(x0 + largeurP - 4, 7.5); g.stroke();
+    }
+  }
+  function arrondi(g, x, y, w, h, r) {
+    g.beginPath(); g.moveTo(x + r, y); g.lineTo(x + w - r, y); g.quadraticCurveTo(x + w, y, x + w, y + r);
+    g.lineTo(x + w, y + h - r); g.quadraticCurveTo(x + w, y + h, x + w - r, y + h); g.lineTo(x + r, y + h);
+    g.quadraticCurveTo(x, y + h, x, y + h - r); g.lineTo(x, y + r); g.quadraticCurveTo(x, y, x + r, y); g.closePath();
+  }
+
+  async function preparerDessins(couleurMimine) {
+    const t = [];
+    t.push(sprite('mimine', svgMimine(couleurMimine), 62, 82));
+    ['#3f6fb5', '#c33a2f', '#eeebe4', '#3f8f8a', '#4f8a5b', '#2f3440', '#d9a441', '#7a4b8c'].forEach((c, i) => t.push(sprite('voiture' + i, svgBerline(c), 46, 80)));
+    t.push(sprite('tracteur', svgTracteur, 58, 90));
+    t.push(sprite('gerard', svgGerard, 40, 58));
+    t.push(sprite('bus', svgBus, 54, 160));
+    t.push(sprite('plot', svgPlot, 22, 22));
+    t.push(sprite('barriere', svgBarriere, 66, 16));
+    t.push(sprite('nid', svgNid, 36, 26));
+    t.push(sprite('citron', svgCitron, 30, 30));
+    t.push(sprite('botte', svgBotte, 30, 30));
+    t.push(sprite('peniche', svgPeniche, 22, 92));
+    t.push(sprite('chien', svgChien, 22, 24.6));
+    const PLAT = ['#3f6a33', '#5e8d45', '#86b35b', '#c3d98a'];
+    const ARB = ['#3b6534', '#557f40', '#7aa553', '#b5cf7f'];
+    for (let i = 0; i < 4; i++) t.push(sprite('platane' + i, svgArbre(i + 1, PLAT, 58), 58, 58));
+    for (let i = 0; i < 3; i++) t.push(sprite('arbre' + i, svgArbre(i + 11, ARB, 40), 40, 40));
+    ['#c4663f', '#6f7883', '#cf7a4c', '#b7573a', '#5f6a77', '#d39a5a'].forEach((c, i) => t.push(sprite('maison' + i, svgMaison(c, i % 2), 64, 52)));
+    for (let i = 0; i < 4; i++) t.push(sprite('immeuble' + i, svgToitPlat(i), 70, 96));
+    await Promise.all(t);
+    // les panneaux (texte avec la police du site)
+    spriteCanvas('agglo-thurins-barre', 90, 40, (g) => panneauAgglo(g, 'THURINS', true, false));
+    spriteCanvas('agglo-thurins', 90, 40, (g) => panneauAgglo(g, 'THURINS', false, false));
+    spriteCanvas('agglo-lyon', 90, 40, (g) => panneauAgglo(g, 'LYON', false, false));
+    spriteCanvas('agglo-neyron', 90, 40, (g) => panneauAgglo(g, 'NEYRON', false, true));
+    spriteCanvas('agglo-neyron-barre', 90, 40, (g) => panneauAgglo(g, 'NEYRON', true, true));
+    spriteCanvas('direction', 90, 40, (g) => {
+      g.fillStyle = 'rgba(0,0,0,.18)'; g.fillRect(9, 33, 70, 5);
+      g.fillStyle = '#6b6e76'; g.fillRect(16, 22, 2.4, 14); g.fillRect(66, 22, 2.4, 14);
+      g.fillStyle = '#fff';
+      g.beginPath(); g.moveTo(5, 5); g.lineTo(76, 5); g.lineTo(86, 14.5); g.lineTo(76, 24); g.lineTo(5, 24); g.closePath(); g.fill();
+      g.strokeStyle = '#1a1a1e'; g.lineWidth = 1.2;
+      g.beginPath(); g.moveTo(6.6, 6.6); g.lineTo(75.3, 6.6); g.lineTo(83.8, 14.5); g.lineTo(75.3, 22.4); g.lineTo(6.6, 22.4); g.closePath(); g.stroke();
+      g.fillStyle = '#1a1a1e'; g.font = '800 9.5px Figtree, Arial, sans-serif'; g.textBaseline = 'middle'; g.textAlign = 'left';
+      g.fillText('Neyron', 11, 15); g.textAlign = 'right'; g.fillText('38', 73, 15);
+    });
+    spriteCanvas('partdieu', 70, 34, (g) => {
+      g.fillStyle = 'rgba(0,0,0,.2)'; g.fillRect(6, 28, 60, 5);
+      g.fillStyle = '#5d616b'; g.fillRect(8, 20, 3, 12); g.fillRect(59, 20, 3, 12);
+      g.fillStyle = '#1f5fa8'; arrondi(g, 3, 2, 64, 22, 3); g.fill();
+      g.strokeStyle = '#fff'; g.lineWidth = 1.3; arrondi(g, 5, 4, 60, 18, 2); g.stroke();
+      g.fillStyle = '#fff'; g.font = '800 10px Figtree, Arial, sans-serif'; g.textAlign = 'left'; g.textBaseline = 'middle';
+      g.fillText('Part-Dieu', 9, 13.4);
+      g.beginPath(); g.moveTo(57.5, 8); g.lineTo(62, 8); g.lineTo(62, 12.5); g.closePath(); g.fill();
+      g.lineWidth = 1.7; g.beginPath(); g.moveTo(55.5, 17.5); g.lineTo(61, 9); g.stroke();
+    });
+    spriteCanvas('arret', 64, 58, (g) => {     // l'abribus de Neyron, et le secrétaire qui attend
+      g.fillStyle = 'rgba(0,0,0,.16)'; g.fillRect(6, 42, 56, 8);
+      g.fillStyle = '#7d8590'; g.fillRect(4, 8, 2.5, 38); g.fillRect(56, 8, 2.5, 38);
+      g.fillStyle = 'rgba(170,205,225,.55)'; g.fillRect(6, 10, 50, 32);
+      g.strokeStyle = '#7d8590'; g.lineWidth = 1.2; g.strokeRect(6, 10, 50, 32);
+      g.fillStyle = '#5c6470'; arrondi(g, 1, 4, 61, 7, 2); g.fill();
+      g.fillStyle = '#2f7a5a'; arrondi(g, 40, -1, 18, 11, 2); g.fill();
+      g.fillStyle = '#fff'; g.font = '900 7px Figtree, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('BUS', 49, 4.8);
+    });
+    spriteCanvas('secretaire', 22, 40, (g) => {  // debout, de face, tout petit
+      g.fillStyle = 'rgba(0,0,0,.18)'; g.beginPath(); g.ellipse(11, 38, 7, 2, 0, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#3d4a66'; g.fillRect(7, 25, 3.4, 12); g.fillRect(11.6, 25, 3.4, 12);
+      g.fillStyle = '#f8f7f2'; arrondi(g, 5, 13, 12, 14, 3); g.fill();
+      g.fillStyle = '#f2caa7'; g.fillRect(3.2, 14.5, 2.4, 9); g.fillRect(16.4, 14.5, 2.4, 9);
+      g.fillStyle = '#f2caa7'; g.beginPath(); g.ellipse(11, 7.6, 4.6, 5.4, 0, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#8b6943'; g.beginPath(); g.ellipse(11, 4.2, 5, 3.4, 0, Math.PI, 0); g.fill(); g.fillRect(6, 3.6, 10, 2);
+      g.fillStyle = '#3b2d24'; g.fillRect(8.6, 7.2, 1.3, 1.5); g.fillRect(12.1, 7.2, 1.3, 1.5);
+      g.strokeStyle = '#7a3f33'; g.lineWidth = 0.8; g.beginPath(); g.moveTo(9.5, 10.4); g.quadraticCurveTo(11, 11.4, 12.5, 10.4); g.stroke();
+    });
+    spriteCanvas('haie', W, 26, (g) => {
+      const r = graine(77);
+      for (let x = -6; x < W + 10; x += 7 + r() * 5) {
+        const y = 13 + (r() - 0.5) * 4, rr = 7 + r() * 4;
+        g.fillStyle = 'rgba(0,0,0,.14)'; g.beginPath(); g.arc(x + 3, y + 4, rr, 0, Math.PI * 2); g.fill();
+        g.fillStyle = '#4b7b3a'; g.beginPath(); g.arc(x, y, rr, 0, Math.PI * 2); g.fill();
+        g.fillStyle = '#6b9a4b'; g.beginPath(); g.arc(x - rr * 0.25, y - rr * 0.3, rr * 0.55, 0, Math.PI * 2); g.fill();
+      }
+    });
+    preparerOmbres();
+    preparerSols();
+  }
+
+  // des ombres douces (sans flou du navigateur : quelques rectangles très transparents)
+  function ombreArrondie(nom, w, h, rayon) {
+    spriteCanvas(nom, w + 12, h + 12, (g) => {
+      for (let i = 0; i < 5; i++) {
+        g.fillStyle = 'rgba(20,24,34,0.07)';
+        arrondi(g, 6 - i * 1.1 + 1.5, 6 - i * 1.1 + 1.5, w + i * 2.2 - 3, h + i * 2.2 - 3, rayon + i); g.fill();
+      }
+    });
+  }
+  function preparerOmbres() {
+    ombreArrondie('o-mimine', 40, 68, 9);
+    ombreArrondie('o-voiture', 40, 76, 9);
+    ombreArrondie('o-tracteur', 56, 84, 6);
+    ombreArrondie('o-gerard', 34, 54, 8);
+    ombreArrondie('o-bus', 50, 156, 8);
+    spriteCanvas('o-arbre', 64, 64, (g) => {
+      for (let i = 0; i < 4; i++) { g.fillStyle = 'rgba(24,44,18,0.09)'; g.beginPath(); g.arc(32, 32, 17 + i * 2.6, 0, Math.PI * 2); g.fill(); }
+    });
+  }
+
+  /* ================= les sols (tuiles) ================= */
+  const TH = 320;
+  const SOLS = {};
+  function tuile(zone, n, dessin) {
+    const c = document.createElement('canvas');
+    c.width = Math.ceil(W * k); c.height = Math.ceil(TH * k);
+    const g = c.getContext('2d');
+    g.scale(k, k);
+    dessin(g, graine(zone.length * 131 + n * 977 + 5));
+    (SOLS[zone] || (SOLS[zone] = [])).push(c);
+  }
+  function herbe(g, r, base, n) {
+    g.fillStyle = base; g.fillRect(0, 0, W, TH + 1);
+    for (let i = 0; i < n; i++) {
+      g.fillStyle = r() < 0.5 ? teinte(base, -0.07) : teinte(base, 0.08);
+      const x = r() * W, y = r() * TH;
+      g.fillRect(x, y, 1 + r() * 2.5, 2 + r() * 4);
+    }
+  }
+  function champFramboises(g, r, x, y, w, h) {   // Thurins, capitale de la framboise
+    g.fillStyle = '#8a6b4c'; g.fillRect(x, y, w, h);
+    for (let cx = x + 4; cx < x + w - 4; cx += 11) {
+      g.fillStyle = '#2f5a2b'; g.fillRect(cx + 1.2, y + 2, 7, h - 4);
+      g.fillStyle = '#3f7233'; g.fillRect(cx, y + 2, 7, h - 4);
+      g.fillStyle = '#5d9147'; g.fillRect(cx, y + 2, 2.2, h - 4);
+      for (let yy = y + 4; yy < y + h - 4; yy += 3 + r() * 5) {
+        if (r() < 0.55) { g.fillStyle = r() < 0.5 ? '#c4304c' : '#de4a63'; g.fillRect(cx + 1 + r() * 5, yy, 1.6, 1.6); }
+      }
+    }
+  }
+  function verger(g, r, x, y, w, h) {
+    g.fillStyle = '#93b866'; g.fillRect(x, y, w, h);
+    for (let yy = y + 9; yy < y + h - 6; yy += 17) for (let xx = x + 9; xx < x + w - 6; xx += 17) {
+      const ox = xx + (r() - 0.5) * 2, oy = yy + (r() - 0.5) * 2;
+      g.fillStyle = 'rgba(30,50,20,.22)'; g.beginPath(); g.arc(ox + 2.5, oy + 3, 6.4, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#4b7c38'; g.beginPath(); g.arc(ox, oy, 6.2, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#6e9f4d'; g.beginPath(); g.arc(ox - 1.6, oy - 1.8, 3.4, 0, Math.PI * 2); g.fill();
+      if (r() < 0.5) { g.fillStyle = '#e0a3b8'; g.fillRect(ox + 1, oy - 2, 1.4, 1.4); }
+    }
+  }
+  function pre(g, r, x, y, w, h, base) {
+    g.fillStyle = base; g.fillRect(x, y, w, h);
+    for (let i = 0; i < w * h / 60; i++) {
+      g.fillStyle = r() < 0.5 ? teinte(base, -0.09) : teinte(base, 0.1);
+      g.fillRect(x + r() * w, y + r() * h, 1.2, 2.4);
+    }
+    for (let i = 0; i < w * h / 900; i++) { g.fillStyle = r() < 0.5 ? '#fbf6e6' : '#f2d65a'; g.fillRect(x + r() * w, y + r() * h, 1.6, 1.6); }
+  }
+  function cote(r, gauche) { return gauche ? [0, 58 + r() * 30] : [W - 58 - r() * 30, W]; }
+  function preparerSols() {
+    for (const z in SOLS) delete SOLS[z];
+    for (let n = 0; n < 3; n++) tuile('monts', n, (g, r) => {
+      herbe(g, r, '#86ad5c', 900);
+      for (const gauche of [true, false]) {
+        let y = -10;
+        while (y < TH) {
+          const h = 70 + r() * 110;
+          const [x0, x1] = gauche ? [0, 112] : [W - 112, W];
+          const t = r();
+          if (t < 0.42) champFramboises(g, r, x0, y, x1 - x0, h);
+          else if (t < 0.7) verger(g, r, x0, y, x1 - x0, h);
+          else pre(g, r, x0, y, x1 - x0, h, r() < 0.5 ? '#9cc06c' : '#8db560');
+          g.fillStyle = '#4e7d3b'; g.fillRect(x0, y + h - 2.5, x1 - x0, 3.2);
+          y += h;
+        }
+      }
+    });
+    for (let n = 0; n < 3; n++) tuile('descente', n, (g, r) => {
+      herbe(g, r, '#8db866', 800);
+      for (const gauche of [true, false]) {
+        let y = -6;
+        while (y < TH) {
+          const h = 56 + r() * 60;
+          const [x0, x1] = gauche ? [0, 120] : [W - 120, W];
+          g.fillStyle = r() < 0.5 ? '#9cc475' : '#86b05f'; g.fillRect(x0, y, x1 - x0, h);
+          for (let i = 0; i < 60; i++) { g.fillStyle = teinte('#8db866', r() < 0.5 ? -0.1 : 0.1); g.fillRect(x0 + r() * (x1 - x0), y + r() * h, 1.2, 2.2); }
+          if (r() < 0.22) {        // une piscine
+            const px = gauche ? 14 + r() * 26 : W - 52 - r() * 26, py = y + 12 + r() * (h - 36);
+            g.fillStyle = '#e9e4d6'; arrondi(g, px - 3, py - 3, 30, 18, 4); g.fill();
+            g.fillStyle = '#5fb7d6'; arrondi(g, px, py, 24, 12, 3); g.fill();
+            g.fillStyle = 'rgba(255,255,255,.45)'; g.fillRect(px + 3, py + 3, 9, 1.4);
+          }
+          g.fillStyle = '#557f3f'; g.fillRect(x0, y + h - 3, x1 - x0, 4);
+          y += h;
+        }
+      }
+    });
+    for (let n = 0; n < 2; n++) tuile('lyon', n, (g, r) => {
+      g.fillStyle = '#b9b4ab'; g.fillRect(0, 0, W, TH + 1);
+      for (const gauche of [true, false]) {
+        let y = -20;
+        while (y < TH) {
+          const h = 52 + r() * 46, w = 46 + r() * 14;
+          const x = gauche ? 50 - w : W - 50;
+          const f = ['#b3ada2', '#c2b9a8', '#a69d90', '#bdb6ab', '#c9b49a'][Math.floor(r() * 5)];
+          g.fillStyle = teinte(f, -0.2); g.fillRect(x, y, w, h - 3);
+          g.fillStyle = f; g.fillRect(x + 2.5, y + 2.5, w - 5, h - 8);
+          for (let i = 0; i < 2; i++) { const ax = x + 6 + r() * (w - 20), ay = y + 6 + r() * (h - 22); g.fillStyle = '#dedbd4'; g.fillRect(ax, ay, 9, 7); g.fillStyle = '#b5b1a8'; g.beginPath(); g.arc(ax + 4.5, ay + 3.5, 2.2, 0, Math.PI * 2); g.fill(); }
+          if (r() < 0.35) { g.fillStyle = '#8fb2c4'; g.fillRect(x + w * 0.3, y + h * 0.5, 12, 9); }
+          y += h;
+        }
+      }
+      g.fillStyle = '#d3cec6'; g.fillRect(50, 0, 8, TH + 1); g.fillRect(W - 58, 0, 8, TH + 1);
+    });
+    for (let n = 0; n < 2; n++) tuile('rhone', n, (g, r) => {
+      herbe(g, r, '#8bb562', 700);
+      const eau = g.createLinearGradient(0, 0, 46, 0);
+      eau.addColorStop(0, '#3a6f90'); eau.addColorStop(1, '#4f88a8');
+      g.fillStyle = eau; g.fillRect(0, 0, 46, TH + 1);
+      for (let i = 0; i < 70; i++) { g.fillStyle = 'rgba(160,205,228,' + (0.18 + r() * 0.25).toFixed(2) + ')'; g.fillRect(r() * 42, r() * TH, 5 + r() * 8, 1.1); }
+      g.fillStyle = '#bfb39c'; g.fillRect(46, 0, 9, TH + 1);
+      for (let y = 0; y < TH; y += 7) { g.fillStyle = '#a99d86'; g.fillRect(46, y, 9, 1); }
+      g.fillStyle = '#ddd3bd'; g.fillRect(W - 70, 0, 7, TH + 1);
+    });
+    for (let n = 0; n < 2; n++) tuile('neyron', n, (g, r) => {
+      herbe(g, r, '#88b05e', 800);
+      for (const gauche of [true, false]) {
+        let y = -8;
+        while (y < TH) {
+          const h = 50 + r() * 50;
+          const [x0, x1] = gauche ? [0, 110] : [W - 110, W];
+          if (r() < 0.5) pre(g, r, x0, y, x1 - x0, h, '#93b867');
+          else { g.fillStyle = '#7fa75a'; g.fillRect(x0, y, x1 - x0, h); for (let i = 0; i < 70; i++) { g.fillStyle = '#6f9a4e'; g.fillRect(x0 + r() * (x1 - x0), y + r() * h, 1.2, 2.6); } }
+          g.fillStyle = '#c9bca1'; g.fillRect(x0, y + h - 2, x1 - x0, 2.4);
+          y += h;
+        }
+      }
+    });
+  }
+
+  /* ================= l'état de la partie ================= */
+  let etat = 'chargement';         // chargement | intro | jeu | arret | arrivee | pause | fin
+  let avantPause = 'jeu';
+  let pos = 0, v = 0, facteur = 1;
+  let carX = W / 2, cibleX = W / 2, vx = 0, angle = 0;
+  let vies = 3, citrons = 0, premierCitron = true;
+  let invinc = 0, secousse = 0, horsRoute = 0, temps = 0, arretT = 0, finT = 0;
+  let prise = false;               // le secrétaire est monté à Neyron
+  let record = 0;                  // en dixièmes de km
+  let prochainRang = 0;
+  let zonePrec = '', legPrec = 0, tunnelPrec = false;
+  let arretV0 = 0, arretD0 = 0;
+  const CLE_RECORD = 'mimine-record';
+  try { record = Math.max(0, parseInt(localStorage.getItem(CLE_RECORD), 10) || 0); } catch (e) {}
+
+  const CAR_HW = 13.5, CAR_HH = 28;
+  const OBJ = [];
+  for (let i = 0; i < 72; i++) OBJ.push({ actif: false, type: '', w: 0, off: 0, frac: 0, hw: 0, hh: 0, nom: '', ombre: '', sw: 0, sh: 0, touche: false, vu: false, rate: false });
+  function nouvelObjet(type, w, off, frac, hw, hh, nom, sw, sh, ombre) {
+    for (let i = 0; i < OBJ.length; i++) {
+      const o = OBJ[i];
+      if (o.actif) continue;
+      o.actif = true; o.type = type; o.w = w; o.off = off; o.frac = frac; o.hw = hw; o.hh = hh;
+      o.nom = nom; o.sw = sw; o.sh = sh; o.ombre = ombre || ''; o.touche = false; o.vu = false; o.rate = false;
+      return o;
+    }
+    return null;
+  }
+
+  /* ================= les obstacles ================= */
+  function voies(w) { return zoneP(posTrajet(w / KM)).voies; }
+  function offVoie(w, i, n) { const R = largeur(w); return -R / 2 + (i + 0.5) * R / n; }
+  function melange(n) { const a = [0, 1, 2, 3].slice(0, n); for (let i = n - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  // une rangée n'arrive sur Mimine qu'après la précédente, avec le temps de réagir
+  function tempsArrivee(w, hh, frac) { return (w - hh - pos - CAR_HH) / Math.max(40, v * (1 - frac)); }
+  function finDernier() {
+    let t = -1;
+    for (let i = 0; i < OBJ.length; i++) {
+      const o = OBJ[i];
+      if (!o.actif || o.type === 'citron') continue;
+      const t1 = (o.w + o.hh - pos + CAR_HH) / Math.max(40, v * (1 - o.frac));
+      if (t1 > t) t = t1;
+    }
+    return t;
+  }
+  function placer(w, hh, frac) {      // décale la rangée si elle arriverait trop tôt
+    const dkm = pos / KM;
+    const marge = Math.max(0.42, 0.62 - 0.004 * dkm);
+    const t0 = tempsArrivee(w, hh, frac);
+    const fin = finDernier();
+    if (t0 < fin + marge) w += (fin + marge - t0) * Math.max(40, v * (1 - frac));
+    return w;
+  }
+  const VOIT = 8;
+  function rangVoitures(w, n, frac, voiesN, combien) {
+    w = placer(w, 38, frac);
+    const ordre = melange(voiesN);
+    for (let i = 0; i < combien; i++) {
+      const c = Math.floor(rnd() * VOIT);
+      nouvelObjet('voiture', w + (rnd() - 0.5) * 18, offVoie(w, ordre[i], voiesN), frac, 16, 33, 'voiture' + c, 46, 80, 'o-voiture');
+    }
+    return { w, libre: ordre[voiesN - 1] };
+  }
+  function creerRang(w) {
+    const dkm = w / KM, p = posTrajet(dkm), leg = legDe(dkm), z = zoneP(p);
+    if (dkm < 0.55) return null;
+    if (leg === 0 && p > 36.3) return null;          // l'arrivée à Neyron, au calme
+    if (leg === 1 && p > 37.2) return null;          // le départ de Neyron
+    const n = z.voies;
+    // les rendez-vous fixes : Gérard, Part-Dieu
+    const evs = evenements(leg);
+    for (let i = 0; i < evs.length; i++) {
+      const e = evs[i];
+      if (e.fait || e.w > w + 400 || e.w < w - 200) continue;
+      if (e.type === 'gerard') {
+        e.fait = true;
+        const ww = placer(Math.max(w, e.w), 27, 0.2);
+        nouvelObjet('gerard', ww, offVoie(ww, Math.floor(rnd() * n), n), 0.2, 13, 24, 'gerard', 40, 58, 'o-gerard');
+        return { w: ww, libre: -1 };
+      }
+      if (e.type === 'partdieu') {
+        e.fait = true;
+        const ww = placer(Math.max(w, e.w), 150, 0);
+        const R = largeur(ww);
+        nouvelObjet('partdieu', ww, R / 2 - R / n / 2, 0, R / n / 2 - 7, 150, 'partdieu', 0, 0);
+        return { w: ww, libre: 0 };
+      }
+    }
+    const r = rnd();
+    const fort = Math.min(1, dkm / 60);               // plus on avance, plus les rangées sont pleines
+    if (dansTunnel(w)) return rangVoitures(w, n, 0.45, n, rnd() < 0.5 + fort * 0.3 ? 2 : 1);
+    switch (z.id) {
+      case 'monts':
+        if (r < 0.48) { const ww = placer(w, 44, z.trafic); nouvelObjet('tracteur', ww, offVoie(ww, Math.floor(rnd() * n), n), z.trafic, 22, 39, 'tracteur', 58, 90, 'o-tracteur'); return { w: ww, libre: -1 }; }
+        if (r < 0.78) {
+          const ww = placer(w, 12, 0); const ordre = melange(n);
+          const nb = rnd() < 0.35 + fort * 0.4 ? 2 : 1;
+          for (let i = 0; i < nb; i++) nouvelObjet('nid', ww + (rnd() - 0.5) * 30, offVoie(ww, ordre[i], n) + (rnd() - 0.5) * 18, 0, 12, 8, 'nid', 36, 26);
+          return { w: ww, libre: ordre[n - 1] };
+        }
+        return rangVoitures(w, n, z.trafic + 0.05, n, 1);
+      case 'descente':
+        if (r < 0.55) return rangVoitures(w, n, z.trafic, n, rnd() < 0.35 + fort * 0.5 ? 2 : 1);
+        if (r < 0.82) {                               // des travaux : une voie fermée
+          const ww = placer(w, 20, 0); const i = Math.floor(rnd() * n); const o = offVoie(ww, i, n);
+          nouvelObjet('barriere', ww + 16, o, 0, 26, 5, 'barriere', 66, 16);
+          nouvelObjet('plot', ww - 12, o - 14, 0, 7, 7, 'plot', 22, 22);
+          nouvelObjet('plot', ww - 30, o + 4, 0, 7, 7, 'plot', 22, 22);
+          return { w: ww, libre: (i + 1) % n };
+        }
+        { const ww = placer(w, 12, 0); nouvelObjet('nid', ww, offVoie(ww, Math.floor(rnd() * n), n), 0, 12, 8, 'nid', 36, 26); return { w: ww, libre: -1 }; }
+      case 'lyon':
+        if (r < 0.5) return rangVoitures(w, n, z.trafic, n, rnd() < 0.3 + fort * 0.5 ? n - 1 : n - 2);   // les bouchons
+        if (r < 0.72) { const ww = placer(w, 80, 0.32); nouvelObjet('bus', ww, offVoie(ww, Math.floor(rnd() * n), n), 0.32, 22, 76, 'bus', 54, 160, 'o-bus'); return { w: ww, libre: -1 }; }
+        if (r < 0.9) {
+          const ww = placer(w, 20, 0); const i = Math.floor(rnd() * n); const o = offVoie(ww, i, n);
+          nouvelObjet('barriere', ww + 16, o, 0, 26, 5, 'barriere', 66, 16);
+          nouvelObjet('plot', ww - 14, o - 12, 0, 7, 7, 'plot', 22, 22);
+          return { w: ww, libre: (i + 2) % n };
+        }
+        return rangVoitures(w, n, z.trafic, n, 1);
+      case 'rhone':
+        if (r < 0.8) return rangVoitures(w, n, z.trafic, n, rnd() < 0.3 + fort * 0.5 ? 2 : 1);
+        { const ww = placer(w, 12, 0); nouvelObjet('nid', ww, offVoie(ww, Math.floor(rnd() * n), n), 0, 12, 8, 'nid', 36, 26); return { w: ww, libre: -1 }; }
+      default:
+        if (r < 0.6) return rangVoitures(w, n, z.trafic, n, 1);
+        { const ww = placer(w, 44, 0.36); nouvelObjet('tracteur', ww, offVoie(ww, Math.floor(rnd() * n), n), 0.36, 22, 39, 'tracteur', 58, 90, 'o-tracteur'); return { w: ww, libre: -1 }; }
+    }
+  }
+  function ecart() {
+    const dkm = pos / KM, z = zoneP(posTrajet(dkm));
+    const T = Math.max(0.52, 1.25 - 0.0105 * dkm) * z.densite * (dansTunnel(pos + H) ? 1.35 : 1);
+    return T * vitesseBase(dkm) * (0.85 + 0.3 * rnd());
+  }
+  function planifier() {
+    const limite = pos + carY + 170;
+    let garde = 0;
+    while (prochainRang < limite && garde++ < 6) {
+      const r = creerRang(prochainRang);
+      const base = r ? Math.max(prochainRang, r.w) : prochainRang;
+      const e = ecart();
+      // des citrons entre deux rangées, dans une voie libre
+      if (r && rnd() < 0.62) {
+        const wc = base + e * 0.5;
+        const nv = voies(wc);
+        const voie = r.libre >= 0 && r.libre < nv ? r.libre : Math.floor(rnd() * nv);
+        const nb = rnd() < 0.3 ? 3 : 1;
+        for (let i = 0; i < nb; i++) nouvelObjet('citron', wc + i * 34, offVoie(wc, voie, nv), 0, 11, 11, 'citron', 30, 30);
+      }
+      prochainRang = base + e;
+    }
+  }
+
+  /* ================= les messages ================= */
+  const bulleEl = $('#bulle');
+  let bulleT = 0, bulleP = 0;
+  function bulle(txt, prio = 1, duree = 2.4, choc = false) {
+    if (bulleT > 0 && prio < bulleP) return;
+    bulleEl.textContent = txt;
+    bulleEl.classList.toggle('choc', choc);
+    bulleEl.classList.add('vue');
+    bulleT = duree; bulleP = prio;
+  }
+  const CHOCS = {
+    voiture: ['Accrochage. Mimine boude.', 'Le monsieur devant a klaxonné. Fort.', 'Constat amiable. Gérard le remplit.'],
+    bouchon: ['Bouchon. Bienvenue à Lyon.', 'Toujours bouchonné, Lyon.', 'Bouchon. Comme tous les jours.'],
+    tracteur: ['Le tracteur a la priorité. Toujours.', 'Le tracteur n’a rien senti.', 'Mimine a feulé. Le tracteur s’en fiche.'],
+    gerard: ['Tu as embouti Gérard. Il porte plainte.'],
+    bus: ['Le bus a gagné. C’est souvent le bus.', 'Le bus. Le secrétaire n’est pas dedans.'],
+    barriere: ['Travaux. Depuis 2019.', 'Les travaux ont gagné.'],
+    plot: ['Le plot a tenu bon.', 'Travaux. Depuis 2019.'],
+    nid: ['Nid-de-poule. Mimine a fait le dos rond.', 'Nid-de-poule. Mimine a décollé.'],
+    partdieu: ['Part-Dieu. Trop de monde. Demi-tour.'],
+    platane: ['Le platane. Je t’avais prévenue.', 'Mimine a fait ses griffes sur le platane.', 'Encore un platane. Eux, ils ne bougent pas.'],
+    trottoir: ['Le trottoir. Mimine n’est pas un 4x4.'],
+    quai: ['Le quai. Le Rhône, c’est à côté.'],
+  };
+  const nbChocs = {};
+  function messageChoc(type) {
+    const l = CHOCS[type] || CHOCS.voiture;
+    const n = nbChocs[type] = (nbChocs[type] || 0) + 1;
+    return l[(n - 1) % l.length];
+  }
+  const ZONE_MSG_ALLER = { descente: 'La descente vers Lyon.', lyon: 'Lyon. Les bouchons.', rhone: 'Le Rhône. Ça roule enfin.', neyron: 'Bientôt Neyron.' };
+  const ZONE_MSG_RETOUR = { rhone: 'Le Rhône, dans l’autre sens.', lyon: 'Re-Lyon. Re-bouchons.', descente: 'La montée vers Thurins.', monts: 'Les monts du Lyonnais. Presque arrivée.' };
+  const KM_MSG = [[2.3, 'Ne lis pas ce message. Regarde la route.'], [6.4, 'Le secrétaire demande si t’es bientôt là.'], [32.5, 'Le secrétaire a mis son plus beau t-shirt.']];
+  const kmFait = new Set();
+
+  /* ================= le son (court, discret, coupable) ================= */
+  const son = {
+    ac: null, coupe: false,
+    init() {
+      if (this.ac) { if (this.ac.state === 'suspended') this.ac.resume(); return; }
+      try { const A = window.AudioContext || window.webkitAudioContext; if (A) this.ac = new A(); } catch (e) { this.ac = null; }
+    },
+    note(f, d, type, vol, f2, t0) {
+      if (this.coupe || !this.ac) return;
+      try {
+        const a = this.ac, t = a.currentTime + (t0 || 0);
+        const o = a.createOscillator(), g = a.createGain();
+        o.type = type; o.frequency.setValueAtTime(f, t);
+        if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d);
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+        o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + d + 0.02);
+      } catch (e) {}
+    },
+    ding() { this.note(1320, 0.12, 'sine', 0.09); this.note(1760, 0.18, 'sine', 0.07, 0, 0.07); },
+    bonk() { this.note(160, 0.22, 'triangle', 0.2, 60); this.note(90, 0.18, 'square', 0.05, 50); },
+    klaxon() { this.note(392, 0.16, 'square', 0.05); this.note(392, 0.22, 'square', 0.05, 0, 0.22); },
+    // un miaou de dessin animé : une dent de scie qui monte puis redescend, filtrée, avec un léger vibrato
+    miaou(t0) {
+      if (this.coupe || !this.ac) return;
+      try {
+        const a = this.ac, t = a.currentTime + (t0 || 0);
+        const o = a.createOscillator(), f = a.createBiquadFilter(), g = a.createGain(), lfo = a.createOscillator(), lg = a.createGain();
+        o.type = 'sawtooth';
+        o.frequency.setValueAtTime(500, t); o.frequency.linearRampToValueAtTime(840, t + 0.13); o.frequency.linearRampToValueAtTime(540, t + 0.44);
+        f.type = 'bandpass'; f.Q.value = 2.6;
+        f.frequency.setValueAtTime(900, t); f.frequency.linearRampToValueAtTime(1600, t + 0.13); f.frequency.linearRampToValueAtTime(700, t + 0.44);
+        lfo.frequency.value = 8; lg.gain.value = 14; lfo.connect(lg); lg.connect(o.frequency);
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.1, t + 0.05); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.47);
+        o.connect(f); f.connect(g); g.connect(a.destination);
+        o.start(t); lfo.start(t); o.stop(t + 0.5); lfo.stop(t + 0.5);
+      } catch (e) {}
+    },
+    vie() { this.note(880, 0.12, 'sine', 0.08); this.note(1175, 0.12, 'sine', 0.08, 0, 0.1); this.note(1568, 0.2, 'sine', 0.08, 0, 0.2); },
+  };
+  try { son.coupe = localStorage.getItem('mimine-son') === 'non'; } catch (e) {}
+  function majSon() {
+    $('#i-ondes').style.display = son.coupe ? 'none' : '';
+    $('#i-barre').style.display = son.coupe ? '' : 'none';
+    $('#b-son').setAttribute('aria-label', son.coupe ? 'Remettre le son' : 'Couper le son');
+  }
+  majSon();
+  $('#b-son').addEventListener('click', () => {
+    son.coupe = !son.coupe; majSon();
+    try { localStorage.setItem('mimine-son', son.coupe ? 'non' : 'oui'); } catch (e) {}
+  });
+
+  /* ================= les particules ================= */
+  const PART = [];
+  for (let i = 0; i < 60; i++) PART.push({ vie: 0, x: 0, y: 0, vx: 0, vy: 0, r: 0, c: '', d: 1 });
+  function particules(type, x, y, n) {
+    for (let i = 0; i < PART.length && n > 0; i++) {
+      const p = PART[i];
+      if (p.vie > 0) continue;
+      n--;
+      const a = rnd() * Math.PI * 2, s = type === 'etincelle' ? 60 + rnd() * 90 : 25 + rnd() * 50;
+      p.x = x; p.y = y; p.vx = Math.cos(a) * s; p.vy = Math.sin(a) * s;
+      p.d = type === 'poussiere' ? 0.45 : type === 'etincelle' ? 0.5 : 0.75;
+      p.vie = p.d;
+      p.r = type === 'etincelle' ? 2 + rnd() * 2 : type === 'poussiere' ? 3 + rnd() * 3 : 4 + rnd() * 5;
+      p.c = type === 'etincelle' ? (rnd() < 0.5 ? '#f2cf3b' : '#fff3b0') : type === 'poussiere' ? '#d8c9a8' : '#e9e6df';
+    }
+  }
+
+  /* ================= une partie ================= */
+  function nouvellePartie() {
+    for (const o of OBJ) o.actif = false;
+    for (const p of PART) p.vie = 0;
+    cacheEv.clear();
+    kmFait.clear();
+    for (const t in nbChocs) delete nbChocs[t];
+    const depart = Number(params.get('depart')) || 0;
+    pos = depart * KM; v = vitesseBase(depart); facteur = 1;
+    carX = cibleX = centre(pos); vx = 0; angle = 0;
+    vies = 3; citrons = 0; premierCitron = true;
+    invinc = 0; secousse = 0; horsRoute = 0; temps = 0; arretT = 0; finT = 0;
+    prise = depart >= TRAJET;
+    prochainRang = pos + carY + 260;
+    zonePrec = zoneP(posTrajet(depart)).id; legPrec = legDe(depart); tunnelPrec = false;
+    bulleT = 0; bulleEl.classList.remove('vue');
+    if (DEMO) rnd = graine(params.has('seed') ? Number(params.get('seed')) : 7);
+    majHud(true);
+  }
+  function demarrer() {
+    son.init();
+    son.miaou(0.15);
+    nouvellePartie();
+    cacher('#e-intro'); cacher('#e-fin'); cacher('#e-arrivee'); cacher('#e-pause');
+    $('#hud').classList.add('vu');
+    etat = 'jeu';
+    bulle('C’est parti. Neyron dans 38' + NBS + 'km.', 1, 2.4);
+  }
+  function montrer(sel) { const e = $(sel); e.hidden = false; }
+  function cacher(sel) { const e = $(sel); e.hidden = true; }
+
+  function choc(type) {
+    vies--;
+    invinc = 1.7;
+    facteur = 0.5;
+    secousse = reduce ? 0 : 0.32;
+    if (DEMO) ratesFaits.add(type);
+    particules('fumee', carX, carY - 26, 9);
+    son.bonk();
+    try { if (geste && navigator.vibrate) navigator.vibrate([30, 30, 60]); } catch (e) {}
+    bulle(messageChoc(type), 3, 2.3, true);
+    majHud(true);
+    if (vies <= 0) finPartie();
+  }
+  function ramasser(o) {
+    o.actif = false;
+    citrons++;
+    son.ding();
+    particules('etincelle', carX, carY - 30, 8);
+    if (citrons >= 10) {
+      citrons = 0;
+      if (vies < 3) { vies++; bulle('Dix citrons' + FIN + ': une vie de plus.', 2, 2.2); son.vie(); }
+      else bulle('Dix citrons. Mimine ronronne.', 2, 2.2);
+    } else if (premierCitron) {
+      bulle('Un citron. Dix, et c’est une vie de plus.', 1, 2.4);
+    }
+    premierCitron = false;
+    majHud(true);
+  }
+  function finPartie() {
+    etat = 'fin';
+    finT = 0;
+  }
+  function montrerBilan() {
+    const dixiemes = Math.floor(pos / 100);
+    const km = dixiemes / 10;
+    const nouveau = dixiemes > record;
+    const premier = record === 0;
+    if (nouveau) { record = dixiemes; try { localStorage.setItem(CLE_RECORD, String(record)); } catch (e) {} }
+    $('#f-titre').textContent = prise ? 'Le secrétaire est à bord' : 'Mimine s’arrête là';
+    $('#f-km').innerHTML = virgule(km) + '<small>' + NBS + 'km</small>';
+    $('#f-verdict').textContent = verdict(km);
+    $('#f-record').textContent = nouveau ? (premier ? 'Ton premier record.' : 'Nouveau record' + FIN + '!') : 'Record' + FIN + ': ' + virgule(record / 10) + NBS + 'km';
+    $('#b-copier').textContent = 'Copier mon score';
+    $('#copie').hidden = true;
+    montrer('#e-fin');
+    majIntroRecord();
+  }
+  function verdict(km) {
+    if (km >= 2 * TRAJET) return 'Aller-retour. Mimine mérite une vidange.';
+    if (km >= TRAJET + 21) return 'Re-Lyon, re-bouchons. Le secrétaire s’est endormi.';
+    if (km >= TRAJET) return 'Le secrétaire est monté. Il a mis sa ceinture.';
+    if (km >= 35) return 'Si près. Le secrétaire voyait déjà Mimine.';
+    if (km >= 29) return 'Le Rhône t’a eue. Le secrétaire attend toujours.';
+    if (km >= 17) return 'Lyon t’a eue. Comme tout le monde.';
+    if (km >= 9) return 'Perdue dans la descente. Le secrétaire attend.';
+    if (km >= 2) return 'Les monts du Lyonnais ont gagné. Le tracteur rigole.';
+    return 'Mimine n’a pas quitté Thurins. Elle boude.';
+  }
+  function texteScore() {
+    const km = Math.floor(pos / 100) / 10;
+    return 'Thurins → Neyron' + FIN + ': ' + virgule(km) + NBS + 'km avec Mimine (record' + FIN + ': ' + virgule(record / 10) + NBS + 'km). '
+      + (prise ? 'Le secrétaire est monté 🍋' : 'Le secrétaire attend toujours à Neyron 🍋');
+  }
+  function majIntroRecord() {
+    $('#intro-record').textContent = record ? 'Ton record' + FIN + ': ' + virgule(record / 10) + NBS + 'km.' : '';
+  }
+
+  /* ================= un pas de jeu ================= */
+  function step(dt) {
+    temps += dt;
+    let dkm = pos / KM;
+    // la vitesse
+    if (etat === 'arret') {                   // Mimine se gare à l'arrêt de bus
+      const reste = TRAJET * KM - pos;
+      v = reste > 1 ? Math.sqrt(Math.max(0, 2 * arretV0 * arretV0 / (2 * arretD0) * reste)) : 0;
+      if (v < 6) { v = 0; arretT += dt; if (arretT > 0.5 && $('#e-arrivee').hidden) { montrer('#e-arrivee'); son.miaou(); son.miaou(0.6); etat = 'arrivee'; } }
+      const n = voies(pos), R = largeur(pos);
+      cibleX = centre(pos) + R / 2 - R / n / 2;
+    } else if (etat === 'fin') {
+      facteur = Math.max(0, facteur - dt * 1.4);
+      v = vitesseBase(dkm) * facteur;
+      finT += dt;
+      if (finT > 1.1 && $('#e-fin').hidden) montrerBilan();
+    } else {
+      facteur += (1 - facteur) * Math.min(1, dt * 1.5);
+      v = vitesseBase(dkm) * facteur;
+    }
+    pos += v * dt;
+    dkm = pos / KM;
+
+    // la direction
+    if (etat === 'jeu') {
+      if (DEMO) autopilote();
+      if (clavier) cibleX += clavier * 430 * dt;
+    }
+    const cR = centre(pos), RR = largeur(pos);
+    cibleX = Math.max(cR - RR / 2 - 30, Math.min(cR + RR / 2 + 30, cibleX));
+    const maxDx = (etat === 'arret' ? 160 : 540) * dt;
+    const dx = Math.max(-maxDx, Math.min(maxDx, cibleX - carX));
+    carX += dx;
+    vx += (dx / dt - vx) * Math.min(1, dt * 14);
+    const pente = (centre(pos + 24) - centre(pos - 24)) / 48;
+    angle = Math.atan(pente) * 0.85 + Math.max(-0.24, Math.min(0.24, vx / 2400));
+
+    // les objets
+    for (let i = 0; i < OBJ.length; i++) {
+      const o = OBJ[i];
+      if (!o.actif) continue;
+      o.w += o.frac * v * dt;
+      if (o.w + o.hh < pos - (H - carY) - 60) { o.actif = false; continue; }
+      if (!o.vu && o.w - o.hh < pos + carY - 20) {
+        o.vu = true;
+        if (o.type === 'gerard') bulle('Devant' + FIN + ': Gérard. En voiturette.', 2, 2.4);
+        if (o.type === 'partdieu') bulle('Surtout, pas Part-Dieu.', 2, 2.4);
+      }
+      if (etat !== 'jeu' || o.touche) continue;
+      if (Math.abs(o.w - pos) < o.hh + CAR_HH) {
+        const ox = centre(o.w) + o.off;
+        if (Math.abs(ox - carX) < o.hw + CAR_HW) {
+          if (o.type === 'citron') ramasser(o);
+          else if (invinc <= 0) {
+            o.touche = true;
+            const z = zoneP(posTrajet(dkm)).id;
+            choc(o.type === 'voiture' && z === 'lyon' ? 'bouchon' : o.type);
+          }
+        }
+      }
+    }
+
+    // hors de la route : les platanes, le trottoir, le quai
+    if (etat === 'jeu') {
+      const exces = Math.max(cR - RR / 2 - carX, carX - (cR + RR / 2));
+      if (exces > -8) { if (rnd() < 0.5) particules('poussiere', carX + (carX < cR ? -16 : 16), carY + 26, 1); }
+      if (exces > 5 && invinc <= 0) {
+        horsRoute += dt;
+        if (horsRoute > 0.07) {
+          const z = zoneP(posTrajet(dkm)).id;
+          const typeBord = z === 'lyon' ? 'trottoir' : (z === 'rhone' && carX < cR) ? 'quai' : 'platane';
+          horsRoute = 0;
+          cibleX = cR + (carX < cR ? -1 : 1) * RR * 0.18;
+          recaler();
+          choc(typeBord);
+        }
+      } else horsRoute = 0;
+    }
+
+    // l'arrêt de bus de Neyron
+    if (etat === 'jeu' && !prise && legDe(dkm) === 0 && dkm > TRAJET - 0.36) {
+      etat = 'arret'; arretT = 0; arretV0 = v; arretD0 = Math.max(60, TRAJET * KM - pos);
+    }
+
+    if (etat === 'jeu') {
+      planifier();
+      // les phrases du trajet
+      const p = posTrajet(dkm), z = zoneP(p), leg = legDe(dkm);
+      if (z.id !== zonePrec) {
+        const m = (leg & 1) ? ZONE_MSG_RETOUR[z.id] : ZONE_MSG_ALLER[z.id];
+        if (m) bulle(m, 1, 2.4);
+        zonePrec = z.id;
+      }
+      if (leg !== legPrec) {
+        if (leg >= 2 && !(leg & 1)) bulle('Thurins' + FIN + '! Aller-retour. On repart' + FIN + '?', 2, 2.6);
+        legPrec = leg;
+      }
+      const tun = dansTunnel(pos + 160);
+      if (tun && !tunnelPrec) bulle('Tunnel. Les yeux de Mimine brillent.', 1, 2);
+      tunnelPrec = tun;
+      if (leg === 0) for (let i = 0; i < KM_MSG.length; i++) {
+        const m = KM_MSG[i];
+        if (!kmFait.has(i) && dkm > m[0]) { kmFait.add(i); bulle(m[1], 1, 2.8); }
+      }
+    }
+    invinc = Math.max(0, invinc - dt);
+    secousse = Math.max(0, secousse - dt);
+    if (bulleT > 0) { bulleT -= dt; if (bulleT <= 0) bulleEl.classList.remove('vue'); }
+    for (let i = 0; i < PART.length; i++) {
+      const q = PART[i];
+      if (q.vie <= 0) continue;
+      q.vie -= dt; q.x += q.vx * dt; q.y += (q.vy + v * 0.35) * dt; q.vx *= 0.96; q.vy *= 0.96;
+    }
+  }
+
+  /* ================= le pilote automatique (essais et vidéos) ================= */
+  const ratesFaits = new Set();
+  function autopilote() {
+    const n = voies(pos + 80), R = largeur(pos + 80), c = centre(pos + 80);
+    // un choc voulu (pour montrer les phrases)
+    for (let i = 0; i < OBJ.length; i++) {
+      const o = OBJ[i];
+      if (!o.actif || o.touche || !RATER.has(o.type) || ratesFaits.has(o.type)) continue;
+      const t = (o.w - o.hh - pos - CAR_HH) / Math.max(40, v * (1 - o.frac));
+      if (t < 0.85 && t > -0.4) { cibleX = centre(o.w) + o.off; return; }
+    }
+    let meilleur = cibleX, score = -1e9;
+    for (let l = 0; l < n; l++) {
+      const lx = c - R / 2 + (l + 0.5) * R / n;
+      let tMin = 3, bonus = 0;
+      for (let i = 0; i < OBJ.length; i++) {
+        const o = OBJ[i];
+        if (!o.actif || o.touche) continue;
+        const ox = centre(o.w) + o.off;
+        if (Math.abs(ox - lx) > o.hw + 20) continue;
+        if (o.w + o.hh < pos - CAR_HH - 4) continue;
+        const t = Math.max(0, (o.w - o.hh - pos - CAR_HH) / Math.max(40, v * (1 - o.frac)));
+        if (o.type === 'citron') { if (t < 1.5) bonus += 0.6; continue; }
+        if (t < tMin) tMin = t;
+      }
+      const s = tMin * 10 + bonus - Math.abs(lx - carX) / 70;
+      if (s > score) { score = s; meilleur = lx; }
+    }
+    cibleX = meilleur;
+  }
+
+  /* ================= le dessin ================= */
+  const NB_BANDES = 400;
+  const bC = new Float32Array(NB_BANDES), bR = new Float32Array(NB_BANDES), bW = new Float32Array(NB_BANDES);
+  const bZ = new Uint8Array(NB_BANDES), bN = new Uint8Array(NB_BANDES), bT = new Uint8Array(NB_BANDES);
+  const PAS = 4;
+  let nbBandes = 0;
+  function calculerBandes() {
+    nbBandes = Math.min(NB_BANDES, Math.ceil(H / PAS) + 3);
+    for (let s = 0; s < nbBandes; s++) {
+      const y = s * PAS - PAS;
+      const w = pos + (carY - y);
+      bW[s] = w; bC[s] = centre(w); bR[s] = largeur(w);
+      const z = zoneP(posTrajet(w / KM));
+      bZ[s] = z.i; bN[s] = z.voies; bT[s] = dansTunnel(w) ? 1 : 0;
+    }
+  }
+  const yEcran = (w) => carY - (w - pos);
+
+  function dessinerSol() {
+    const wHaut = pos + carY, wBas = pos - (H - carY);
+    const j0 = Math.floor(wBas / TH), j1 = Math.floor(wHaut / TH);
+    let zAvant = null;
+    for (let j = j0 - 1; j <= j1; j++) {
+      const wMil = (j + 0.5) * TH;
+      const z = zoneP(posTrajet(wMil / KM)).id;
+      if (j >= j0) {
+        const l = SOLS[z];
+        if (l && l.length) ctx.drawImage(l[Math.floor(h01(j, 5) * l.length)], 0, yEcran((j + 1) * TH), W, TH + 0.5);
+      }
+      if (zAvant && zAvant !== z && j >= j0) seams.push(j * TH);
+      zAvant = z;
+    }
+  }
+  const seams = [];
+  function dessinerLisieres() {
+    for (let i = 0; i < seams.length; i++) {
+      const w = seams[i], y = yEcran(w) - 13;
+      const c = centre(w), R = largeur(w);
+      const g = c - R / 2 - 16, d = c + R / 2 + 16;
+      const im = S.haie;
+      if (!im) continue;
+      const sx = im.img.width / W;
+      if (g > 0) ctx.drawImage(im.img, 0, 0, g * sx, im.img.height, 0, y, g, 26);
+      if (d < W) ctx.drawImage(im.img, d * sx, 0, (W - d) * sx, im.img.height, d, y, W - d, 26);
+    }
+    seams.length = 0;
+  }
+
+  function dessinerRoute() {
+    // les bas-côtés (gravier, trottoir, quai), zone par zone
+    for (let zi = 0; zi < ZONES.length; zi++) {
+      let a = false;
+      ctx.beginPath();
+      for (let s = 0; s < nbBandes; s++) {
+        if (bZ[s] !== zi) continue;
+        a = true;
+        const y = s * PAS - PAS, b = zi === 2 ? 12 : 11;
+        ctx.rect(bC[s] - bR[s] / 2 - b, y, bR[s] + 2 * b, PAS + 0.7);
+      }
+      if (a) { ctx.fillStyle = BORD[ZONES[zi].id]; ctx.fill(); }
+    }
+    // la chaussée
+    ctx.beginPath();
+    for (let s = 0; s < nbBandes; s++) ctx.rect(bC[s] - bR[s] / 2, s * PAS - PAS, bR[s], PAS + 0.7);
+    ctx.fillStyle = '#5a5d64'; ctx.fill();
+    // l'usure des roues, au milieu de chaque voie
+    ctx.beginPath();
+    for (let s = 0; s < nbBandes; s++) {
+      const n = bN[s], l = bR[s] / n, x0 = bC[s] - bR[s] / 2, y = s * PAS - PAS;
+      for (let i = 0; i < n; i++) { const m = x0 + (i + 0.5) * l; ctx.rect(m - 14, y, 6, PAS + 0.7); ctx.rect(m + 8, y, 6, PAS + 0.7); }
+    }
+    ctx.fillStyle = 'rgba(0,0,0,.07)'; ctx.fill();
+    // le bord de la chaussée, un peu sombre
+    ctx.beginPath();
+    for (let s = 0; s < nbBandes; s++) { const y = s * PAS - PAS; ctx.rect(bC[s] - bR[s] / 2 - 1.5, y, 1.5, PAS + 0.7); ctx.rect(bC[s] + bR[s] / 2, y, 1.5, PAS + 0.7); }
+    ctx.fillStyle = 'rgba(40,36,30,.35)'; ctx.fill();
+    // les lignes : continues au bord, pointillées entre les voies
+    ctx.beginPath();
+    for (let s = 0; s < nbBandes; s++) {
+      const y = s * PAS - PAS, c = bC[s], R = bR[s], n = bN[s];
+      ctx.rect(c - R / 2 + 3, y, 2.4, PAS + 0.7); ctx.rect(c + R / 2 - 5.4, y, 2.4, PAS + 0.7);
+      const ph = ((bW[s] % 76) + 76) % 76;
+      if (ph < 38) for (let i = 1; i < n; i++) ctx.rect(c - R / 2 + i * R / n - 1.2, y, 2.4, PAS + 0.7);
+    }
+    ctx.fillStyle = '#f3f0e6'; ctx.fill();
+  }
+
+  function dessinerOmbre(nom, x, y, a) {
+    const o = S[nom];
+    if (!o) return;
+    ctx.save(); ctx.translate(x + 3, y + 5); if (a) ctx.rotate(a);
+    ctx.drawImage(o.img, -o.w / 2, -o.h / 2, o.w, o.h);
+    ctx.restore();
+  }
+  function dessinerSprite(nom, x, y, a, w, h) {
+    const o = S[nom];
+    if (!o) return;
+    w = w || o.w; h = h || o.h;
+    if (a) { ctx.save(); ctx.translate(x, y); ctx.rotate(a); ctx.drawImage(o.img, -w / 2, -h / 2, w, h); ctx.restore(); }
+    else ctx.drawImage(o.img, x - w / 2, y - h / 2, w, h);
+  }
+
+  function propsDeCase(j, cote, z, w, R, c) {
+    // ce que l'on pose au bord de la route, toujours pareil au même endroit
+    const r = h01(j * 2 + (cote > 0 ? 1 : 0), 11), r2 = h01(j * 2 + (cote > 0 ? 1 : 0), 23);
+    switch (z) {
+      case 'monts':
+        if (r < 0.86) return ['platane' + Math.floor(r2 * 4), c + cote * (R / 2 + 26), 'o-arbre'];
+        if (r < 0.95) return ['botte', c + cote * (R / 2 + 52 + r2 * 30), ''];
+        return ['maison' + Math.floor(r2 * 6), c + cote * (R / 2 + 70), ''];
+      case 'descente':
+        if (r < 0.42) return ['arbre' + Math.floor(r2 * 3), c + cote * (R / 2 + 24), 'o-arbre'];
+        if (r < 0.75) return ['maison' + Math.floor(r2 * 6), c + cote * (R / 2 + 56 + r2 * 10), ''];
+        return null;
+      case 'lyon':
+        if (r < 0.5 && (j & 1)) return ['arbre' + Math.floor(r2 * 3), c + cote * (R / 2 + 19), 'o-arbre'];
+        return null;
+      case 'rhone':
+        if (cote > 0) return r < 0.7 ? ['arbre' + Math.floor(r2 * 3), c + R / 2 + 30 + r2 * 40, 'o-arbre'] : null;
+        return r < 0.05 ? ['peniche', 22, ''] : null;
+      default:
+        if (r < 0.45) return ['maison' + Math.floor(r2 * 6), c + cote * (R / 2 + 58), ''];
+        if (r < 0.8) return ['arbre' + Math.floor(r2 * 3), c + cote * (R / 2 + 24), 'o-arbre'];
+        return null;
+    }
+  }
+  function procheEvenement(w) {
+    const leg = legDe(w / KM);
+    for (let l = leg - 1; l <= leg + 1; l++) {
+      const e = evenements(l);
+      for (let i = 0; i < e.length; i++) if (Math.abs(e[i].w - w) < 70 && e[i].type !== 'gerard' && e[i].type !== 'partdieu') return true;
+    }
+    return false;
+  }
+  function dessinerDecor() {
+    const wMin = pos - (H - carY) - 70, wMax = pos + carY + 70;
+    const PASD = 64;
+    const j0 = Math.floor(wMin / PASD), j1 = Math.ceil(wMax / PASD);
+    for (let passe = 0; passe < 2; passe++) {
+      for (let j = j0; j <= j1; j++) {
+        const w = j * PASD + h01(j, 3) * 22;
+        if (dansTunnel(w)) continue;
+        const z = zoneP(posTrajet(w / KM)).id;
+        const c = centre(w), R = largeur(w), y = yEcran(w);
+        for (let cote = -1; cote <= 1; cote += 2) {
+          const pr = propsDeCase(j, cote, z, w, R, c);
+          if (!pr) continue;
+          if (cote > 0 && procheEvenement(w)) continue;
+          const nom = pr[0];
+          if (passe === 0) { if (pr[2]) dessinerOmbre(pr[2], pr[1] + 4, y + 4, 0); }
+          else {
+            const a = nom.startsWith('maison') ? (h01(j, 41) - 0.5) * 0.24 : nom === 'botte' ? h01(j, 9) * 3 : 0;
+            dessinerSprite(nom, pr[1], y, a);
+          }
+        }
+      }
+    }
+  }
+  function dessinerEvenements() {
+    const leg = legDe(pos / KM);
+    for (let l = leg - 1; l <= leg + 1; l++) {
+      const e = evenements(l);
+      for (let i = 0; i < e.length; i++) {
+        const ev = e[i];
+        const y = yEcran(ev.w);
+        if (y < -60 || y > H + 60) continue;
+        const c = centre(ev.w), R = largeur(ev.w);
+        if (ev.type === 'agglo' || ev.type === 'direction') {
+          // le panneau se tient sur le bas-côté droit, sans sortir de l'écran
+          const nom = ev.type === 'direction' ? 'direction' : 'agglo-' + ev.nom.toLowerCase() + (ev.barre ? '-barre' : '');
+          const sp = S[nom];
+          if (!sp) continue;
+          const w = sp.w * 0.86, h = sp.h * 0.86;
+          const x = Math.min(W - w / 2 + 6, c + R / 2 + 12 + w / 2);
+          dessinerSprite(nom, x, y - 10, 0, w, h);
+        } else if (ev.type === 'arret') {
+          const x = c + R / 2 + 44;
+          dessinerSprite('arret', x, y - 6, 0);
+          if (!prise && etat !== 'arrivee') dessinerSprite('secretaire', x - 6, y - 4, 0);
+        }
+      }
+    }
+  }
+
+  function dessinerObjets() {
+    // d'abord ce qui est au sol, puis les véhicules
+    for (let passe = 0; passe < 3; passe++) {
+      for (let i = 0; i < OBJ.length; i++) {
+        const o = OBJ[i];
+        if (!o.actif) continue;
+        const y = yEcran(o.w);
+        if (y < -o.hh - 90 || y > H + o.hh + 40) continue;
+        const x = centre(o.w) + o.off;
+        const sol = o.type === 'nid' || o.type === 'partdieu' || o.type === 'citron';
+        if (passe === 0 && sol) {
+          if (o.type === 'partdieu') dessinerPartDieu(o, x, y);
+          else if (o.type === 'citron') {
+            const b = Math.sin(temps * 6 + o.w * 0.01) * 1.5;
+            ctx.fillStyle = 'rgba(20,24,34,.16)'; ctx.beginPath(); ctx.ellipse(x + 2, y + 6, 9, 4, 0, 0, Math.PI * 2); ctx.fill();
+            dessinerSprite('citron', x, y - 2 + b, 0);
+          } else dessinerSprite(o.nom, x, y, 0);
+        }
+        if (sol) continue;
+        const a = Math.atan((centre(o.w + 24) - centre(o.w - 24)) / 48) * 0.85;
+        if (passe === 1 && o.ombre) dessinerOmbre(o.ombre, x, y, a);
+        if (passe === 2) dessinerSprite(o.nom, x, y, a);
+      }
+    }
+  }
+  function dessinerPartDieu(o, x, y) {
+    // la voie de droite part vers Part-Dieu : hachures, puis le panneau bleu au-dessus
+    const top = y - o.hh, h = o.hh * 2, l = o.hw + 7;
+    ctx.save();
+    ctx.beginPath(); ctx.rect(x - l, top, l * 2, h); ctx.clip();
+    ctx.fillStyle = 'rgba(255,255,255,.1)'; ctx.fillRect(x - l, top, l * 2, h);
+    ctx.strokeStyle = '#f3f0e6'; ctx.lineWidth = 3;
+    ctx.beginPath();
+    for (let yy = top - l * 2; yy < top + h + l * 2; yy += 18) { ctx.moveTo(x - l, yy); ctx.lineTo(x + l, yy - l * 1.2); }
+    ctx.stroke();
+    ctx.restore();
+    ctx.fillStyle = '#f3f0e6';
+    ctx.fillRect(x - l - 1.2, top, 2.4, h);
+    ctx.font = '900 13px Figtree, Arial, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.save(); ctx.translate(x, top + h * 0.55); ctx.rotate(-Math.PI / 2);
+    ctx.fillText('PART-DIEU', 0, 0);
+    ctx.restore();
+    dessinerSprite('partdieu', x + 2, top - 8, 0);
+  }
+
+  function dessinerChien(t) {
+    // la vedette promise, la tête par la fenêtre du passager (à l'arrière quand le secrétaire est monté)
+    const o = S.chien;
+    if (!o) return;
+    ctx.save();
+    ctx.translate(prise ? 23.5 : 24, prise ? 16 : -6);
+    ctx.rotate(0.22 + Math.sin(t * 11) * 0.07);
+    ctx.drawImage(o.img, -o.w / 2, -o.h / 2, o.w, o.h);
+    ctx.restore();
+  }
+  function dessinerMimine() {
+    const x = carX, y = carY;
+    // après un choc, Mimine clignote (à demi transparente) le temps de repartir
+    const clignote = invinc > 0 && etat === 'jeu' && Math.floor(invinc * 10) % 2 === 0;
+    if (clignote) ctx.globalAlpha = 0.38;
+    dessinerOmbre('o-mimine', x, y, angle);
+    ctx.save();
+    ctx.translate(x, y); ctx.rotate(angle);
+    // la queue de Mimine : elle bat doucement, et part de l'autre côté quand Mimine tourne
+    const bat = Math.sin(temps * 5.5) * 3.2, retard = Math.max(-9, Math.min(9, -vx / 70));
+    ctx.lineCap = 'round';
+    for (const [couleur, epaisseur] of [['#4f555d', 5.6], ['#959ca5', 3.8]]) {
+      ctx.strokeStyle = couleur; ctx.lineWidth = epaisseur;
+      ctx.beginPath(); ctx.moveTo(0, 32);
+      ctx.bezierCurveTo(bat * 0.6, 41, retard + bat * 1.6, 44, retard * 1.4 + bat * 2.2 + 4, 52);
+      ctx.stroke();
+    }
+    const o = S.mimine;
+    if (o) ctx.drawImage(o.img, -o.w / 2, -o.h / 2, o.w, o.h);
+    dessinerChien(temps);
+    ctx.restore();
+    ctx.globalAlpha = 1;
+  }
+  function dessinerParticules() {
+    for (let i = 0; i < PART.length; i++) {
+      const q = PART[i];
+      if (q.vie <= 0) continue;
+      ctx.globalAlpha = Math.max(0, q.vie / q.d) * 0.85;
+      ctx.fillStyle = q.c;
+      ctx.beginPath(); ctx.arc(q.x, q.y, q.r * (1.4 - q.vie / q.d * 0.4), 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function dessinerTunnel() {
+    // un tronçon couvert dans Lyon : murs, lampes orange, et la nuit autour des phares
+    const leg = legDe(pos / KM);
+    let a = Infinity, b = -Infinity;
+    for (let l = leg - 1; l <= leg + 1; l++) {
+      if (l < 0) continue;
+      const w0 = wDe(l, TUNNEL[0]), w1 = wDe(l, TUNNEL[1]);
+      const lo = Math.min(w0, w1), hi = Math.max(w0, w1);
+      if (hi > pos - (H - carY) - 50 && lo < pos + carY + 50) { a = lo; b = hi; }
+    }
+    if (a === Infinity) return false;
+    const yA = yEcran(b), yB = yEcran(a);     // yA en haut, yB en bas
+    const y0 = Math.max(-10, yA), y1 = Math.min(H + 10, yB);
+    if (y1 <= y0) return false;
+    // les murs
+    ctx.beginPath();
+    for (let s = 0; s < nbBandes; s++) {
+      if (!bT[s]) continue;
+      const y = s * PAS - PAS;
+      ctx.rect(0, y, bC[s] - bR[s] / 2 - 10, PAS + 0.7);
+      ctx.rect(bC[s] + bR[s] / 2 + 10, y, W, PAS + 0.7);
+    }
+    ctx.fillStyle = '#34353c'; ctx.fill();
+    ctx.beginPath();
+    for (let s = 0; s < nbBandes; s++) {
+      if (!bT[s]) continue;
+      const y = s * PAS - PAS;
+      ctx.rect(bC[s] - bR[s] / 2 - 14, y, 4, PAS + 0.7);
+      ctx.rect(bC[s] + bR[s] / 2 + 10, y, 4, PAS + 0.7);
+    }
+    ctx.fillStyle = '#6a6c74'; ctx.fill();
+    // la nuit, avec un fondu à l'entrée et à la sortie
+    if (!nuit) { nuit = document.createElement('canvas'); nuit.width = cv.width; nuit.height = cv.height; nctx = nuit.getContext('2d'); }
+    nctx.setTransform(1, 0, 0, 1, 0, 0);
+    nctx.clearRect(0, 0, nuit.width, nuit.height);
+    nctx.setTransform(k, 0, 0, k, 0, 0);
+    nctx.globalCompositeOperation = 'source-over';
+    const gr = nctx.createLinearGradient(0, yA, 0, yB);
+    const f = Math.min(0.3, 110 / Math.max(1, yB - yA));
+    gr.addColorStop(0, 'rgba(8,10,20,0)'); gr.addColorStop(f, 'rgba(8,10,20,.64)');
+    gr.addColorStop(1 - f, 'rgba(8,10,20,.64)'); gr.addColorStop(1, 'rgba(8,10,20,0)');
+    nctx.fillStyle = gr; nctx.fillRect(0, y0, W, y1 - y0);
+    nctx.globalCompositeOperation = 'destination-out';
+    // les phares de Mimine
+    const ca = Math.cos(angle), sa = Math.sin(angle);
+    const fx = carX + sa * 34, fy = carY - ca * 34;
+    const ph = nctx.createRadialGradient(fx, fy - 70, 8, fx, fy - 70, 120);
+    ph.addColorStop(0, 'rgba(0,0,0,.95)'); ph.addColorStop(1, 'rgba(0,0,0,0)');
+    nctx.fillStyle = ph;
+    nctx.beginPath(); nctx.moveTo(fx - 12, fy); nctx.lineTo(fx - 70, fy - 200); nctx.lineTo(fx + 70, fy - 200); nctx.lineTo(fx + 12, fy); nctx.closePath(); nctx.fill();
+    const au = nctx.createRadialGradient(carX, carY, 10, carX, carY, 60);
+    au.addColorStop(0, 'rgba(0,0,0,.7)'); au.addColorStop(1, 'rgba(0,0,0,0)');
+    nctx.fillStyle = au; nctx.fillRect(carX - 60, carY - 60, 120, 120);
+    // les lampes
+    const pasL = 92;
+    for (let w = Math.floor((pos - (H - carY)) / pasL) * pasL; w < pos + carY; w += pasL) {
+      if (!dansTunnel(w)) continue;
+      const y = yEcran(w), c = centre(w), R = largeur(w);
+      for (const x of [c - R / 2 - 12, c + R / 2 + 12]) {
+        const lg = nctx.createRadialGradient(x, y, 1, x, y, 34);
+        lg.addColorStop(0, 'rgba(0,0,0,.8)'); lg.addColorStop(1, 'rgba(0,0,0,0)');
+        nctx.fillStyle = lg; nctx.fillRect(x - 34, y - 34, 68, 68);
+      }
+    }
+    nctx.globalCompositeOperation = 'source-over';
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(nuit, 0, 0); ctx.restore();
+    // les lampes allumées et les feux arrière
+    for (let w = Math.floor((pos - (H - carY)) / pasL) * pasL; w < pos + carY; w += pasL) {
+      if (!dansTunnel(w)) continue;
+      const y = yEcran(w), c = centre(w), R = largeur(w);
+      ctx.fillStyle = '#ffb347';
+      ctx.beginPath(); ctx.arc(c - R / 2 - 12, y, 2.6, 0, Math.PI * 2); ctx.arc(c + R / 2 + 12, y, 2.6, 0, Math.PI * 2); ctx.fill();
+    }
+    for (let i = 0; i < OBJ.length; i++) {
+      const o = OBJ[i];
+      if (!o.actif || o.type !== 'voiture' || !dansTunnel(o.w)) continue;
+      const y = yEcran(o.w) + 36, x = centre(o.w) + o.off;
+      ctx.fillStyle = 'rgba(255,70,50,.85)';
+      ctx.beginPath(); ctx.arc(x - 13, y, 2.4, 0, Math.PI * 2); ctx.arc(x + 13, y, 2.4, 0, Math.PI * 2); ctx.fill();
+    }
+    return true;
+  }
+
+  function dessinerDoigt() {
+    if (etat !== 'jeu') return;
+    const x = cibleX, y = Math.min(H - 40, carY + 120);
+    ctx.fillStyle = 'rgba(30,41,68,.16)'; ctx.strokeStyle = 'rgba(30,41,68,.4)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(x, y, 17, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  }
+
+  function render() {
+    let sx = 0, sy = 0;
+    if (secousse > 0) { const s = secousse / 0.32 * 4; sx = (Math.random() * 2 - 1) * s; sy = (Math.random() * 2 - 1) * s; }
+    ctx.setTransform(k, 0, 0, k, sx * k, sy * k);
+    calculerBandes();
+    dessinerSol();
+    dessinerRoute();
+    dessinerLisieres();
+    dessinerDecor();
+    dessinerEvenements();
+    dessinerObjets();
+    dessinerMimine();
+    dessinerParticules();
+    dessinerTunnel();
+    if (DEMO) dessinerDoigt();
+  }
+
+  /* ================= le tableau de bord ================= */
+  let hudKm = -1, hudVies = -1, hudCit = -1, hudX = -1;
+  function majHud(force) {
+    const d = Math.floor(pos / 100);
+    if (force || d !== hudKm) { hudKm = d; $('#h-km').textContent = virgule(d / 10); }
+    if (force || vies !== hudVies) { hudVies = vies; $('#h-vies').textContent = '♥'.repeat(Math.max(0, vies)) + '♡'.repeat(Math.max(0, 3 - vies)); }
+    if (force || citrons !== hudCit) { hudCit = citrons; $('#h-cit').textContent = citrons; }
+    const p = posTrajet(pos / KM) / TRAJET;
+    const x = Math.round(p * 1000);
+    if (force || x !== hudX) {
+      hudX = x;
+      $('#h-mimine').style.left = (p * 100).toFixed(1) + '%';
+      $('#h-fait').style.width = (p * 100).toFixed(1) + '%';
+      const retour = legDe(pos / KM) & 1;
+      $('#h-fait').style.left = retour ? (p * 100).toFixed(1) + '%' : '0';
+      $('#h-fait').style.width = retour ? ((1 - p) * 100).toFixed(1) + '%' : (p * 100).toFixed(1) + '%';
+    }
+  }
+
+  /* ================= la boucle ================= */
+  let dernier = 0, acc = 0;
+  const DT = 1 / 120;
+  const mesures = new Float32Array(240); let iMes = 0, nMes = 0;
+  function frame(t) {
+    if (!dernier) dernier = t;
+    let dt = (t - dernier) / 1000;
+    dernier = t;
+    if (dt > 0.05) dt = 0.05;
+    const t0 = performance.now();
+    if (etat === 'jeu' || etat === 'arret' || etat === 'fin') {
+      acc += dt;
+      let n = 0;
+      while (acc >= DT && n++ < 8 && (etat === 'jeu' || etat === 'arret' || etat === 'fin')) { step(DT); acc -= DT; }
+      if (etat !== 'jeu' && etat !== 'arret' && etat !== 'fin') acc = 0;
+      majHud(false);
+    } else if (etat === 'arrivee' || etat === 'intro') {
+      temps += dt;
+      if (bulleT > 0) { bulleT -= dt; if (bulleT <= 0) bulleEl.classList.remove('vue'); }
+    }
+    if (etat !== 'chargement') render();
+    mesures[iMes] = performance.now() - t0; iMes = (iMes + 1) % mesures.length; nMes = Math.min(nMes + 1, mesures.length);
+    requestAnimationFrame(frame);
+  }
+
+  /* ================= les doigts et le clavier ================= */
+  let doigt = null, clavier = 0, dernierX = 0, geste = false;
+  document.addEventListener('pointerdown', () => { geste = true; }, true);
+  document.addEventListener('touchstart', () => { geste = true; }, { capture: true, passive: true });
+  const GAIN = 1.3;
+  function recaler() { if (doigt) { doigt.c0 = cibleX; doigt.x0 = dernierX; } }
+  const debut = (x, id) => { if (etat !== 'jeu' || DEMO) return; doigt = { id, x0: x, c0: cibleX }; dernierX = x; };
+  const bouge = (x, id) => { if (!doigt || id !== doigt.id) return; dernierX = x; cibleX = doigt.c0 + (x - doigt.x0) / (cssW / W) * GAIN; };
+  const fin = (id) => { if (doigt && id === doigt.id) doigt = null; };
+  if (window.PointerEvent) {
+    jeu.addEventListener('pointerdown', (e) => { if (e.target.closest('button, .ecran')) return; debut(e.clientX, e.pointerId); });
+    window.addEventListener('pointermove', (e) => bouge(e.clientX, e.pointerId));
+    window.addEventListener('pointerup', (e) => fin(e.pointerId));
+    window.addEventListener('pointercancel', (e) => fin(e.pointerId));
+  } else {
+    jeu.addEventListener('touchstart', (e) => { const t = e.changedTouches[0]; if (e.target.closest('button, .ecran')) return; debut(t.clientX, t.identifier); }, { passive: true });
+    window.addEventListener('touchmove', (e) => { for (const t of e.changedTouches) bouge(t.clientX, t.identifier); }, { passive: true });
+    window.addEventListener('touchend', (e) => { for (const t of e.changedTouches) fin(t.identifier); });
+  }
+  jeu.addEventListener('touchmove', (e) => { if (!e.target.closest('.ecran')) e.preventDefault(); }, { passive: false });
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') clavier = -1;
+    else if (e.key === 'ArrowRight') clavier = 1;
+    else if (e.key === ' ' && etat === 'intro') demarrer();
+  });
+  window.addEventListener('keyup', (e) => { if ((e.key === 'ArrowLeft' && clavier < 0) || (e.key === 'ArrowRight' && clavier > 0)) clavier = 0; });
+
+  function pause() {
+    if (etat !== 'jeu' && etat !== 'arret') return;
+    avantPause = etat; etat = 'pause'; doigt = null; clavier = 0;
+    montrer('#e-pause');
+  }
+  function reprendre() {
+    if (etat !== 'pause') return;
+    cacher('#e-pause'); etat = avantPause; dernier = 0;
+  }
+  $('#b-pause').addEventListener('click', pause);
+  $('#b-reprendre').addEventListener('click', reprendre);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
+  $('#b-go').addEventListener('click', demarrer);
+  $('#b-rejouer').addEventListener('click', demarrer);
+  $('#b-repart').addEventListener('click', () => {
+    cacher('#e-arrivee');
+    prise = true; etat = 'jeu'; facteur = 0.08; invinc = 0.8;
+    prochainRang = Math.max(prochainRang, pos + carY + 300);
+    bulle('Le retour. Ça accélère.', 2, 2.4);
+  });
+  function copieAncienne(t) {
+    const ta = document.createElement('textarea');
+    ta.value = t; ta.setAttribute('aria-hidden', 'true');
+    ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px;border:0;padding:0';
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    try { ta.setSelectionRange(0, t.length); } catch (e) {}
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    ta.blur(); ta.remove();
+    return ok;
+  }
+  $('#b-copier').addEventListener('click', async () => {
+    const t = texteScore();
+    let ok = false;
+    try { await navigator.clipboard.writeText(t); ok = true; } catch (e) { ok = copieAncienne(t); }
+    if (ok) $('#b-copier').textContent = 'Copié ✓';
+    else {
+      const f = $('#copie'); f.value = t; f.hidden = false; f.focus(); f.select();
+      $('#b-copier').textContent = 'Sélectionné, copie-le';
+    }
+  });
+
+  /* ================= le départ ================= */
+  async function preparer() {
+    mesurer();
+    try {
+      await Promise.race([document.fonts.load('900 11px Figtree'), new Promise((r) => setTimeout(r, 1800))]);
+      await Promise.race([document.fonts.load('800 10px Figtree'), new Promise((r) => setTimeout(r, 600))]);
+    } catch (e) {}
+    await preparerDessins(params.get('couleur') ? '#' + params.get('couleur') : '#959ca5');
+    kSprites = k;
+    nouvellePartie();
+    etat = 'intro';
+    majIntroRecord();
+    $('#b-go').disabled = false;
+    requestAnimationFrame(frame);
+    if (DEMO && params.has('auto')) setTimeout(demarrer, 600);
+  }
+  let attenteResize = 0;
+  window.addEventListener('resize', () => {
+    clearTimeout(attenteResize);
+    attenteResize = setTimeout(async () => {
+      const kAvant = k;
+      mesurer();
+      if (Math.abs(k - kAvant) / kAvant > 0.04) { await preparerDessins(params.get('couleur') ? '#' + params.get('couleur') : '#959ca5'); kSprites = k; }
+    }, 200);
+  });
+
+  // pour les essais automatiques
+  window.__mimine = {
+    etat: () => {
+      const tri = Array.from(mesures.slice(0, nMes)).sort((a, b) => a - b);
+      return { etat, km: Math.floor(pos / 100) / 10, vies, citrons, record: record / 10, prise, zone: zoneP(posTrajet(pos / KM)).id,
+        v: Math.round(v), objets: OBJ.filter((o) => o.actif).length, imageMs50: tri[Math.floor(tri.length * 0.5)] || 0, imageMsMax: tri[tri.length - 1] || 0 };
+    },
+    demarrer, pause, reprendre,
+    sauter: (km) => { pos = km * KM; prochainRang = pos + carY + 200; for (const o of OBJ) o.actif = false; carX = cibleX = centre(pos); zonePrec = zoneP(posTrajet(km)).id; legPrec = legDe(km); },
+    vies: (n) => { vies = n; majHud(true); },
+    rater: (t) => { RATER.add(t); ratesFaits.delete(t); },
+    score: () => texteScore(),
+  };
+  preparer();
+})();
+</script>
+</body>
+</html>

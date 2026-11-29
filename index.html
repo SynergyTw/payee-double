@@ -1,0 +1,1430 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1e2944">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="J’ai négocié.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Payée double">
+<meta property="og:description" content="J’ai négocié.">
+<meta property="og:url" content="https://synergytw.github.io/payee-double/">
+<meta property="og:image" content="https://synergytw.github.io/payee-double/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231e2944'/%3E%3Crect x='8' y='5' width='16' height='22' rx='2.5' fill='%2393a6ba'/%3E%3Cpath d='M11 9h10M11 11.5h10' stroke='%2356687d' stroke-width='1.3'/%3E%3Crect x='12' y='14' width='8' height='6' rx='1' fill='%23fffdf8'/%3E%3Crect x='20.5' y='17' width='1.6' height='5' rx='.8' fill='%2356687d'/%3E%3Ccircle cx='25' cy='25' r='4.5' fill='%23f2cf3b'/%3E%3C/svg%3E">
+<title>Payée double</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Caveat:wght@600;700&family=Courier+Prime:wght@400;700&family=Figtree:wght@400;500;600;700;800;900&family=Fraunces:ital,wght@0,600;0,800;1,500&display=swap">
+<style>
+:root{
+  --ink:#1e2944;--ink-2:#5b6479;--paper:#fffdf8;--paper-2:#f6f1e5;--line:#e4dac6;
+  --lemon:#f2cf3b;--lemon-2:#fff3b8;--red:#c33a2f;
+  --mur:#e8e2d4;--mur-2:#ddd5c4;--sol:#b8a68a;
+  --metal:#93a6ba;--metal-c:#b9c8d6;--metal-f:#6f8399;--metal-ff:#56687d;
+  --f-titre:Fraunces,Georgia,serif;--f-texte:Figtree,system-ui,-apple-system,sans-serif;--f-tape:'Courier Prime','Courier New',monospace;--f-main:Caveat,cursive;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;background:var(--ink)}
+body{min-height:100vh;font-family:var(--f-texte);color:var(--ink);background:var(--ink);overscroll-behavior-y:none;
+  -webkit-tap-highlight-color:transparent}
+button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer}
+[hidden]{display:none!important}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+.ecran{min-height:100vh;min-height:100dvh;position:relative}
+#app{max-width:540px;margin:0 auto;box-shadow:0 0 60px rgba(0,0,0,.35)}
+
+/* ---------- les apparitions ---------- */
+.appear{animation:apparait .5s cubic-bezier(.2,.85,.3,1) both}
+@keyframes apparait{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ---------- 1. le message ---------- */
+#s-message{background:#eef0f4;display:flex;flex-direction:column}
+.tel-entete{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:11px;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 12px;
+  background:rgba(255,255,255,.94);border-bottom:1px solid #dde1e8;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.tel-entete .av{width:40px;height:40px;flex:none}
+.tel-entete b{display:block;font:800 16px/1.2 var(--f-texte)}
+.tel-entete span{display:block;font:600 12.5px/1.2 var(--f-texte);color:#2f9a5a}
+.deja{margin-left:auto;padding:9px 12px;border-radius:999px;background:#eef0f4;font:700 12.5px/1 var(--f-texte);color:var(--ink-2)}
+.fil{flex:1;padding:18px 14px 12px;display:flex;flex-direction:column;justify-content:flex-end;gap:7px}
+.jourfil{align-self:center;margin:4px 0 12px;font:700 11.5px/1 var(--f-texte);letter-spacing:.06em;text-transform:uppercase;color:#7c8497;
+  background:#e1e4ea;border-radius:999px;padding:6px 11px}
+.msg{max-width:78%;padding:10px 14px;border-radius:20px;font:500 16.5px/1.35 var(--f-texte);animation:bulle .32s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes bulle{from{opacity:0;transform:translateY(8px) scale(.94)}to{opacity:1;transform:none}}
+.msg.lui{align-self:flex-start;background:#fff;color:var(--ink);border-bottom-left-radius:6px;box-shadow:0 1px 2px rgba(20,30,50,.08)}
+.msg.elle{align-self:flex-end;background:var(--lemon);color:#3a2f05;border-bottom-right-radius:6px}
+.msg.tape{display:flex;gap:5px;padding:14px 16px}
+.msg.tape i{width:8px;height:8px;border-radius:50%;background:#aab1bf;animation:point 1s infinite}
+.msg.tape i:nth-child(2){animation-delay:.15s}.msg.tape i:nth-child(3){animation-delay:.3s}
+@keyframes point{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+.choix{position:sticky;bottom:0;padding:10px 14px calc(env(safe-area-inset-bottom,0px) + 16px);display:flex;flex-wrap:wrap;gap:9px;justify-content:flex-end;
+  background:linear-gradient(to bottom,rgba(238,240,244,0),#eef0f4 26%)}
+.puce{padding:12px 17px;border-radius:999px;border:2px solid var(--ink);background:#fff;font:700 15.5px/1 var(--f-texte);color:var(--ink);
+  animation:apparait .35s cubic-bezier(.2,.85,.3,1) both}
+.puce:active{transform:scale(.97)}
+.suite{display:block;margin:18px auto 0;padding:15px 26px;border-radius:999px;background:var(--ink);color:#fff;font:800 16.5px/1 var(--f-texte);
+  box-shadow:0 4px 0 #0f1730}
+.suite:active{transform:translateY(2px);box-shadow:0 2px 0 #0f1730}
+
+/* ---------- 2. le contrat ---------- */
+#s-contrat{background:radial-gradient(120% 70% at 50% 0%,#2b3a5f 0%,var(--ink) 60%);padding:calc(env(safe-area-inset-top,0px) + 26px) 16px calc(env(safe-area-inset-bottom,0px) + 30px)}
+.contrat{position:relative;max-width:380px;margin:0 auto;background:var(--paper);border-radius:6px;padding:24px 20px 22px;
+  box-shadow:0 22px 50px rgba(5,8,20,.45);background-image:repeating-linear-gradient(to bottom,transparent 0 31px,rgba(30,41,68,.045) 31px 32px)}
+.contrat::before{content:'';position:absolute;top:0;left:0;right:0;height:6px;border-radius:6px 6px 0 0;
+  background:repeating-linear-gradient(90deg,var(--lemon) 0 14px,var(--ink) 14px 28px)}
+.c-entete{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-top:6px}
+.c-entete small{font:700 10.5px/1.3 var(--f-tape);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.contrat h1{font:800 27px/1.05 var(--f-titre);margin-top:10px;letter-spacing:-.01em}
+.contrat h1 em{font-style:italic;font-weight:500;color:var(--red)}
+.champs{margin-top:16px;border-top:1.5px solid var(--ink)}
+.champ{display:grid;grid-template-columns:104px 1fr;gap:10px;padding:9px 0;border-bottom:1px dashed #cfc5b0}
+.champ dt{font:700 10.5px/1.45 var(--f-tape);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);padding-top:2px}
+.champ dd{font:600 15px/1.35 var(--f-texte)}
+.champ dd small{display:block;font:500 13px/1.35 var(--f-texte);color:var(--ink-2)}
+.c-bas{margin-top:18px;display:flex;align-items:center;gap:12px}
+.c-bas p{flex:1;font:500 13px/1.35 var(--f-texte);color:var(--ink-2)}
+.btn-pointer{flex:none;padding:14px 20px;border-radius:12px;background:var(--ink);color:#fff;font:800 16px/1 var(--f-texte);box-shadow:0 4px 0 #0f1730;
+  display:flex;align-items:center;gap:8px}
+.btn-pointer:active{transform:translateY(2px);box-shadow:0 2px 0 #0f1730}
+.btn-pointer svg{width:18px;height:18px}
+
+/* ---------- la pointeuse et son ticket ---------- */
+.pointeuse{position:relative;width:118px;flex:none}
+.pointeuse .boitier{position:relative;z-index:2;background:linear-gradient(#3a4256,#262c3b);border-radius:10px;padding:8px 8px 9px;box-shadow:0 3px 0 #141824,0 8px 18px rgba(0,0,0,.25)}
+.pointeuse .ecr{background:#0d1a12;border-radius:5px;padding:5px 6px 4px;text-align:center;box-shadow:inset 0 2px 4px rgba(0,0,0,.6)}
+.pointeuse .ecr b{display:block;font:700 22px/1 var(--f-tape);color:#7dff9e;letter-spacing:.04em;text-shadow:0 0 6px rgba(80,255,130,.55)}
+.pointeuse .ecr small{display:block;font:700 8.5px/1.3 var(--f-tape);color:#5fcf7d;letter-spacing:.1em;text-transform:uppercase}
+.pointeuse .fente{height:5px;margin:7px 10px 0;border-radius:3px;background:#0b0e16}
+.ticket{position:absolute;z-index:1;left:12px;right:12px;top:66px;background:#fffef9;border-radius:0 0 3px 3px;padding:8px 6px 9px;text-align:center;
+  font:700 10.5px/1.35 var(--f-tape);color:#2a2f3a;box-shadow:0 6px 12px rgba(0,0,0,.18);transform-origin:top;transform:scaleY(0);opacity:0}
+.ticket.sort{animation:imprime 1.1s steps(9,end) forwards}
+.ticket.arrache{animation:arrache .6s ease-in forwards}
+@keyframes arrache{from{transform:none;opacity:1}to{transform:translate(10px,18px) rotate(-8deg);opacity:0}}
+@keyframes imprime{0%{transform:scaleY(.05);opacity:1}100%{transform:scaleY(1);opacity:1}}
+.ticket::after{content:'';position:absolute;left:0;right:0;bottom:-5px;height:6px;
+  background:linear-gradient(-45deg,transparent 3px,#fffef9 0) 0 0/8px 6px,linear-gradient(45deg,transparent 3px,#fffef9 0) 0 0/8px 6px}
+.ticket u{text-decoration:none;display:block;color:var(--red);margin-top:3px}
+
+/* ---------- 3. le vestiaire ---------- */
+#s-vestiaire{background:linear-gradient(var(--mur) 0,var(--mur) 86%,var(--sol) 86%);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 24px)}
+.v-haut{display:flex;gap:12px;align-items:flex-start;padding:calc(env(safe-area-inset-top,0px) + 18px) 16px 6px}
+.v-titres{flex:1;min-width:0}
+.v-titres small{display:block;font:800 11px/1.2 var(--f-texte);letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.v-titres h1{font:800 34px/1 var(--f-titre);letter-spacing:-.015em;margin-top:6px}
+.v-titres p{font:600 13.5px/1.35 var(--f-texte);color:var(--ink-2);margin-top:7px}
+.v-ligne{margin:12px 16px 0;display:flex;justify-content:space-between;align-items:center;font:700 12px/1 var(--f-tape);letter-spacing:.05em;
+  text-transform:uppercase;color:var(--ink-2)}
+.v-ligne b{color:var(--ink)}
+
+.mur{position:relative;margin:12px 12px 0;padding:10px 8px 12px;border-radius:8px 8px 4px 4px;
+  background:linear-gradient(#5f7186,#4e5f73);box-shadow:0 10px 24px rgba(30,41,68,.25),inset 0 2px 0 rgba(255,255,255,.18)}
+.casiers{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.casier{position:relative;display:block;width:100%;padding-bottom:132%;border-radius:5px;perspective:520px;-webkit-perspective:520px}
+.dedans{position:absolute;top:0;left:0;right:0;bottom:0;border-radius:5px;overflow:hidden;
+  background:radial-gradient(90% 70% at 50% 40%,#3c4658 0%,#232938 75%);box-shadow:inset 0 3px 8px rgba(0,0,0,.55),inset 0 -2px 0 rgba(255,255,255,.06)}
+.dedans::after{content:'';position:absolute;left:8%;right:8%;top:28%;height:3px;border-radius:2px;background:#596377;box-shadow:0 2px 3px rgba(0,0,0,.4)}
+.dedans .contenu{position:absolute;left:8%;right:8%;bottom:6%;height:70%;display:flex;align-items:flex-end;justify-content:center}
+.dedans .contenu svg{width:100%;height:100%}
+.porte{position:absolute;top:0;left:0;right:0;bottom:0;transform-origin:0 50%;-webkit-transform-origin:0 50%;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;
+  transition:transform .8s cubic-bezier(.22,.95,.3,1.04)}
+.casier.ouvert .porte{transform:rotateY(-108deg)}
+.face{position:absolute;top:0;left:0;right:0;bottom:0;border-radius:5px;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.face.avant{background:linear-gradient(100deg,var(--metal-c) 0%,var(--metal) 38%,var(--metal) 70%,var(--metal-f) 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),inset -2px 0 0 rgba(0,0,0,.12)}
+.face.arriere{transform:rotateY(180deg);background:linear-gradient(100deg,#7d8ea2,#5c6d82);box-shadow:inset 0 0 0 1px rgba(255,255,255,.15)}
+.grilles{position:absolute;left:22%;right:22%;top:8%;height:15%;
+  background:repeating-linear-gradient(to bottom,var(--metal-ff) 0 2px,transparent 2px 5px);opacity:.75;border-radius:1px}
+.etiq{position:absolute;left:50%;top:31%;transform:translateX(-50%) rotate(-2deg);min-width:34px;padding:2px 6px 0;background:var(--paper);
+  border-radius:2px;box-shadow:0 1px 2px rgba(0,0,0,.25);font:700 22px/1.05 var(--f-main);color:var(--ink);text-align:center}
+.poignee{position:absolute;right:11%;top:52%;width:6px;height:20%;border-radius:4px;background:linear-gradient(90deg,#4d5d70,#a7b6c6);
+  box-shadow:0 1px 2px rgba(0,0,0,.35)}
+.cadenas{position:absolute;right:4%;top:73%;width:30%;height:auto}
+.casier.jour .face.avant{box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),0 0 0 3px var(--lemon),0 0 18px 3px rgba(242,207,59,.75);
+  animation:luit 1.6s ease-in-out infinite}
+@keyframes luit{50%{box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),0 0 0 3px var(--lemon),0 0 26px 7px rgba(242,207,59,.95)}}
+.casier.jour .cadenas{display:none}
+.casier.dispo .cadenas{display:none}
+.casier.dispo .face.avant::after{content:'';position:absolute;top:7%;right:9%;width:10px;height:10px;border-radius:50%;background:var(--lemon);
+  box-shadow:0 0 0 2px rgba(255,255,255,.7),0 0 8px rgba(242,207,59,.8)}
+.casier.non .face.avant{filter:saturate(.85)}
+.casier.secoue{animation:secoue .42s cubic-bezier(.36,.07,.19,.97)}
+@keyframes secoue{20%,60%{transform:translateX(-3px)}40%,80%{transform:translateX(3px)}}
+.plinthe{height:12px;margin:6px -8px -12px;border-radius:0 0 4px 4px;background:linear-gradient(#3b4858,#2c3644)}
+
+.bas{position:relative;height:150px;margin-top:-2px}
+.banc{position:absolute;left:8%;right:30%;bottom:22px;height:44px}
+.tuteur{position:absolute;right:7%;bottom:14px;width:118px;height:118px;transition:transform .5s}
+.tuteur svg{width:100%;height:100%}
+.queue{transform-box:fill-box;transform-origin:10% 90%;animation:queue .45s ease-in-out infinite alternate}
+@keyframes queue{from{transform:rotate(-14deg)}to{transform:rotate(16deg)}}
+.v-pied{text-align:center;font:600 13.5px/1.4 var(--f-texte);color:#5a4a33;margin-top:6px;padding:0 20px}
+
+/* ---------- la bulle ---------- */
+.bulle{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);z-index:30;width:max-content;max-width:calc(100% - 32px);
+  transform:translate(-50%,12px);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;
+  background:var(--ink);color:#fff;border-radius:16px;padding:12px 16px;font:700 15px/1.35 var(--f-texte);text-align:center;box-shadow:0 10px 28px rgba(0,0,0,.3)}
+.bulle.vue{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- la feuille d'une case ---------- */
+.feuille{position:fixed;top:0;left:0;right:0;bottom:0;z-index:20;display:flex;flex-direction:column;justify-content:flex-end;background:rgba(14,18,32,.55)}
+.feuille .carte{position:relative;width:100%;max-width:540px;margin:0 auto;max-height:88vh;max-height:94dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--paper);border-radius:26px 26px 0 0;
+  padding:12px 20px calc(env(safe-area-inset-bottom,0px) + 22px);box-shadow:0 -14px 40px rgba(0,0,0,.3);animation:monte .5s cubic-bezier(.2,.9,.3,1) both}
+@keyframes monte{from{transform:translateY(100%)}to{transform:none}}
+.feuille .poignee-f{width:42px;height:5px;border-radius:3px;background:#d8cfbd;margin:0 auto 10px}
+.f-sur{font:800 11px/1 var(--f-texte);letter-spacing:.14em;text-transform:uppercase;color:var(--red);text-align:center}
+.f-titre{font:800 28px/1.08 var(--f-titre);text-align:center;margin-top:8px}
+.f-dit{font:600 16.5px/1.4 var(--f-texte);text-align:center;margin-top:12px}
+.f-dit.cite{font-style:italic;color:var(--ink-2);font-weight:500}
+.f-dit .qui{display:block;font:700 11px/1.4 var(--f-tape);letter-spacing:.06em;text-transform:uppercase;color:#9a917d;font-style:normal;margin-top:3px}
+.f-dessin{display:flex;justify-content:center;align-items:flex-end;gap:6px;margin-top:10px}
+.f-btn{display:block;width:100%;margin-top:20px;padding:15px 20px;border-radius:999px;background:var(--ink);color:#fff;font:800 17px/1 var(--f-texte);box-shadow:0 4px 0 #0f1730}
+.f-btn:active{transform:translateY(2px);box-shadow:0 2px 0 #0f1730}
+a.f-btn{text-align:center;text-decoration:none}
+.saute{animation:saute .7s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes saute{0%{transform:translateY(40px) scale(.6);opacity:0}60%{transform:translateY(-10px) scale(1.04);opacity:1}100%{transform:none}}
+
+/* ---------- les scènes des casiers ---------- */
+.scene{position:relative;display:flex;justify-content:center;align-items:flex-end;margin-top:12px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.opt{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 8px 11px;border-radius:16px;background:#fff;border:2px solid var(--line);
+  font:700 13.5px/1.2 var(--f-texte);color:var(--ink);text-align:center;transition:border-color .2s,transform .15s,background .2s}
+.opt svg{width:70px;height:58px}
+.opt.cq-opt svg{width:92px;height:62px}
+.opt:active{transform:scale(.97)}
+.opt.choisi{border-color:var(--ink);background:var(--lemon-2)}
+.opt.fait{opacity:.45}
+.opt.large{grid-column:1/-1;flex-direction:row;justify-content:center;gap:10px;padding:12px}
+.opt.large svg{width:40px;height:40px}
+.com{min-height:2.7em;margin-top:12px;font:600 16px/1.4 var(--f-texte);text-align:center;color:var(--ink)}
+.com.cite{font-style:italic;font-weight:500;color:var(--ink-2)}
+.com .qui{display:block;font:700 11px/1.4 var(--f-tape);letter-spacing:.06em;text-transform:uppercase;color:#9a917d;font-style:normal;margin-top:3px}
+.indice{font:600 13px/1.3 var(--f-texte);color:#9a917d;text-align:center;margin-top:6px}
+.secr{width:190px;height:200px;cursor:pointer}
+.secr .rougeur{transition:opacity .5s}
+.secr.tremble{animation:gene .5s ease-in-out}
+@keyframes gene{25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+.cq{transition:opacity .25s}
+/* le frigo */
+.frigo{gap:14px;align-items:flex-end;background:linear-gradient(#e6f0fa,#f6faff);border-radius:18px;padding:12px 10px 10px;overflow:hidden}
+.thermo-bloc{position:relative;padding-top:38px}
+.thermo{width:62px;height:190px;display:block}
+.thermo .merc{transform-box:fill-box;transform-origin:50% 100%;transition:transform 1s cubic-bezier(.3,.9,.3,1)}
+.degres{position:absolute;left:50%;top:0;transform:translateX(-50%);white-space:nowrap;font:800 28px/1 var(--f-titre);color:#3a7bd5;transition:color 1s}
+.chien-bloc{position:relative}
+.chien-froid{width:150px;height:150px;display:block}
+.brr{position:absolute;right:-4px;top:2px;z-index:1;background:#fff;border-radius:12px 12px 12px 3px;padding:5px 9px;font:700 14px/1 var(--f-texte);color:#3a7bd5;
+  box-shadow:0 2px 6px rgba(30,41,68,.15)}
+.chien-froid.grelotte{animation:grelotte .18s linear infinite}
+@keyframes grelotte{0%,100%{transform:translateX(0)}25%{transform:translateX(-2px)}75%{transform:translateX(2px)}}
+.givre{position:absolute;left:0;right:0;top:0;bottom:0;pointer-events:none;border-radius:16px;
+  background:radial-gradient(60% 40% at 0 0,rgba(190,225,255,.55),transparent 70%),radial-gradient(50% 40% at 100% 0,rgba(190,225,255,.45),transparent 70%);transition:opacity 1.2s}
+/* la carte de fidélité */
+.vente{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;margin-top:14px;background:#fff;border:2px solid var(--line);border-radius:18px;padding:12px}
+.vente .av{width:64px;height:64px}
+.vente p{font:600 15px/1.35 var(--f-texte)}
+.vente p small{display:block;font:700 10.5px/1.4 var(--f-tape);letter-spacing:.06em;text-transform:uppercase;color:#9a917d;margin-bottom:3px}
+.vente .chien-vient{grid-column:1/-1;display:flex;justify-content:center}
+.vente .chien-vient svg{width:120px;height:120px}
+
+/* ---------- casier n°6 : la BD du racket ---------- */
+.bd{position:relative;margin-top:14px;border:3px solid #111;border-radius:8px;overflow:hidden;background:#101a3a;box-shadow:4px 4px 0 #111;
+  -webkit-user-select:none;user-select:none;touch-action:manipulation;cursor:pointer}
+.bd svg{display:block;width:100%;height:auto}
+.bd-cap{position:absolute;left:8px;top:8px;z-index:3;max-width:70%;background:#f2cf3b;color:#111;border:2px solid #111;padding:4px 8px;
+  font:700 12.5px/1.25 var(--f-texte);box-shadow:2px 2px 0 #111;transform:rotate(-1deg)}
+.bd-bulle{position:absolute;z-index:4;max-width:46%;background:#fff;color:#111;border:2.5px solid #111;border-radius:16px;padding:6px 10px;
+  font:800 13.5px/1.2 var(--f-texte);text-align:center;transform:translate(-50%,-100%);animation:bd-pop .28s cubic-bezier(.2,1.6,.4,1) both}
+.bd-bulle::after{content:'';position:absolute;left:var(--q,50%);bottom:-11px;width:14px;height:12px;background:#fff;border:2.5px solid #111;border-top:0;border-left:0;
+  transform:translateX(-50%) skewX(var(--sk,-25deg)) rotate(45deg) scale(.8);border-radius:0 0 3px 0}
+.bd-bulle.cri{background:#fff8c6}
+@keyframes bd-pop{from{opacity:0;transform:translate(-50%,-80%) scale(.6)}to{opacity:1;transform:translate(-50%,-100%) scale(1)}}
+.onoma{position:absolute;z-index:5;font:400 34px/1 Bangers,Impact,'Arial Black',sans-serif;letter-spacing:1px;color:#f2cf3b;-webkit-text-stroke:2px #111;
+  paint-order:stroke fill;text-shadow:3px 3px 0 #c33a2f;pointer-events:none;animation:onoma .75s cubic-bezier(.2,1.5,.4,1) forwards}
+@keyframes onoma{0%{opacity:0;transform:translate(-50%,-50%) rotate(var(--r,-10deg)) scale(.3)}25%{opacity:1;transform:translate(-50%,-50%) rotate(var(--r,-10deg)) scale(1.15)}
+  75%{opacity:1;transform:translate(-50%,-50%) rotate(var(--r,-10deg)) scale(1)}100%{opacity:0;transform:translate(-50%,-80%) rotate(var(--r,-10deg)) scale(.9)}}
+.bd-coup{position:absolute;left:50%;bottom:8px;z-index:5;transform:translateX(-50%);white-space:nowrap;background:#111;color:#f2cf3b;padding:4px 10px;border-radius:4px;
+  font:400 17px/1 Bangers,Impact,sans-serif;letter-spacing:1px;animation:bd-pop2 .3s ease both}
+@keyframes bd-pop2{from{opacity:0;transform:translate(-50%,6px)}to{opacity:1;transform:translate(-50%,0)}}
+.vies-r{position:absolute;z-index:3;top:9px;right:8px;display:flex;flex-direction:column;gap:5px;align-items:flex-end}
+.vies-r div{display:flex;align-items:center;gap:5px;font:400 12px/1 Bangers,Impact,sans-serif;letter-spacing:1px;color:#fff}
+.vies-r i{display:block;width:70px;height:8px;border:2px solid #111;background:#2b2f3d;border-radius:3px;overflow:hidden}
+.vies-r i b{display:block;height:100%;width:100%;background:#e8452f;transition:width .3s}
+/* les mouvements */
+.bd .g{transition:transform .35s cubic-bezier(.3,1.3,.5,1)}
+.bd .r1,.bd .r2{transform-box:fill-box;transform-origin:50% 100%}
+.bd .r1{transform:translateX(160px)}.bd .r2{transform:translateX(140px)}
+.bd .r1.la,.bd .r2.la{transform:none}
+.bd .heros{transform:translate(0,-330px)}
+.bd .heros.la{transform:none;transition:transform .5s cubic-bezier(.6,0,.4,1.4)}
+.bd .heros.la.frappe-1{transform:translateX(32px)}.bd .heros.la.frappe-2{transform:translate(66px,-26px)}
+.bd .r1.prend{transform:translate(9px,-3px) rotate(6deg)}.bd .r2.prend{transform:translate(9px,-3px) rotate(7deg)}
+.bd .r1.ko,.bd .r2.ko{transform:translate(18px,8px) rotate(80deg);transition:transform .6s cubic-bezier(.5,0,.6,1.6)}
+.bd .cape{transform-box:fill-box;transform-origin:50% 0;animation:cape .5s ease-in-out infinite alternate}
+@keyframes cape{from{transform:skewX(-5deg) scaleX(.96)}to{transform:skewX(6deg) scaleX(1.04)}}
+.bd .masque{transition:transform .8s cubic-bezier(.3,1.2,.5,1),opacity .8s}
+.bd .masque.vole{transform:translate(20px,-120px) rotate(160deg);opacity:0}
+.bd .visage{opacity:0;transition:opacity .4s .2s}.bd .visage.vu{opacity:1}
+.bd .etoiles{opacity:0;transition:opacity .3s}.bd .etoiles.vu{opacity:1}
+.bd .etoiles g{transform-box:fill-box;transform-origin:50% 50%;animation:tourne 1.2s linear infinite}
+@keyframes tourne{to{transform:rotate(360deg)}}
+.bd .yeux-ko{opacity:0}.bd .ko .yeux-ko{opacity:1}.bd .ko .yeux-ok{opacity:0}
+.bd .pansement{opacity:0;transition:opacity .2s}.bd .pansement.vu{opacity:1}
+.bd .trott{transform:translateX(460px)}
+.bd .trott.passe{transform:translateX(-340px);transition:transform 1.6s cubic-bezier(.4,0,.6,1)}
+.bd .tel{transition:opacity .1s}.bd .tel.vole{opacity:0}
+.bd .dent,.bd .goutte{position:absolute;z-index:4;pointer-events:none}
+.bd .dent{width:9px;height:11px;background:#fff;border:2px solid #111;border-radius:3px 3px 5px 5px;animation:dent 1s cubic-bezier(.3,.6,.6,1) forwards}
+@keyframes dent{0%{transform:translate(0,0) rotate(0)}40%{transform:translate(var(--dx,30px),-46px) rotate(220deg)}100%{transform:translate(calc(var(--dx,30px) * 1.6),70px) rotate(520deg);opacity:0}}
+.bd .goutte{width:8px;height:11px;background:#d8232a;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;animation:goutte .8s ease-out forwards}
+@keyframes goutte{0%{transform:translate(0,0) scale(1)}100%{transform:translate(var(--dx,20px),var(--dy,30px)) scale(.6);opacity:0}}
+.bd.secoue{animation:secoue .3s}
+.bd-fin{margin-top:4px}
+.bd-case{position:absolute;z-index:6;right:7px;bottom:9px;width:48%;border:3px solid #111;background:#fff;box-shadow:3px 3px 0 #111;transform:rotate(2deg);
+  animation:bd-case .45s cubic-bezier(.2,1.5,.4,1) both}
+.bd-case svg{display:block;width:100%;height:auto}
+.bd-case b{display:block;padding:3px 6px 4px;font:400 13px/1 Bangers,Impact,sans-serif;letter-spacing:1px;color:#111;text-align:center}
+@keyframes bd-case{from{opacity:0;transform:rotate(-8deg) scale(.5)}to{opacity:1;transform:rotate(2deg) scale(1)}}
+
+/* ---------- avant le 1er décembre ---------- */
+#s-avant{display:flex;align-items:center;justify-content:center;padding:30px 22px;background:radial-gradient(120% 70% at 50% 0%,#2b3a5f 0%,var(--ink) 60%);color:#fff;text-align:center}
+#s-avant h1{font:800 34px/1.05 var(--f-titre)}
+#s-avant p{font:500 16px/1.45 var(--f-texte);color:#c9d0e2;margin-top:12px}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <defs>
+    <clipPath id="clipAv"><circle cx="50" cy="50" r="50"/></clipPath>
+    <clipPath id="clipTeteBerger"><path d="M50 22C67 22 76 33 76 48C76 63 69 74 50 78C31 74 24 63 24 48C24 33 33 22 50 22Z"/></clipPath>
+    <symbol id="citron" viewBox="0 0 120 120">
+      <path d="M18 64C23 64 25 46 42 40C53 36 67 36 78 40C95 46 97 64 102 64C97 64 95 82 78 88C67 92 53 92 42 88C25 82 23 64 18 64Z" fill="#f2cf3b" stroke="#c9a51e" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M38 54C45 47 54 45 62 45" fill="none" stroke="#fff6c8" stroke-width="4" stroke-linecap="round"/>
+      <path d="M66 39C70 28 81 22 92 24C88 34 78 40 66 39Z" fill="#6a9a42" stroke="#4f7a2f" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M68 38C75 33 82 29 90 26" fill="none" stroke="#4f7a2f" stroke-width="1.2"/>
+    </symbol>
+    <!-- Enzo, le secrétaire du comité -->
+    <symbol id="av-enzo" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="50" fill="#d6dcf0"/>
+      <g clip-path="url(#clipAv)">
+        <path d="M10 104Q12 80 50 76Q88 80 90 104Z" fill="#f8f7f2"/>
+        <path d="M42 60L42 76Q50 81 58 76L58 60Z" fill="#e3b18c"/>
+        <path d="M39.5 76.5Q50 84 60.5 76.5" fill="none" stroke="#dedbd1" stroke-width="2"/>
+        <path d="M41.5 77Q50 89 58.5 77" fill="none" stroke="#d6a83a" stroke-width="1.3"/>
+        <ellipse cx="30.5" cy="47" rx="3.6" ry="5.2" fill="#e8b994"/>
+        <ellipse cx="69.5" cy="47" rx="3.6" ry="5.2" fill="#e8b994"/>
+        <ellipse cx="50" cy="46" rx="19.5" ry="22.5" fill="#f2caa7"/>
+        <path d="M30.8 47Q31.5 67 50 69.5Q68.5 67 69.2 47Q67 58 61 60.5Q50 64 39 60.5Q33 58 30.8 47Z" fill="#9b774f" opacity=".85"/>
+        <path d="M43 55.6Q50 53 57 55.6" fill="none" stroke="#9b774f" stroke-width="2.4" stroke-linecap="round" opacity=".8"/>
+        <path d="M44.5 58.6Q50 62 55.5 58.6" fill="none" stroke="#7a3f33" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M50 45Q53 51 49.5 52.5" fill="none" stroke="#d29b78" stroke-width="1.4" stroke-linecap="round"/>
+        <ellipse cx="42" cy="44" rx="2.1" ry="2.4" fill="#3b2d24"/>
+        <ellipse cx="58" cy="44" rx="2.1" ry="2.4" fill="#3b2d24"/>
+        <path d="M37.5 38.6Q42 36.6 46 38.1" fill="none" stroke="#7d5c3a" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M54 38.1Q58 36.6 62.5 38.6" fill="none" stroke="#7d5c3a" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M29 46Q25 32 32 25Q35 15 46 15Q51 9 58 14Q69 13 71 24Q76 33 71 46Q69 37 64 33Q63 36 60 35Q57 31 52 32Q53 27 48 29Q44 33 40 31Q40 35 36 34Q32 38 29 46Z" fill="#8b6943"/>
+        <path d="M37 20Q43 16 47 21M55 18Q61 16 64 21M32 29Q35 26 38 28" fill="none" stroke="#b08e60" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M47 15Q45 8 50 6Q48 11 52.5 14Z" fill="#8b6943"/>
+      </g>
+    </symbol>
+    <!-- le berger américain (bleu merle, un œil bleu) : la vedette promise, devenue tuteur -->
+    <symbol id="ch-jp" viewBox="0 0 100 100">
+      <path d="M22 72Q50 100 78 72L86 100H14Z" fill="#f7f3ea"/>
+      <path d="M30 86Q33 91 36 87M64 87Q67 91 70 86" stroke="#ddd5c4" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+      <use href="#ch-jp-tete" xlink:href="#ch-jp-tete" x="0" y="0" width="100" height="100"/>
+    </symbol>
+    <symbol id="ch-jp-tete" viewBox="0 0 100 100">
+      <path d="M27 40L22 15Q22 10 27 12L45 27Z" fill="#9aa3b0"/>
+      <path d="M22 15Q22 10 27 12L33 17Q27 23 19 22Z" fill="#2b2f38"/>
+      <path d="M73 40L78 15Q78 10 73 12L55 27Z" fill="#2b2f38"/>
+      <path d="M78 15Q78 10 73 12L67 17Q73 23 81 22Z" fill="#5d6573"/>
+      <path d="M50 22C67 22 76 33 76 48C76 63 69 74 50 78C31 74 24 63 24 48C24 33 33 22 50 22Z" fill="#9aa3b0"/>
+      <g clip-path="url(#clipTeteBerger)">
+        <path d="M50 20C62 20 80 26 78 44C76 52 68 50 62 47C57 44 55 36 50 34Z" fill="#2b2f38"/>
+        <ellipse cx="33" cy="30" rx="6" ry="4" fill="#5d6573"/>
+        <ellipse cx="29" cy="52" rx="4" ry="5" fill="#2b2f38"/>
+        <ellipse cx="72" cy="58" rx="3" ry="4" fill="#5d6573"/>
+        <circle cx="40" cy="24" r="2.4" fill="#2b2f38"/>
+      </g>
+      <ellipse cx="35" cy="61" rx="8" ry="6.5" fill="#b86a35"/>
+      <ellipse cx="65" cy="61" rx="8" ry="6.5" fill="#b86a35"/>
+      <path d="M48 26Q50 24 52 26L54.5 46Q62.5 50 63.5 61Q63.5 74 50 76Q36.5 74 36.5 61Q37.5 50 45.5 46Z" fill="#f7f3ea"/>
+      <ellipse cx="38.5" cy="37.5" rx="3.6" ry="2.5" fill="#b86a35"/>
+      <ellipse cx="61.5" cy="37.5" rx="3.6" ry="2.5" fill="#b86a35"/>
+      <circle cx="39.5" cy="45" r="3.6" fill="#6fb3d9"/><circle cx="39.5" cy="45" r="1.7" fill="#1f2a36"/><circle cx="40.8" cy="43.8" r="1.1" fill="#fff"/>
+      <circle cx="60.5" cy="45" r="3.6" fill="#5a3418"/><circle cx="60.5" cy="45" r="1.7" fill="#21130a"/><circle cx="61.8" cy="43.8" r="1.1" fill="#fff"/>
+      <path d="M44 56Q50 53 56 56Q56 61 50 62.5Q44 61 44 56Z" fill="#1d1f25"/>
+      <path d="M46.8 56Q48.6 55 50.6 55.4" stroke="#fff" stroke-opacity=".45" stroke-width="1.1" stroke-linecap="round" fill="none"/>
+      <path d="M50 62.5V66M50 66Q46.5 69.5 42.5 67M50 66Q53.5 69.5 57.5 67" stroke="#1d1f25" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+    </symbol>
+    <!-- le tuteur assis près du banc, avec son badge -->
+    <symbol id="dessin-tuteur" viewBox="0 0 120 120">
+      <ellipse cx="62" cy="114" rx="42" ry="5" fill="#000" opacity=".15"/>
+      <g class="queue"><path d="M86 106Q104 104 108 84Q110 76 104 72Q108 86 96 94Q90 98 84 98Z" fill="#9aa3b0"/><path d="M104 72Q110 76 108 84Q106 80 102 79Z" fill="#f7f3ea"/></g>
+      <ellipse cx="39" cy="101" rx="15" ry="12" fill="#8f98a6"/><ellipse cx="83" cy="101" rx="15" ry="12" fill="#9aa3b0"/>
+      <ellipse cx="34" cy="98" rx="6" ry="5" fill="#2b2f38" opacity=".85"/>
+      <path d="M42 72Q36 96 40 112H82Q86 96 80 72Q61 63 42 72Z" fill="#9aa3b0"/>
+      <ellipse cx="46" cy="86" rx="6" ry="9" fill="#2b2f38"/><ellipse cx="77" cy="92" rx="4" ry="6.5" fill="#5d6573"/>
+      <path d="M51 70Q61 75 71 70Q76 88 71 108H51Q46 88 51 70Z" fill="#f7f3ea"/>
+      <rect x="47" y="91" width="11" height="22" rx="5.5" fill="#f7f3ea"/><rect x="64" y="91" width="11" height="22" rx="5.5" fill="#f7f3ea"/>
+      <path d="M50 109v4M54 109v4M67 109v4M71 109v4" stroke="#ddd5c4" stroke-width="1.1" stroke-linecap="round"/>
+      <ellipse cx="49" cy="92" rx="3.4" ry="2.4" fill="#b86a35"/><ellipse cx="73" cy="92" rx="3.4" ry="2.4" fill="#b86a35"/>
+      <!-- le cordon et le badge de tuteur -->
+      <path d="M53 70L58 84M69 70L64 84" stroke="#c33a2f" stroke-width="1.8" stroke-linecap="round"/>
+      <rect x="53" y="83" width="16" height="12" rx="2" fill="#fffdf8" stroke="#1e2944" stroke-width="1"/>
+      <use href="#citron" xlink:href="#citron" x="54" y="83.5" width="8" height="8"/>
+      <path d="M62.5 87h4.5M62.5 90.5h3" stroke="#1e2944" stroke-width="1.1" stroke-linecap="round"/>
+      <use href="#ch-jp-tete" xlink:href="#ch-jp-tete" x="11" y="-7" width="100" height="100"/>
+    </symbol>
+    <!-- le t-shirt de l'intérim -->
+    <symbol id="tshirt" viewBox="0 0 120 100">
+      <path d="M38 8Q60 18 82 8L112 24L100 46L88 40V94H32V40L20 46L8 24Z" fill="#f2cf3b" stroke="#b8961a" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M38 8Q60 24 82 8" fill="none" stroke="#b8961a" stroke-width="2"/>
+      <path d="M32 40V94" stroke="#d9b72a" stroke-width="2"/>
+      <use href="#citron" xlink:href="#citron" x="45" y="34" width="30" height="30"/>
+      <text x="60" y="80" text-anchor="middle" font-family="Figtree, Arial, sans-serif" font-weight="900" font-size="8.6" fill="#1e2944" letter-spacing=".3">CLÉMENCE</text>
+    </symbol>
+    <symbol id="cadenas" viewBox="0 0 24 28">
+      <path d="M6.5 12V8.5a5.5 5.5 0 0 1 11 0V12" fill="none" stroke="#3d4b5c" stroke-width="3"/>
+      <rect x="3" y="11" width="18" height="15" rx="3" fill="#c9a23a"/>
+      <rect x="3" y="11" width="18" height="5" rx="2" fill="#e2bd52"/>
+      <circle cx="12" cy="18.5" r="2.2" fill="#5a4415"/><rect x="11" y="19" width="2" height="4" rx="1" fill="#5a4415"/>
+    </symbol>
+    <!-- Gérard : doyen, rarement consulté (le même que dans le n°2) -->
+    <symbol id="av-gerard" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="50" fill="#cdd6bd"/>
+      <g clip-path="url(#clipAv)">
+        <path d="M8 104Q10 79 50 75Q90 79 92 104Z" fill="#a8855a"/>
+        <path d="M42 60L42 76L50 98L58 76L58 60Z" fill="#f4f1e8"/>
+        <path d="M42 60L42 74Q50 79 58 74L58 60Z" fill="#e3b18c"/>
+        <path d="M42.5 74.5L47.5 82L50 77.5ZM57.5 74.5L52.5 82L50 77.5Z" fill="#e2ddcf"/>
+        <path d="M42.5 75L50 98M57.5 75L50 98" stroke="#8d6d45" stroke-width="1.8"/>
+        <circle cx="50" cy="95" r="1.4" fill="#5e4a30"/>
+        <ellipse cx="30.5" cy="47" rx="3.6" ry="5.2" fill="#e8b994"/>
+        <ellipse cx="69.5" cy="47" rx="3.6" ry="5.2" fill="#e8b994"/>
+        <ellipse cx="50" cy="46" rx="19.5" ry="22.5" fill="#f2caa7"/>
+        <path d="M30.8 47Q31.5 67 50 69.5Q68.5 67 69.2 47Q67 58 61 60.5Q50 64 39 60.5Q33 58 30.8 47Z" fill="#bdb8ae" opacity=".95"/>
+        <path d="M39.5 55.4Q45 50.4 50 53.6Q55 50.4 60.5 55.4Q56 59 50 56.8Q44 59 39.5 55.4Z" fill="#a9a49b"/>
+        <path d="M45 61.6Q50 58.4 55 61.6" fill="none" stroke="#7a3f33" stroke-width="1.7" stroke-linecap="round"/>
+        <path d="M50 45.5Q53 50.5 49.5 52" fill="none" stroke="#d29b78" stroke-width="1.4" stroke-linecap="round"/>
+        <circle cx="42" cy="44.6" r="1.8" fill="#3b2d24"/>
+        <circle cx="58" cy="44.6" r="1.8" fill="#3b2d24"/>
+        <circle cx="42" cy="44.6" r="6" fill="#fff" fill-opacity=".18" stroke="#4a4038" stroke-width="1.5"/>
+        <circle cx="58" cy="44.6" r="6" fill="#fff" fill-opacity=".18" stroke="#4a4038" stroke-width="1.5"/>
+        <path d="M48 44.2Q50 42.6 52 44.2M36 44H30.8M64 44H69.2" fill="none" stroke="#4a4038" stroke-width="1.5"/>
+        <path d="M35.5 35.4Q41 34.8 46.6 38.4" fill="none" stroke="#a9a49b" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M53.4 38.4Q59 34.8 64.5 35.4" fill="none" stroke="#a9a49b" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M29.6 46Q28 36 32 31Q33 37 35.5 39.5ZM70.4 46Q72 36 68 31Q67 37 64.5 39.5Z" fill="#bdb8ae"/>
+        <g transform="rotate(-8 50 24)">
+          <ellipse cx="50" cy="27" rx="23.5" ry="7" fill="#2c2c36"/>
+          <path d="M27 27Q29 14 50 12.5Q71 14 73 27Z" fill="#2c2c36"/>
+          <path d="M50 12.8L51.4 7.6" stroke="#2c2c36" stroke-width="2.6" stroke-linecap="round"/>
+        </g>
+      </g>
+    </symbol>
+    <!-- les casquettes du secrétaire (dans le repère de son portrait : la tête est au centre, en haut) -->
+    <symbol id="cq-magasin" viewBox="12 -16 82 60">
+      <ellipse cx="50" cy="33.5" rx="18" ry="3" fill="#000" opacity=".12"/>
+      <path d="M29 27Q29 7 50 6Q71 7 71 27Z" fill="#f2cf3b" stroke="#c9a51e" stroke-width="1"/>
+      <path d="M50 6V27M40 8Q37 16 37 27M60 8Q63 16 63 27" stroke="#d8b52b" stroke-width="1" fill="none"/>
+      <circle cx="50" cy="6.5" r="2" fill="#d8b52b"/>
+      <use href="#citron" xlink:href="#citron" x="42" y="11" width="16" height="16"/>
+      <path d="M27 27Q50 22 73 27Q76 31 72 33Q50 28 28 33Q24 31 27 27Z" fill="#e2bd2e" stroke="#c9a51e" stroke-width="1"/>
+    </symbol>
+    <symbol id="cq-bob" viewBox="12 -16 82 60">
+      <ellipse cx="50" cy="34" rx="20" ry="3" fill="#000" opacity=".12"/>
+      <path d="M31 25Q32 5 50 4Q68 5 69 25Z" fill="#8a9a5b"/>
+      <path d="M38 7Q36 15 36 25M62 7Q64 15 64 25" stroke="#7a8a4d" stroke-width="1" fill="none"/>
+      <path d="M31 21Q50 25 69 21L69 25.5Q50 29.5 31 25.5Z" fill="#6f7d45"/>
+      <path d="M20 26Q50 37 80 26Q82 31 76 33Q50 42 24 33Q18 31 20 26Z" fill="#7d8d50"/>
+      <path d="M24 30Q50 39 76 30" stroke="#6f7d45" stroke-width="1" fill="none" stroke-dasharray="2 2"/>
+      <g transform="translate(40 13) rotate(-12)"><ellipse cx="0" cy="0" rx="5.6" ry="3.2" fill="#e08a3c"/><path d="M-4.6 0L-9 -3.4V3.4Z" fill="#e08a3c"/><circle cx="2.6" cy="-.6" r=".9" fill="#1e2944"/></g>
+      <path d="M64 21L70 16.5M70 16.5L72 19M70 16.5Q73 22 70 25" stroke="#c33a2f" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      <circle cx="70" cy="16.5" r="1.6" fill="#f7f3ea"/>
+    </symbol>
+    <symbol id="cq-lutin" viewBox="12 -16 82 60">
+      <path d="M29 26Q33 4 54 -4Q70 -10 82 -1Q72 2 67 10Q71 18 71 26Z" fill="#c33a2f"/>
+      <path d="M60 -1Q70 -7 82 -1Q72 2 67 10Q66 4 60 -1Z" fill="#9e2c22"/>
+      <path d="M26 22Q50 30 74 22Q76 27 74 32Q50 40 26 32Q24 27 26 22Z" fill="#f7f3ea"/>
+      <path d="M30 26Q32 24 34 27M40 29Q42 27 44 30M54 30Q56 28 58 30M66 27Q68 25 70 27" stroke="#e1d8c8" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+      <circle cx="84" cy="0" r="5.8" fill="#fff" stroke="#e5ddd0" stroke-width="1"/>
+      <circle cx="82.6" cy="-1.4" r="1.8" fill="#f5f1ea"/>
+    </symbol>
+    <symbol id="cq-chad" viewBox="12 -16 82 60">
+      <path d="M37 9Q50 -5 63 9Q50 3 37 9Z" fill="#141419"/>
+      <path d="M29 27Q29 7 50 6Q71 7 71 27Z" fill="#24242c"/>
+      <path d="M50 6V27M40 8Q37 16 37 27M60 8Q63 16 63 27" stroke="#3a3a46" stroke-width="1" fill="none"/>
+      <path d="M43 27Q50 16 57 27Z" fill="#8b6943"/><path d="M43.5 24.5H56.5" stroke="#5c5c66" stroke-width="1.6"/>
+    </symbol>
+    <symbol id="lunettes-chad" viewBox="0 0 100 100">
+      <rect x="34.5" y="39" width="14" height="9.5" rx="3.4" fill="#121218"/><rect x="51.5" y="39" width="14" height="9.5" rx="3.4" fill="#121218"/>
+      <path d="M48.5 42Q50 40.6 51.5 42M34.5 41.2L30 40M65.5 41.2L70 40" stroke="#121218" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      <path d="M37 41.5L41 41.5M54 41.5L58 41.5" stroke="#fff" stroke-width="1.1" stroke-linecap="round" opacity=".55"/>
+    </symbol>
+    <!-- de quoi réchauffer la salle de pause -->
+    <symbol id="o-boule" viewBox="0 0 100 90">
+      <path d="M31 11Q50 19 69 11L89 25L81 48L73 44V85H27V44L19 48L11 25Z" fill="#f1e9db" stroke="#ddd0bb" stroke-width="2" stroke-linejoin="round"/>
+      <g fill="#f8f3ea" stroke="#e1d6c4" stroke-width="1.2">
+        <circle cx="13" cy="26" r="4"/><circle cx="17" cy="35" r="4"/><circle cx="20" cy="44" r="4"/><circle cx="87" cy="26" r="4"/><circle cx="83" cy="35" r="4"/><circle cx="80" cy="44" r="4"/>
+        <circle cx="29" cy="56" r="3.6"/><circle cx="29" cy="68" r="3.6"/><circle cx="29" cy="80" r="3.6"/><circle cx="71" cy="56" r="3.6"/><circle cx="71" cy="68" r="3.6"/><circle cx="71" cy="80" r="3.6"/>
+        <circle cx="36" cy="85" r="3.6"/><circle cx="46" cy="86" r="3.6"/><circle cx="56" cy="86" r="3.6"/><circle cx="65" cy="85" r="3.6"/>
+      </g>
+      <path d="M38 10Q50 22 62 10L60 5Q50 13 40 5Z" fill="#e6dac6"/>
+      <path d="M50 17V84" stroke="#bfae94" stroke-width="2"/><rect x="47.5" y="20" width="5" height="7" rx="1.2" fill="#a89478"/>
+      <path d="M34 62Q38 66 44 64M66 62Q62 66 56 64" stroke="#d6c8b0" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M36 30q2-2 4 0M58 34q2-2 4 0M40 48q2-2 4 0M60 52q2-2 4 0M38 74q2-2 4 0M58 76q2-2 4 0" stroke="#e2d6c2" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="o-poches" viewBox="0 0 100 90">
+      <path d="M14 22H86V64Q86 82 68 82H32Q14 82 14 64Z" fill="#c9a98a" stroke="#a98a6c" stroke-width="2"/>
+      <path d="M20 28H80V62Q80 76 66 76H34Q20 76 20 62Z" fill="none" stroke="#e8d9c5" stroke-width="1.6" stroke-dasharray="3 3"/>
+      <g fill="#fbf6ee" stroke="#e5d9c7" stroke-width="1.2">
+        <circle cx="18" cy="20" r="6"/><circle cx="28" cy="16" r="6.5"/><circle cx="39" cy="18" r="6"/><circle cx="50" cy="15" r="6.8"/><circle cx="61" cy="18" r="6"/><circle cx="72" cy="16" r="6.5"/><circle cx="82" cy="20" r="6"/>
+        <circle cx="24" cy="25" r="5"/><circle cx="45" cy="24" r="5"/><circle cx="66" cy="24" r="5"/>
+      </g>
+      <path d="M44 50h12M44 56h12" stroke="#a98a6c" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="o-plaid" viewBox="0 0 100 90">
+      <defs><pattern id="tartan" width="16" height="16" patternUnits="userSpaceOnUse">
+        <rect width="16" height="16" fill="#b8423a"/><rect x="0" y="5" width="16" height="6" fill="#2f5d45" opacity=".75"/><rect x="5" y="0" width="6" height="16" fill="#2f5d45" opacity=".6"/>
+        <rect x="0" y="7.5" width="16" height="1" fill="#f2e3b6" opacity=".8"/><rect x="7.5" y="0" width="1" height="16" fill="#f2e3b6" opacity=".7"/></pattern></defs>
+      <path d="M10 30Q10 22 18 22H82Q90 22 90 30V48H10Z" fill="url(#tartan)" stroke="#7d2a24" stroke-width="2"/>
+      <path d="M8 46Q8 40 16 40H84Q92 40 92 46V70Q92 76 84 76H16Q8 76 8 70Z" fill="url(#tartan)" stroke="#7d2a24" stroke-width="2"/>
+      <path d="M14 76v7M20 76v7M26 76v7M32 76v7M38 76v7M44 76v7M50 76v7M56 76v7M62 76v7M68 76v7M74 76v7M80 76v7M86 76v7" stroke="#b8423a" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M8 52H92" stroke="#7d2a24" stroke-width="1.4" opacity=".5"/>
+    </symbol>
+    <symbol id="o-choco" viewBox="0 0 100 90">
+      <path d="M38 14q-5 -6 0 -12M50 14q-5 -6 0 -12M62 14q-5 -6 0 -12" stroke="#cfc7ba" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <path d="M72 38Q88 38 88 52Q88 66 70 66" stroke="#e2dccf" stroke-width="7" fill="none"/>
+      <path d="M22 24H74V70Q74 84 60 84H36Q22 84 22 70Z" fill="#efe9de" stroke="#d6cdbd" stroke-width="2"/>
+      <ellipse cx="48" cy="24" rx="26" ry="6" fill="#6b3f26"/>
+      <rect x="34" y="18" width="7" height="7" rx="2" fill="#fff" transform="rotate(12 37 21)"/><rect x="47" y="17" width="7" height="7" rx="2" fill="#f7c9d6" transform="rotate(-10 50 20)"/><rect x="58" y="20" width="6" height="6" rx="2" fill="#fff" transform="rotate(20 61 23)"/>
+      <path d="M40 50Q44 42 48 50Q44 60 40 50ZM48 52Q52 44 56 52Q52 62 48 52Z" fill="#d4b35f"/><path d="M48 52V66" stroke="#9a8a4a" stroke-width="1.4"/>
+    </symbol>
+    <!-- la carte de fidélité -->
+    <symbol id="o-carte" viewBox="0 0 100 70">
+      <rect x="4" y="6" width="92" height="58" rx="8" fill="#1e2944"/>
+      <rect x="4" y="6" width="92" height="16" rx="8" fill="#f2cf3b"/><rect x="4" y="14" width="92" height="8" fill="#f2cf3b"/>
+      <use href="#citron" xlink:href="#citron" x="66" y="28" width="26" height="26"/>
+      <rect x="12" y="32" width="36" height="5" rx="2.5" fill="#fffdf8" opacity=".85"/><rect x="12" y="42" width="26" height="4" rx="2" fill="#fffdf8" opacity=".5"/>
+      <rect x="12" y="51" width="44" height="4" rx="2" fill="#fffdf8" opacity=".35"/>
+    </symbol>
+    <!-- Mimine, de face : sa Peugeot 208 grise, avec un côté chat (et les crocs lumineux de la 208) -->
+    <symbol id="mimine-face" viewBox="0 0 180 130">
+      <ellipse cx="90" cy="122" rx="74" ry="7" fill="#000" opacity=".16"/>
+      <path d="M150 74Q172 66 170 40Q169 24 158 22Q166 32 162 46Q158 62 142 66Z" fill="#9aa1a9" stroke="#575d65" stroke-width="2" stroke-linejoin="round"/>
+      <rect x="30" y="98" width="24" height="22" rx="6" fill="#1b1c20"/><rect x="126" y="98" width="24" height="22" rx="6" fill="#1b1c20"/>
+      <path d="M52 32Q56 26 64 26H116Q124 26 128 32L140 62H40Z" fill="#8c939b" stroke="#575d65" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M57 35Q60 31 66 31H114Q120 31 123 35L132 58H48Z" fill="#2c3a4c"/>
+      <path d="M62 36L86 36L64 56H52Z" fill="#fff" opacity=".18"/>
+      <!-- le petit citron qui pend au rétroviseur -->
+      <path d="M100 31V41" stroke="#d9d2c0" stroke-width="1"/><use href="#citron" xlink:href="#citron" x="92" y="38" width="16" height="16"/>
+      <path d="M56 30L62 6L78 28Z" fill="#9aa1a9" stroke="#575d65" stroke-width="2" stroke-linejoin="round"/><path d="M61 26L64 13L72 25Z" fill="#f4a7b9"/>
+      <path d="M124 30L118 6L102 28Z" fill="#9aa1a9" stroke="#575d65" stroke-width="2" stroke-linejoin="round"/><path d="M119 26L116 13L108 25Z" fill="#f4a7b9"/>
+      <use href="#ch-jp-tete" xlink:href="#ch-jp-tete" x="46" y="22" width="40" height="40"/>
+      <path d="M22 70Q22 60 34 60H146Q158 60 158 70V100Q158 108 150 108H30Q22 108 22 100Z" fill="#9aa1a9" stroke="#575d65" stroke-width="2"/>
+      <path d="M26 66Q90 58 154 66" stroke="#c9ced4" stroke-width="3" fill="none" stroke-linecap="round" opacity=".9"/>
+      <ellipse cx="22" cy="58" rx="7" ry="5" fill="#8c939b" stroke="#575d65" stroke-width="1.6"/><ellipse cx="158" cy="58" rx="7" ry="5" fill="#8c939b" stroke="#575d65" stroke-width="1.6"/>
+      <!-- la calandre de la 208 -->
+      <path d="M58 90H122L117 106H63Z" fill="#2a2e35"/><path d="M61 95H119M62.5 100H117.5" stroke="#3d434c" stroke-width="1.6"/>
+      <!-- les phares : des yeux de chat, dont un qui fait un clin d'œil ; et les crocs lumineux qui descendent -->
+      <path d="M36 78Q50 64 64 76Q50 88 36 78Z" fill="#fff7dc" stroke="#575d65" stroke-width="1.6"/><ellipse cx="50" cy="77" rx="2.6" ry="7" fill="#2a2414"/><circle cx="52.4" cy="73.6" r="1.6" fill="#fff"/>
+      <path d="M116 78Q130 72 144 78" stroke="#3a3f46" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M40 83L35 101M140 83L145 101" stroke="#fffbe8" stroke-width="3.4" stroke-linecap="round"/>
+      <path d="M85 80H95L90 86Z" fill="#f08f9a"/>
+      <path d="M82 88Q86 93 90 88Q94 93 98 88" stroke="#3a3f46" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      <g stroke="#2e3238" stroke-width="1.6" stroke-linecap="round"><path d="M70 84L28 80M70 88L26 90M70 92L30 100M110 84L152 80M110 88L154 90M110 92L150 100"/></g>
+      <rect x="70" y="100" width="40" height="11" rx="2" fill="#fff" stroke="#1e2944" stroke-width="1.2"/><rect x="70" y="100" width="7" height="11" rx="2" fill="#2f5fb3"/>
+      <text x="93.5" y="108.4" text-anchor="middle" font-family="Figtree, Arial, sans-serif" font-weight="900" font-size="6.4" fill="#1e2944" letter-spacing=".2">MI·MI·NE</text>
+    </symbol>
+    <symbol id="i-pointer" viewBox="0 0 24 24">
+      <rect x="4" y="3" width="16" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M8 19h8M12 15v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      <path d="M8.5 9h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<main id="app">
+
+  <!-- avant le 1er décembre -->
+  <section class="ecran" id="s-avant" hidden>
+    <div>
+      <h1>Pas encore.</h1>
+      <p>Le secrétaire a un truc à te proposer.<br>Reviens le 1<sup>er</sup> décembre.</p>
+    </div>
+  </section>
+
+  <!-- 1. le message, comme dans son rêve -->
+  <section class="ecran" id="s-message" hidden>
+    <header class="tel-entete">
+      <svg class="av" viewBox="0 0 100 100" aria-hidden="true"><use href="#av-enzo" xlink:href="#av-enzo"/></svg>
+      <div><b>Le secrétaire</b><span>en ligne</span></div>
+      <button class="deja" id="b-deja" type="button" hidden>Déjà embauchée ?</button>
+    </header>
+    <div class="fil" id="fil" aria-live="polite">
+      <div class="jourfil">26 novembre · dans ton rêve</div>
+    </div>
+    <div class="choix" id="choix"></div>
+  </section>
+
+  <!-- 2. le contrat -->
+  <section class="ecran" id="s-contrat" hidden>
+    <article class="contrat appear">
+      <div class="c-entete">
+        <small>Contrat de mission<br>n° 2611 · Noël 2026</small>
+        <div class="pointeuse" id="pointeuse-c" aria-hidden="true">
+          <div class="boitier"><div class="ecr"><b class="heure">--:--</b><small>pointeuse</small></div><div class="fente"></div></div>
+          <div class="ticket"></div>
+        </div>
+      </div>
+      <h1>Intérim de Noël,<br><em>payée double.</em></h1>
+      <dl class="champs">
+        <div class="champ"><dt>Employeur</dt><dd>La Fnac de ton rêve<small>Le bar est à l’étage.</small></dd></div>
+        <div class="champ"><dt>Intérimaire</dt><dd>Clémence<small>Pas Clémentine.</small></dd></div>
+        <div class="champ"><dt>Motif</dt><dd>Ton rêve du 26 novembre</dd></div>
+        <div class="champ"><dt>Mission</dt><dd>Du 1<sup>er</sup> au 24 décembre<small>Un casier par jour.</small></dd></div>
+        <div class="champ"><dt>Salaire</dt><dd>Double<small>Négocié par le secrétaire.</small></dd></div>
+        <div class="champ"><dt>Tenue</dt><dd>T-shirt fourni<small>Masque chirurgical déconseillé.</small></dd></div>
+        <div class="champ"><dt>Tuteur</dt><dd>Le berger américain<small>Il sait ce qu’il fait.</small></dd></div>
+        <div class="champ"><dt>Avantage</dt><dd>Un collègue qui rougit</dd></div>
+      </dl>
+      <div class="c-bas">
+        <p>Ici, on ne signe pas. On pointe.</p>
+        <button class="btn-pointer" id="b-pointer-c" type="button"><svg aria-hidden="true"><use href="#i-pointer" xlink:href="#i-pointer"/></svg>Pointer</button>
+      </div>
+    </article>
+  </section>
+
+  <!-- 3. le vestiaire : les 24 casiers -->
+  <section class="ecran" id="s-vestiaire" hidden>
+    <div class="v-haut">
+      <div class="v-titres">
+        <small>Intérim de Noël</small>
+        <h1>Payée double</h1>
+        <p>La Fnac de ton rêve · salle de pause</p>
+      </div>
+      <div class="pointeuse" id="pointeuse-v" aria-hidden="true">
+        <div class="boitier"><div class="ecr"><b class="heure">--:--</b><small id="v-jour">jour 1</small></div><div class="fente"></div></div>
+        <div class="ticket"></div>
+      </div>
+    </div>
+    <div class="v-ligne"><span id="v-statut">Casier du jour : <b>n°1</b></span><span id="v-salaire">Salaire : double</span></div>
+    <div class="mur">
+      <div class="casiers" id="casiers"></div>
+      <div class="plinthe"></div>
+    </div>
+    <div class="bas">
+      <svg class="banc" viewBox="0 0 220 44" preserveAspectRatio="none" aria-hidden="true">
+        <rect x="10" y="22" width="8" height="22" fill="#6b4f33"/><rect x="202" y="22" width="8" height="22" fill="#6b4f33"/>
+        <rect x="0" y="12" width="220" height="12" rx="3" fill="#9c7650"/><rect x="0" y="12" width="220" height="4" rx="2" fill="#b58c62"/>
+      </svg>
+      <button class="tuteur" id="tuteur" type="button" aria-label="Ton tuteur" hidden>
+        <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#dessin-tuteur" xlink:href="#dessin-tuteur"/></svg>
+      </button>
+    </div>
+    <p class="v-pied" id="v-pied"></p>
+  </section>
+</main>
+
+<!-- la feuille qui monte quand un casier s'ouvre -->
+<div class="feuille" id="feuille" hidden>
+  <div class="carte" role="dialog" aria-modal="true" aria-labelledby="f-titre">
+    <div class="poignee-f"></div>
+    <div id="f-contenu"></div>
+  </div>
+</div>
+
+<div class="bulle" id="bulle" role="status" aria-live="polite"></div>
+
+<script>
+'use strict';
+(() => {
+  const $ = (s) => document.querySelector(s);
+  const params = new URLSearchParams(location.search);
+  const reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const wait = (ms) => new Promise((r) => setTimeout(r, reduce ? Math.min(ms, 120) : ms));
+  const FIN = ' ';
+  const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+  const buzz = (p) => { try { if (geste && navigator.vibrate) navigator.vibrate(p); } catch (e) {} };
+  let geste = false;
+  document.addEventListener('pointerdown', () => { geste = true; }, true);
+
+  /* ---------- l'heure de Paris ---------- */
+  function maintenant() {
+    // ?jour=7 et ?heure=21:15 pour les essais
+    let jour, h, m, mois = 12, an = 2026;
+    try {
+      const f = new Intl.DateTimeFormat('fr-FR', { timeZone: 'Europe/Paris', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(new Date());
+      const v = (t) => Number((f.find((x) => x.type === t) || {}).value);
+      an = v('year'); mois = v('month'); jour = v('day'); h = v('hour'); m = v('minute');
+    } catch (e) { const d = new Date(); an = d.getFullYear(); mois = d.getMonth() + 1; jour = d.getDate(); h = d.getHours(); m = d.getMinutes(); }
+    if (params.has('jour')) { an = 2026; mois = 12; jour = Number(params.get('jour')); }
+    if (params.has('heure')) { const p = params.get('heure').split(':'); h = Number(p[0]); m = Number(p[1] || 0); }
+    let n;                                   // le numéro du casier du jour : 0 avant, 25 après
+    if (an < 2026 || (an === 2026 && mois < 12)) n = 0;
+    else if (an > 2026) n = 25;
+    else n = Math.min(25, jour);
+    return { n, h, m, jour, mois };
+  }
+  const deux = (x) => String(x).padStart(2, '0');
+
+  /* ---------- la mémoire du téléphone ---------- */
+  const CLE = 'payee-double';
+  let memo = { ouverts: [], embauche: false };
+  try { const s = JSON.parse(localStorage.getItem(CLE) || 'null'); if (s && Array.isArray(s.ouverts)) memo = s; } catch (e) {}
+  if (params.has('neuf')) memo = { ouverts: [], embauche: false };
+  const sauver = () => { try { localStorage.setItem(CLE, JSON.stringify(memo)); } catch (e) {} };
+  const ouvert = (n) => memo.ouverts.indexOf(n) >= 0;
+
+  /* ---------- les écrans ---------- */
+  function montrer(id) {
+    document.querySelectorAll('.ecran').forEach((e) => { e.hidden = e.id !== id; });
+    window.scrollTo(0, 0);
+  }
+  const bulleEl = $('#bulle');
+  let bulleT = 0;
+  function bulle(t, ms = 2600) {
+    bulleEl.textContent = t;
+    bulleEl.classList.add('vue');
+    clearTimeout(bulleT);
+    bulleT = setTimeout(() => bulleEl.classList.remove('vue'), ms);
+  }
+
+  /* ---------- 1. le message ---------- */
+  const fil = $('#fil'), choix = $('#choix');
+  function ajouter(de, texte) {
+    const b = document.createElement('div');
+    b.className = 'msg ' + de;
+    b.textContent = texte;
+    fil.appendChild(b);
+    b.scrollIntoView({ block: 'end', behavior: reduce ? 'auto' : 'smooth' });
+    return b;
+  }
+  async function ecrit(texte, ms = 1100) {
+    const t = document.createElement('div');
+    t.className = 'msg lui tape';
+    t.innerHTML = '<i></i><i></i><i></i>';
+    fil.appendChild(t);
+    t.scrollIntoView({ block: 'end', behavior: reduce ? 'auto' : 'smooth' });
+    await wait(ms);
+    t.remove();
+    ajouter('lui', texte);
+    buzz(8);
+  }
+  function proposer(options) {
+    return new Promise((res) => {
+      choix.innerHTML = '';
+      options.forEach((o, i) => {
+        const p = document.createElement('button');
+        p.type = 'button'; p.className = 'puce'; p.textContent = o;
+        p.style.animationDelay = (i * 0.08) + 's';
+        p.addEventListener('click', () => { choix.innerHTML = ''; ajouter('elle', o); res(o); }, { once: true });
+        choix.appendChild(p);
+      });
+    });
+  }
+  // si le téléphone a perdu sa mémoire (autre navigateur, données effacées), elle peut sauter l'embauche
+  $('#b-deja').addEventListener('click', () => { memo.embauche = true; sauver(); vestiaire(false); });
+  async function conversation() {
+    $('#b-deja').hidden = maintenant().n < 2;
+    montrer('s-message');
+    fil.querySelectorAll('.msg').forEach((m) => m.remove());
+    await wait(700);
+    await ecrit('Tu veux pas venir bosser à la Fnac avec moi' + FIN + '?', 1300);
+    const r = await proposer(['Bon, pas trop.', 'Payée combien' + FIN + '?']);
+    await wait(500);
+    if (r.indexOf('combien') >= 0) await ecrit('Justement.', 900);
+    await ecrit('J’ai négocié.', 1000);
+    await ecrit('Tu seras payée double.', 1300);
+    await proposer(['Donc en vrai, trop bien.']);
+    await wait(600);
+    await ecrit('Je t’envoie le contrat.', 1100);
+    await wait(500);
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'suite appear'; b.textContent = 'Lire le contrat';
+    choix.appendChild(b);
+    b.addEventListener('click', () => { montrer('s-contrat'); }, { once: true });
+  }
+
+  /* ---------- la pointeuse ---------- */
+  function majHeures() {
+    const t = maintenant();
+    document.querySelectorAll('.pointeuse .heure').forEach((e) => { e.textContent = deux(t.h) + ':' + deux(t.m); });
+  }
+  majHeures();
+  setInterval(majHeures, 15000);
+  function remarqueHeure(t) {
+    const min = t.h * 60 + t.m;
+    if (min >= 23 * 60 + 15 && min <= 23 * 60 + 20) return 'T’avais dit 23h17.';
+    if (t.h >= 22 || t.h < 5) return 'Heures de nuit' + FIN + ': payées triple.';
+    if (t.h < 9) return 'Tôt. Le secrétaire dort encore.';
+    if (t.h >= 12 && t.h < 14) return 'Pause déj' + FIN + ': comptée double.';
+    return 'Entrée enregistrée.';
+  }
+  async function pointer(el, n) {
+    const t = maintenant();
+    const tk = el.querySelector('.ticket');
+    const date = deux(Math.max(1, Math.min(24, n))) + '/12';
+    tk.innerHTML = 'CLÉMENCE<br>ENTRÉE ' + date + '<br>' + deux(t.h) + ':' + deux(t.m) + '<u>' + remarqueHeure(t) + '</u>';
+    tk.classList.remove('sort', 'arrache'); void tk.offsetWidth; tk.classList.add('sort');
+    buzz([15, 40, 15]);
+    clearTimeout(tk.__t);
+    if (el.id === 'pointeuse-v') tk.__t = setTimeout(() => { tk.classList.remove('sort'); tk.classList.add('arrache'); }, 4200);
+    await wait(1300);
+  }
+
+  /* ---------- 2. le contrat ---------- */
+  $('#b-pointer-c').addEventListener('click', async () => {
+    const b = $('#b-pointer-c');
+    if (b.disabled) return;
+    b.disabled = true;
+    await pointer($('#pointeuse-c'), 1);
+    await wait(900);
+    memo.embauche = true; sauver();
+    vestiaire(true);
+  });
+
+  /* ---------- 3. le vestiaire ---------- */
+  const CASES = {};                    // le contenu de chaque case (rempli plus bas)
+  const REFUS = [
+    (d) => 'Pas avant le ' + d + ' décembre. Pas d’heures sup.',
+    (d) => 'Fermé jusqu’au ' + d + '. Le tuteur a la clé. Il l’a mangée.',
+    () => '« Mais j’aime attendre les bonnes choses. » Toi, le 27 octobre.',
+    (d) => 'Le ' + d + '. Le secrétaire dit non. Gérard aussi.',
+  ];
+  let nbRefus = 0;
+  function construireCasiers() {
+    const g = $('#casiers');
+    g.innerHTML = '';
+    for (let n = 1; n <= 24; n++) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'casier';
+      b.dataset.n = n;
+      b.innerHTML = '<span class="dedans"><span class="contenu"></span></span>'
+        + '<span class="porte"><span class="face avant"><i class="grilles"></i><b class="etiq">' + n + '</b><i class="poignee"></i>'
+        + '<svg class="cadenas" viewBox="0 0 24 28" aria-hidden="true"><use href="#cadenas" xlink:href="#cadenas"/></svg></span>'
+        + '<span class="face arriere"></span></span>';
+      b.addEventListener('click', () => toucherCasier(n, b));
+      g.appendChild(b);
+    }
+  }
+  function etatCasiers() {
+    const t = maintenant();
+    document.querySelectorAll('.casier').forEach((b) => {
+      const n = Number(b.dataset.n);
+      const o = ouvert(n);
+      b.classList.toggle('ouvert', o);
+      b.classList.toggle('jour', !o && n === t.n);
+      b.classList.toggle('dispo', !o && n < t.n);
+      b.classList.toggle('non', n > t.n);
+      const c = CASES[n];
+      const dedans = b.querySelector('.contenu');
+      if (o && c && c.icone && !dedans.innerHTML) dedans.innerHTML = c.icone;
+      b.setAttribute('aria-label', 'Casier ' + n + (o ? ', ouvert' : n > t.n ? ', fermé jusqu’au ' + n + ' décembre' : ', à ouvrir'));
+    });
+    const reste = [];
+    for (let n = 1; n <= Math.min(24, t.n); n++) if (!ouvert(n)) reste.push(n);
+    $('#v-jour').textContent = t.n >= 1 && t.n <= 24 ? 'jour ' + t.n : t.n > 24 ? 'Noël' : 'bientôt';
+    $('#v-statut').innerHTML = reste.length === 1 ? 'À ouvrir' + FIN + ': <b>n°' + reste[0] + '</b>'
+      : reste.length > 1 ? 'À ouvrir' + FIN + ': <b>' + reste.length + ' casiers</b>'
+      : (t.n >= 24 ? 'Tout est ouvert' : 'Demain' + FIN + ': <b>n°' + (t.n + 1) + '</b>');
+    $('#v-pied').textContent = t.n < 24 ? (reste.length ? '' : 'Ton prochain casier s’ouvre demain, à minuit.') : '';
+    $('#tuteur').hidden = !ouvert(1);
+  }
+  async function toucherCasier(n, b) {
+    const t = maintenant();
+    if (n > t.n) {
+      b.classList.remove('secoue'); void b.offsetWidth; b.classList.add('secoue');
+      buzz(20);
+      bulle(REFUS[nbRefus++ % REFUS.length](n));
+      return;
+    }
+    if (ouvert(n)) { ouvrirFeuille(n); return; }
+    // un casier dont le contenu n'est pas encore en ligne : il reste fermé (et non marqué ouvert) jusqu'à la mise à jour
+    if (!CASES[n]) {
+      b.classList.remove('secoue'); void b.offsetWidth; b.classList.add('secoue');
+      bulle('Ce casier se prépare. Le secrétaire arrive, reviens un peu plus tard.');
+      return;
+    }
+    // un nouveau casier : on pointe, puis il s'ouvre
+    await pointer($('#pointeuse-v'), n);
+    if (!ouvert(n)) { memo.ouverts.push(n); sauver(); }
+    const c = CASES[n];
+    if (c && c.icone) b.querySelector('.contenu').innerHTML = c.icone;
+    b.classList.remove('jour', 'dispo');
+    b.classList.add('ouvert');
+    buzz(12);
+    await wait(900);
+    ouvrirFeuille(n);
+    etatCasiers();
+  }
+  function vestiaire(premiere) {
+    montrer('s-vestiaire');
+    etatCasiers();
+    if (premiere) {
+      // le premier jour : le casier n°1 s'ouvre tout seul après le pointage
+      setTimeout(async () => {
+        const b = document.querySelector('.casier[data-n="1"]');
+        b.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
+        await wait(700);
+        if (!ouvert(1)) { memo.ouverts.push(1); sauver(); }
+        b.querySelector('.contenu').innerHTML = CASES[1].icone;
+        b.classList.remove('jour'); b.classList.add('ouvert');
+        await wait(1000);
+        ouvrirFeuille(1);
+        etatCasiers();
+      }, 500);
+    } else {
+      const t = maintenant();
+      const b = document.querySelector('.casier[data-n="' + Math.max(1, Math.min(24, t.n)) + '"]');
+      if (b) setTimeout(() => b.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' }), 300);
+    }
+  }
+
+  /* ---------- la feuille d'une case ---------- */
+  const feuille = $('#feuille');
+  function ouvrirFeuille(n) {
+    const c = CASES[n];
+    if (!c) { bulle('Ce casier est encore vide. Le secrétaire arrive.'); return; }
+    $('#f-contenu').innerHTML = c.html;
+    feuille.hidden = false;
+    document.body.style.overflow = 'hidden';
+    if (c.apres) c.apres($('#f-contenu'));
+    const f = $('#f-contenu .f-btn');
+    if (f) f.addEventListener('click', fermerFeuille, { once: true });
+  }
+  function fermerFeuille() {
+    feuille.hidden = true;
+    document.body.style.overflow = '';
+    etatCasiers();
+  }
+  feuille.addEventListener('click', (e) => { if (e.target === feuille) fermerFeuille(); });
+
+  /* ---------- le tuteur ---------- */
+  const TUTEUR = ['Il sait ce qu’il fait.', 'Ton tuteur te rappelle' + FIN + ': pause à 15 h.', 'Il a mangé un badge. Pas le sien.', 'Il a été embauché avant toi. Il te le fait sentir.', 'Il attend sa prime. Une croquette.'];
+  let nbTuteur = 0;
+  $('#tuteur').addEventListener('click', () => {
+    const t = $('#tuteur');
+    t.style.transform = 'translateY(-10px) rotate(-4deg)';
+    setTimeout(() => { t.style.transform = ''; }, 260);
+    bulle(TUTEUR[nbTuteur++ % TUTEUR.length]);
+  });
+
+  /* ---------- les cases ---------- */
+  const dessin = (id, w, h, cls) => '<svg class="' + (cls || '') + '" width="' + w + '" height="' + h + '" viewBox="' + (id === 'tshirt' ? '0 0 120 100' : '0 0 100 100') + '" aria-hidden="true"><use href="#' + id + '" xlink:href="#' + id + '"/></svg>';
+  CASES[1] = {
+    icone: '<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#ch-jp" xlink:href="#ch-jp"/></svg>',
+    html: '<div class="f-sur">Casier n°1 · 1<sup>er</sup> décembre</div>'
+      + '<div class="f-dessin">' + dessin('ch-jp', 150, 150, 'saute') + '</div>'
+      + '<p class="f-dit cite">« T’es trop fort si tu me ramènes un chien. »<span class="qui">Toi, le 2 novembre</span></p>'
+      + '<h2 class="f-titre" id="f-titre">Voilà.</h2>'
+      + '<p class="f-dit">C’est ton tuteur. Il sait ce qu’il fait.</p>'
+      + '<div class="f-dessin" style="margin-top:16px">' + dessin('tshirt', 132, 110, 'saute') + '</div>'
+      + '<p class="f-dit">Et ton t-shirt. Mets-le, on commence demain.</p>'
+      + '<button class="f-btn" type="button">Au boulot</button>',
+  };
+
+  /* casier n°2 : la casquette (dans son rêve, il choisit sa casquette ; sa manager se moque ; il rougit) */
+  const CQ = [
+    { id: 'magasin', nom: 'Celle du magasin', dit: 'Réglementaire. Il a l’air d’un stagiaire.' },
+    { id: 'bob', nom: 'Le bob de Gégé', dit: 'Le bob de pêche de Gégé. Il sent le Neyron.' },
+    { id: 'lutin', nom: 'Le bonnet de lutin', dit: 'Il refuse le bonnet de lutin. Il le garde quand même.' },
+    { id: 'chad', nom: 'À l’envers', dit: 'À l’envers, lunettes teintées. Giga chad. Sans voiture.' },
+  ];
+  const ROUGE = ['Rouge.', 'Très rouge.', 'Rouge tomate. Avantage en nature, comme promis dans ton contrat.', 'Il demande une pause. Refusée.', 'Il est cuit.'];
+  CASES[2] = {
+    icone: '<svg viewBox="12 -16 82 60" aria-hidden="true"><use href="#cq-magasin" xlink:href="#cq-magasin" x="12" y="-16" width="82" height="60"/></svg>',
+    html: '<div class="f-sur">Casier n°2 · mercredi 2 décembre</div>'
+      + '<h2 class="f-titre" id="f-titre">La casquette</h2>'
+      + '<p class="f-dit">Le secrétaire n’arrive pas à choisir sa casquette. Choisis pour lui.</p>'
+      + '<div class="scene"><svg class="secr" id="secr" viewBox="-6 -16 112 122" role="img" aria-label="Le secrétaire">'
+      + '<use href="#av-enzo" xlink:href="#av-enzo" x="0" y="0" width="100" height="100"/>'
+      + '<g class="rougeur" id="rougeur" style="opacity:0"><ellipse cx="39" cy="53" rx="6" ry="3.6" fill="#e8434f"/><ellipse cx="61" cy="53" rx="6" ry="3.6" fill="#e8434f"/>'
+      + '<ellipse cx="30.5" cy="47" rx="3.6" ry="5.2" fill="#e8434f"/><ellipse cx="69.5" cy="47" rx="3.6" ry="5.2" fill="#e8434f"/><ellipse cx="50" cy="61" rx="9" ry="2.4" fill="#e8434f" opacity=".35"/></g>'
+      + '<use class="cq cq-lun" href="#lunettes-chad" xlink:href="#lunettes-chad" x="0" y="0" width="100" height="100" style="opacity:0"/>'
+      + CQ.map((c) => '<use class="cq" data-c="' + c.id + '" href="#cq-' + c.id + '" xlink:href="#cq-' + c.id + '" x="12" y="-16" width="82" height="60" style="opacity:0"/>').join('')
+      + '</svg></div>'
+      + '<div class="options" id="o-cq">' + CQ.map((c) => '<button class="opt cq-opt" type="button" data-c="' + c.id + '"><svg viewBox="12 -16 82 60" aria-hidden="true"><use href="#cq-' + c.id + '" xlink:href="#cq-' + c.id + '" x="12" y="-16" width="82" height="60"/></svg>' + c.nom + '</button>').join('') + '</div>'
+      + '<p class="com" id="cq-com"></p>'
+      + '<p class="com cite" id="cq-manager" hidden>« Ah mais c’est pas vrai, t’as ramené ta meuf' + FIN + '! »<span class="qui">Sa manager, au loin. Dans ton rêve.</span></p>'
+      + '<p class="indice" id="cq-indice" hidden>Touche-le' + FIN + ': il rougit encore.</p>'
+      + '<button class="f-btn" type="button" hidden>Au boulot</button>',
+    apres(f) {
+      let choisi = false, rouge = 0;
+      const secr = f.querySelector('#secr'), rg = f.querySelector('#rougeur'), com = f.querySelector('#cq-com');
+      const secoue = () => { secr.classList.remove('tremble'); void secr.getBoundingClientRect(); secr.classList.add('tremble'); };
+      f.querySelectorAll('#o-cq .opt').forEach((b) => b.addEventListener('click', async () => {
+        const id = b.dataset.c;
+        f.querySelectorAll('#o-cq .opt').forEach((x) => x.classList.toggle('choisi', x === b));
+        f.querySelectorAll('.cq[data-c]').forEach((u) => { u.style.opacity = u.dataset.c === id ? '1' : '0'; });
+        f.querySelector('.cq-lun').style.opacity = id === 'chad' ? '1' : '0';
+        com.textContent = CQ.find((c) => c.id === id).dit;
+        buzz(8);
+        if (choisi) return;
+        choisi = true;
+        await wait(1600);
+        const m = f.querySelector('#cq-manager');
+        m.hidden = false; m.classList.add('appear');
+        await wait(800);
+        rouge = 1; rg.style.opacity = '0.4'; secoue();
+        com.textContent = 'Et lui, tout gêné, tout rouge.';
+        await wait(900);
+        f.querySelector('#cq-indice').hidden = false;
+        const fb = f.querySelector('.f-btn'); fb.hidden = false; fb.classList.add('appear');
+        m.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
+      }));
+      secr.addEventListener('click', () => {
+        if (!rouge) return;
+        rouge = Math.min(ROUGE.length, rouge + 1);
+        rg.style.opacity = String(Math.min(0.95, 0.4 + (rouge - 1) * 0.14));
+        secoue();
+        com.textContent = ROUGE[rouge - 1];
+        buzz(10);
+      });
+    },
+  };
+
+  /* casier n°3 : la salle de pause est un frigo (elle, le 14 novembre) */
+  const CHAUD = [
+    { id: 'boule', svg: 'o-boule', nom: 'LA BOULE', plus: 3, dit: 'LA BOULE. Validée par le comité.' },
+    { id: 'poches', svg: 'o-poches', nom: 'Les poches en moumoute', plus: 2, dit: 'Les poches en moumoute. Trouvées, comme demandé.', qui: '« TROUVE MOI ÇA », toi, le 14 novembre' },
+    { id: 'plaid', svg: 'o-plaid', nom: 'Le plaid à carreaux', plus: 2, dit: 'Le plaid à carreaux, « comme les trucs de vieux ». Celui avec lequel tu veux qu’on t’enterre.' },
+    { id: 'choco', svg: 'o-choco', nom: 'Un chocolat chaud', plus: 2, dit: 'Au lait d’avoine. Sans lactose, pour vous deux.' },
+  ];
+  const degre = (t) => t + ' °C';
+  const mercure = (t) => 'scaleY(' + ((24 + 4.333 * t) / 154).toFixed(3) + ')';
+  CASES[3] = {
+    icone: '<svg viewBox="0 0 100 90" aria-hidden="true"><use href="#o-choco" xlink:href="#o-choco"/></svg>',
+    html: '<div class="f-sur">Casier n°3 · jeudi 3 décembre</div>'
+      + '<h2 class="f-titre" id="f-titre">La salle de pause<br>est un frigo</h2>'
+      + '<p class="f-dit cite">« Ma salle de pause c’est un frigo. »<span class="qui">Toi, le 14 novembre</span></p>'
+      + '<div class="scene frigo"><div class="thermo-bloc"><div class="degres" id="degres">' + degre(11) + '</div>'
+      + '<svg class="thermo" viewBox="0 0 62 190" aria-hidden="true">'
+      + '<rect x="21" y="6" width="20" height="152" rx="10" fill="#fff" stroke="#c9c2b3" stroke-width="2"/>'
+      + '<path d="M41 16h6M41 37.7h4M41 59.3h6M41 81h4M41 102.7h6M41 124.3h4M41 146h6" stroke="#b7ae9c" stroke-width="1.5"/>'
+      + '<g font-family="Courier Prime,Courier New,monospace" font-size="8" font-weight="700" fill="#9a917d"><text x="49" y="19">30</text><text x="49" y="62">20</text><text x="49" y="106">10</text><text x="51" y="149">0</text></g>'
+      + '<rect class="merc" id="merc" x="26" y="16" width="10" height="154" rx="5" fill="#d7322f" style="transform:' + mercure(11) + '"/>'
+      + '<circle cx="31" cy="168" r="17" fill="#d7322f" stroke="#a82420" stroke-width="2"/><circle cx="25.5" cy="162.5" r="5" fill="#fff" opacity=".35"/></svg></div>'
+      + '<div class="chien-bloc"><span class="brr" id="brr">Brrr.</span><svg class="chien-froid grelotte" viewBox="0 0 120 120" aria-hidden="true"><use href="#dessin-tuteur" xlink:href="#dessin-tuteur"/></svg></div>'
+      + '<div class="givre"></div></div>'
+      + '<p class="indice">Réchauffe la salle de pause.</p>'
+      + '<div class="options" id="o-chaud">' + CHAUD.map((c) => '<button class="opt" type="button" data-c="' + c.id + '"><svg viewBox="0 0 100 90" aria-hidden="true"><use href="#' + c.svg + '" xlink:href="#' + c.svg + '"/></svg>' + c.nom + '</button>').join('') + '</div>'
+      + '<p class="com" id="fr-com"></p>'
+      + '<button class="f-btn" type="button" hidden>Au boulot</button>',
+    apres(f) {
+      let t = 11, faits = 0;
+      const merc = f.querySelector('#merc'), deg = f.querySelector('#degres'), com = f.querySelector('#fr-com');
+      f.querySelectorAll('#o-chaud .opt').forEach((b) => b.addEventListener('click', async () => {
+        if (b.disabled) return;
+        b.disabled = true; b.classList.add('fait');
+        const c = CHAUD.find((x) => x.id === b.dataset.c);
+        t += c.plus; faits++;
+        merc.style.transform = mercure(t);
+        deg.textContent = degre(t);
+        deg.style.color = t >= 19 ? '#d7322f' : t >= 15 ? '#e08a3c' : '#3a7bd5';
+        com.innerHTML = c.dit + (c.qui ? '<span class="qui">' + c.qui + '</span>' : '');
+        buzz(8);
+        if (faits < CHAUD.length) return;
+        await wait(1600);
+        f.querySelector('.chien-froid').classList.remove('grelotte');
+        f.querySelector('.givre').style.opacity = '0';
+        f.querySelector('#brr').textContent = 'Ah.';
+        com.innerHTML = degre(t) + '. Record historique de la salle de pause.<span class="qui">Le tuteur ne grelotte plus</span>';
+        const fb = f.querySelector('.f-btn'); fb.hidden = false; fb.classList.add('appear');
+        fb.scrollIntoView({ block: 'end', behavior: reduce ? 'auto' : 'smooth' });
+      }));
+    },
+  };
+
+  /* casier n°4 : la formation (le roi des intérimaires, premier vendeur de cartes de fidélité du magasin) */
+  const VENTE = [
+    [['5 % sur tout le magasin', 'Je ne crois pas aux pourcentages.'],
+      ['Des avant-premières', 'Je ne sors plus après 19 heures.'],
+      ['La première année est offerte', 'Et la deuxième, je la paie' + FIN + '? Non.']],
+    [['Le secrétaire en vend plein', 'Le secrétaire se vante. Toutes les cinq minutes.'],
+      ['Elle tient dans le portefeuille', 'Mon portefeuille est plein. De tickets de caisse.'],
+      ['Elle est jaune, comme un citron', 'Je n’aime pas les citrons. Ni le jaune.']],
+  ];
+  CASES[4] = {
+    icone: '<svg viewBox="0 0 100 70" aria-hidden="true"><use href="#o-carte" xlink:href="#o-carte"/></svg>',
+    html: '<div class="f-sur">Casier n°4 · vendredi 4 décembre</div>'
+      + '<h2 class="f-titre" id="f-titre">Formation express</h2>'
+      + '<p class="f-dit">Par le roi des intérimaires, premier vendeur de cartes de fidélité du magasin. Il te le rappelle toutes les cinq minutes.</p>'
+      + '<div class="vente"><svg class="av" viewBox="0 0 100 100" aria-hidden="true"><use href="#av-gerard" xlink:href="#av-gerard"/></svg>'
+      + '<p id="v-gerard"><small>Le client · Gérard</small>« Je viens juste pour un CD de Christophe Maé. »</p>'
+      + '<div class="chien-vient" id="v-chien" hidden><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#dessin-tuteur" xlink:href="#dessin-tuteur"/></svg></div></div>'
+      + '<p class="indice" id="v-consigne">Vends-lui une carte de fidélité.</p>'
+      + '<div class="options" id="v-args"></div>'
+      + '<p class="com" id="v-com"></p>'
+      + '<button class="f-btn" type="button" hidden>Au boulot</button>',
+    apres(f) {
+      const args = f.querySelector('#v-args'), g = f.querySelector('#v-gerard');
+      const dire = (t) => { g.innerHTML = '<small>Gérard</small>« ' + t + ' »'; g.classList.remove('appear'); void g.offsetWidth; g.classList.add('appear'); };
+      const tour = (i) => {
+        args.innerHTML = '';
+        if (i < VENTE.length) {
+          VENTE[i].forEach((v) => {
+            const b = document.createElement('button');
+            b.type = 'button'; b.className = 'opt large'; b.textContent = '« ' + v[0] + ' »';
+            b.addEventListener('click', async () => {
+              args.querySelectorAll('.opt').forEach((x) => { x.disabled = true; });
+              b.classList.add('choisi'); dire(v[1]); buzz(8);
+              await wait(1700);
+              tour(i + 1);
+            });
+            args.appendChild(b);
+          });
+          return;
+        }
+        f.querySelector('#v-consigne').textContent = 'Il te reste un argument.';
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'opt large';
+        b.innerHTML = '<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#ch-jp" xlink:href="#ch-jp"/></svg>Le tuteur';
+        b.addEventListener('click', async () => {
+          args.innerHTML = '';
+          f.querySelector('#v-consigne').textContent = '';
+          const c = f.querySelector('#v-chien'); c.hidden = false; c.classList.add('saute');
+          await wait(1300);
+          dire('… Bon. Une carte. Pour le chien.');
+          await wait(1400);
+          const com = f.querySelector('#v-com');
+          com.textContent = 'Carte vendue. Le roi des intérimaires a une concurrente.';
+          await wait(1100);
+          const cite = document.createElement('p');
+          cite.className = 'com cite appear';
+          cite.innerHTML = '« Tu te sers du chien. C’est moche. »<span class="qui">Toi, le 2 novembre</span>';
+          com.parentNode.insertBefore(cite, com.nextSibling);
+          const fb = f.querySelector('.f-btn'); fb.hidden = false; fb.classList.add('appear');
+          cite.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
+        });
+        args.appendChild(b);
+      };
+      tour(0);
+    },
+  };
+
+  /* casier n°5 : samedi, on bosse ; il n'a pas de voiture, elle a Mimine (le jeu est dans mimine.html) */
+  CASES[5] = {
+    icone: '<svg viewBox="0 0 180 130" aria-hidden="true"><use href="#mimine-face" xlink:href="#mimine-face"/></svg>',
+    html: '<div class="f-sur">Casier n°5 · samedi 5 décembre</div>'
+      + '<h2 class="f-titre" id="f-titre">Samedi, on bosse</h2>'
+      + '<p class="f-dit">Le secrétaire n’a pas de voiture. Sa maman l’a prise.</p>'
+      + '<p class="f-dit cite">« Mais moi j’ai une voiture monsieur. Indépendante. »<span class="qui">Toi, le 27 octobre</span></p>'
+      + '<div class="f-dessin"><svg class="saute" width="250" height="180" viewBox="0 0 180 130" aria-hidden="true"><use href="#mimine-face" xlink:href="#mimine-face"/></svg></div>'
+      + '<p class="f-dit">Mimine est prête. Elle a toujours eu un petit côté chat.</p>'
+      + '<p class="f-dit">Va chercher le secrétaire à Neyron. Il attend à l’arrêt de bus.</p>'
+      + '<a class="f-btn" href="mimine.html">Prendre Mimine</a>',
+  };
+
+  /* casier n°6 : le racket. « Ah oui t'es un mec qui se fait vraiment racketter quoi » (elle, le 30 octobre) :
+     cette fois, c'est lui le super-héros. Une BD qu'elle joue : elle appelle à l'aide, puis tape pour frapper. */
+  const TETE_CLEM = '<g transform="translate(-137 5)">'
+    + '<ellipse cx="137" cy="113" rx="19.5" ry="22.5" fill="#f3d0b2"/>'
+    + '<path d="M118 118Q121 132 137 135.5Q153 132 156 118Q152 128 137 130Q122 128 118 118Z" fill="#e9bf9c" opacity=".6"/>'
+    + '<ellipse cx="129.5" cy="113.5" rx="2.6" ry="2.9" fill="#fff"/><ellipse cx="144.5" cy="113.5" rx="2.6" ry="2.9" fill="#fff"/>'
+    + '<circle cx="129.8" cy="113.7" r="2" fill="#7f9584"/><circle cx="144.8" cy="113.7" r="2" fill="#7f9584"/>'
+    + '<circle cx="129.8" cy="113.7" r=".95" fill="#22201f"/><circle cx="144.8" cy="113.7" r=".95" fill="#22201f"/>'
+    + '<path d="M126.6 112.2Q129.5 109.8 132.6 112M141.6 112Q144.5 109.8 147.4 112.2" stroke="#3a2a20" stroke-width="1.1" fill="none" stroke-linecap="round"/>'
+    + '<path d="M125 106.4Q129 103.6 133.6 105.6M140.4 105.6Q145 103.6 149 106.4" stroke="#4a3424" stroke-width="2" fill="none" stroke-linecap="round"/>'
+    + '<path d="M137.4 113.5Q139.8 119.5 136.4 120.6" stroke="#d6a080" stroke-width="1.3" fill="none" stroke-linecap="round"/>'
+    + '<circle cx="124" cy="121.5" r="3.6" fill="#f08f8f" opacity=".28"/><circle cx="150" cy="121.5" r="3.6" fill="#f08f8f" opacity=".28"/>'
+    + '<ellipse cx="137.5" cy="126" rx="3.4" ry="2.6" fill="#a5605a"/>'
+    + '<g stroke="#c9a24a" stroke-width="1.1" fill="#f7c3bb" fill-opacity=".3"><rect x="122.6" y="107.6" width="13.4" height="11.6" rx="2.6"/><rect x="138" y="107.6" width="13.4" height="11.6" rx="2.6"/></g>'
+    + '<path d="M136 110.6Q137 109.6 138 110.6M122.6 110L118.5 109M151.4 110L155.5 109" stroke="#c9a24a" stroke-width="1.1" fill="none" stroke-linecap="round"/>'
+    + '<path d="M117 117C113 98 122 87 137 87C152 87 161 98 157.5 119C155.5 108 152 102 147 99C141 99.5 135 97 130.5 93.5C127 99.5 121.5 104.5 117 117Z" fill="#8d6b46"/>'
+    + '<path d="M130.5 93.5C126 99 121 104 118 112M134 92C142 95 150 98 155 108" stroke="#d3b47e" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".85"/>'
+    + '<path d="M151 100C160 110 162.5 124 159 137C157 147 161 153 167 159C156 160 149.5 151 150 140C150.5 128 155 116 148 104Z" fill="#8d6b46"/>'
+    + '<path d="M154 108C158.5 120 157 134 156 144" stroke="#d3b47e" stroke-width="2" fill="none" stroke-linecap="round" opacity=".85"/>'
+    + '<path d="M123 100C116 108 113.5 121 116.5 134C111 127 108.5 114 113 103Z" fill="#8d6b46"/></g>';
+  const TETE_ENZO = '<g transform="translate(-50 68)">'
+    + '<ellipse cx="30.5" cy="47" rx="3.6" ry="5.2" fill="#e8b994"/><ellipse cx="69.5" cy="47" rx="3.6" ry="5.2" fill="#e8b994"/>'
+    + '<ellipse cx="50" cy="46" rx="19.5" ry="22.5" fill="#f2caa7"/>'
+    + '<path d="M30.8 47Q31.5 67 50 69.5Q68.5 67 69.2 47Q67 58 61 60.5Q50 64 39 60.5Q33 58 30.8 47Z" fill="#9b774f" opacity=".85"/>'
+    + '<path d="M43 55.6Q50 53 57 55.6" fill="none" stroke="#9b774f" stroke-width="2.4" stroke-linecap="round" opacity=".8"/>'
+    + '<path d="M44.5 58.6Q50 62 55.5 58.6" fill="none" stroke="#7a3f33" stroke-width="1.6" stroke-linecap="round"/>'
+    + '<path d="M50 45Q53 51 49.5 52.5" fill="none" stroke="#d29b78" stroke-width="1.4" stroke-linecap="round"/>'
+    + '<ellipse cx="42" cy="44" rx="2.1" ry="2.4" fill="#3b2d24"/><ellipse cx="58" cy="44" rx="2.1" ry="2.4" fill="#3b2d24"/>'
+    + '<path d="M37 37.6Q42 35.2 46 37.4M54 37.4Q58 35.2 63 37.6" fill="none" stroke="#7d5c3a" stroke-width="2" stroke-linecap="round"/>'
+    + '<path d="M29 46Q25 32 32 25Q35 15 46 15Q51 9 58 14Q69 13 71 24Q76 33 71 46Q69 37 64 33Q63 36 60 35Q57 31 52 32Q53 27 48 29Q44 33 40 31Q40 35 36 34Q32 38 29 46Z" fill="#8b6943"/>'
+    + '<path d="M37 20Q43 16 47 21M55 18Q61 16 64 21M32 29Q35 26 38 28" fill="none" stroke="#b08e60" stroke-width="1.6" stroke-linecap="round"/>'
+    + '<path d="M47 15Q45 8 50 6Q48 11 52.5 14Z" fill="#8b6943"/></g>';
+  // un racketteur cagoulé ; son visage (assommé) apparaît quand la cagoule s'envole
+  function racketteur(cls, x, grand) {
+    const k = grand ? 1 : 0.86, l = grand ? 1 : 1.18;
+    const tete = grand ? 108 : 126;
+    return '<g class="g ' + cls + '"><g transform="translate(' + x + ' 0)">'
+      + '<g transform="translate(0 ' + (250 * (1 - k)).toFixed(1) + ') scale(' + l.toFixed(2) + ' ' + k + ')">'
+      + '<path d="M-11 192L-13 244M10 192L12 244" stroke="#24262c" stroke-width="12" stroke-linecap="round"/>'
+      + '<path d="M-17.5 197L-19 239M16.5 197L18 239" stroke="#e6e6e6" stroke-width="1.6"/>'
+      + '<path d="M-25 247Q-21 240 -10 242L-6 250H-26Z" fill="#e6e6e6" stroke="#111" stroke-width="1.4"/><path d="M25 247Q21 240 10 242L6 250H26Z" fill="#e6e6e6" stroke="#111" stroke-width="1.4"/>'
+      + '<path d="M-24 130Q0 120 24 130L27 196Q0 202 -27 196Z" fill="#3b3f4a" stroke="#22252d" stroke-width="1.5"/>'
+      + '<path d="M-14 172H14L11 188H-11Z" fill="#33363f"/><path d="M-5 132V148M5 132V148" stroke="#cfd3da" stroke-width="1.3"/>'
+      + (grand
+        ? '<path d="M-21 137Q-40 146 -57 143" stroke="#3b3f4a" stroke-width="10" stroke-linecap="round" fill="none"/><circle cx="-61" cy="143" r="4.6" fill="#e0b08c" stroke="#111" stroke-width="1"/><path d="M-64 142H-72" stroke="#e0b08c" stroke-width="3.2" stroke-linecap="round"/>'
+          + '<path d="M21 137Q33 155 23 170" stroke="#3b3f4a" stroke-width="10" stroke-linecap="round" fill="none"/>'
+        : '<path d="M-20 140Q-4 158 14 150M20 140Q4 160 -14 152" stroke="#3b3f4a" stroke-width="10" stroke-linecap="round" fill="none"/><path d="M-6 150h12" stroke="#d8b04a" stroke-width="2.2"/>')
+      + '</g>'
+      // le visage, caché sous la cagoule (il est déjà assommé quand on le découvre)
+      + '<g class="visage"><ellipse cx="0" cy="' + tete + '" rx="17" ry="19.5" fill="#e8b994"/>'
+      + '<path d="M-17 ' + (tete - 6) + 'Q-15 ' + (tete - 22) + ' 0 ' + (tete - 21) + 'Q15 ' + (tete - 22) + ' 17 ' + (tete - 6) + 'Q10 ' + (tete - 13) + ' 0 ' + (tete - 13) + 'Q-10 ' + (tete - 13) + ' -17 ' + (tete - 6) + 'Z" fill="' + (grand ? '#2b2420' : '#b8742f') + '"/>'
+      + '<path d="M-8 ' + (tete - 1) + 'l5 5m0-5l-5 5M3 ' + (tete - 1) + 'l5 5m0-5l-5 5" stroke="#111" stroke-width="1.6" stroke-linecap="round"/>'
+      + (grand ? '<path d="M-10 ' + (tete - 5) + 'H10" stroke="#2b2420" stroke-width="2.4"/>' : '<path d="M-5 ' + (tete + 8) + 'q5 -3 10 0" stroke="#5a3a20" stroke-width="2.4" fill="none"/>')
+      + '<ellipse cx="0" cy="' + (tete + 12) + '" rx="4" ry="2.6" fill="#7a3f33"/></g>'
+      // la cagoule
+      + '<g class="masque"><ellipse cx="0" cy="' + tete + '" rx="18.5" ry="21" fill="#17171d"/>'
+      + (grand ? '' : '<circle cx="0" cy="' + (tete - 22) + '" r="5.5" fill="#c33a2f" stroke="#111" stroke-width="1.2"/>')
+      + '<rect x="-12.5" y="' + (tete - 7) + '" width="25" height="10.5" rx="5" fill="#e0b08c"/>'
+      + '<g class="yeux-ok"><circle cx="-5" cy="' + (tete - 2) + '" r="2.1" fill="#111"/><circle cx="5" cy="' + (tete - 2) + '" r="2.1" fill="#111"/>'
+      + '<path d="M-10 ' + (tete - 7.5) + 'L-2 ' + (tete - 4.5) + 'M10 ' + (tete - 7.5) + 'L2 ' + (tete - 4.5) + '" stroke="#111" stroke-width="2"/></g>'
+      + '<g class="yeux-ko"><path d="M-7.5 ' + (tete - 4.5) + 'l4.5 4.5m0-4.5l-4.5 4.5M3 ' + (tete - 4.5) + 'l4.5 4.5m0-4.5l-4.5 4.5" stroke="#111" stroke-width="1.6"/></g>'
+      + '<ellipse cx="0" cy="' + (tete + 10) + '" rx="5" ry="3.4" fill="#e0b08c"/><path d="M-3 ' + (tete + 10) + 'H3" stroke="#7a3f33" stroke-width="1.4"/>'
+      + '<g class="pansement"><path d="M5 ' + (tete + 3) + 'l12 -6" stroke="#f3e2c4" stroke-width="5" stroke-linecap="round"/><path d="M5 ' + (tete + 3) + 'l12 -6" stroke="#e3cba3" stroke-width="5" stroke-dasharray="1 2.4"/></g></g>'
+      // les étoiles quand il est KO
+      + '<g class="etoiles"><g>'
+      + [[-14, -30], [12, -34], [0, -40]].map((p) => '<path transform="translate(' + p[0] + ' ' + (tete + p[1]) + ')" d="M0-6L1.6-1.6L6 0L1.6 1.6L0 6L-1.6 1.6L-6 0L-1.6-1.6Z" fill="#f2cf3b" stroke="#111" stroke-width=".8"/>').join('')
+      + '</g></g>'
+      + '</g></g>';
+  }
+  const SCENE_RACKET = '<svg viewBox="0 0 360 280" aria-hidden="true">'
+    + '<defs><linearGradient id="bd-ciel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e1733"/><stop offset="1" stop-color="#2a3866"/></linearGradient>'
+    + '<radialGradient id="bd-lampe" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#ffe9a3" stop-opacity=".5"/><stop offset="1" stop-color="#ffe9a3" stop-opacity="0"/></radialGradient>'
+    + '<pattern id="bd-trame" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.1" fill="#fff" opacity=".07"/></pattern></defs>'
+    + '<rect width="360" height="280" fill="url(#bd-ciel)"/>'
+    + '<g fill="#fff8dc"><circle cx="160" cy="22" r="1.2"/><circle cx="206" cy="44" r="1"/><circle cx="250" cy="18" r="1.4"/><circle cx="290" cy="38" r="1"/><circle cx="186" cy="66" r=".9"/></g>'
+    + '<circle cx="226" cy="30" r="11" fill="#f6f0d6"/><circle cx="231" cy="27" r="10" fill="#1a2550"/>'
+    // le magasin
+    + '<rect x="0" y="34" width="134" height="202" fill="#363c52"/><rect x="0" y="34" width="134" height="12" fill="#2a2f42"/>'
+    + '<rect x="18" y="56" width="98" height="26" rx="4" fill="#f2cf3b" stroke="#111" stroke-width="2"/><use href="#citron" xlink:href="#citron" x="52" y="50" width="30" height="38"/>'
+    + '<rect x="12" y="96" width="110" height="122" rx="3" fill="#f2cf3b" opacity=".2"/>'
+    + '<path d="M18 150H62M72 150H116M18 184H62M72 184H116" stroke="#f2cf3b" stroke-width="2.4" opacity=".35"/>'
+    + '<g fill="#f2cf3b" opacity=".3"><rect x="22" y="130" width="8" height="19"/><rect x="32" y="134" width="6" height="15"/><rect x="40" y="128" width="9" height="21"/><rect x="78" y="164" width="8" height="19"/><rect x="88" y="168" width="6" height="15"/><rect x="98" y="161" width="9" height="22"/></g>'
+    + '<rect x="12" y="96" width="110" height="122" rx="3" fill="none" stroke="#1f2333" stroke-width="4"/><path d="M67 96V218" stroke="#1f2333" stroke-width="3"/>'
+    + '<rect x="78" y="104" width="34" height="13" rx="2" fill="#fff"/><text x="95" y="114" text-anchor="middle" font-family="Bangers, Impact, sans-serif" font-size="9.5" fill="#c33a2f" letter-spacing=".6">FERMÉ</text>'
+    // le lampadaire
+    + '<path d="M304 66L262 236H352L318 66Z" fill="url(#bd-lampe)"/>'
+    + '<path d="M340 236V70Q340 58 328 58H314" stroke="#1f2333" stroke-width="5" fill="none"/><path d="M300 56H322L318 66H304Z" fill="#1f2333"/><ellipse cx="311" cy="66" rx="6" ry="2" fill="#ffe9a3"/>'
+    // le trottoir
+    + '<rect x="0" y="234" width="360" height="46" fill="#2b2f3d"/><path d="M0 236H360" stroke="#474d61" stroke-width="3"/>'
+    + '<path d="M40 236L30 280M120 236L114 280M200 236L198 280M280 236L284 280" stroke="#363b4c" stroke-width="2"/>'
+    + '<rect width="360" height="280" fill="url(#bd-trame)"/>'
+    // Clémence, en LA BOULE, avec son sac à main
+    + '<g transform="translate(92 0)">'
+    + '<path d="M-21 104Q-27 140 -23 172Q-12 178 0 174Q12 178 23 172Q27 140 21 104Q0 92 -21 104Z" fill="#8d6b46"/>'
+    + '<path d="M-16 112Q-20 140 -17 166M16 112Q20 140 17 166M-9 114Q-11 140 -9 170" stroke="#d3b47e" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".85"/>'
+    + '<path d="M-12 198L-12 244M10 198L11 244" stroke="#3d4f73" stroke-width="11" stroke-linecap="round"/>'
+    + '<ellipse cx="-13" cy="247" rx="8.5" ry="4" fill="#f4f1ea" stroke="#111" stroke-width="1.5"/><ellipse cx="12" cy="247" rx="8.5" ry="4" fill="#f4f1ea" stroke="#111" stroke-width="1.5"/>'
+    + '<path d="M-26 151Q0 141 26 151L30 201Q0 208 -30 201Z" fill="#f1e9db" stroke="#cfc3ad" stroke-width="1.5"/>'
+    + '<g fill="#f8f3ea" stroke="#ddd2bd" stroke-width="1"><circle cx="-28" cy="160" r="3.6"/><circle cx="-29" cy="174" r="3.6"/><circle cx="-30" cy="188" r="3.6"/><circle cx="28" cy="160" r="3.6"/><circle cx="29" cy="174" r="3.6"/><circle cx="30" cy="188" r="3.6"/><circle cx="-21" cy="202" r="3.6"/><circle cx="-7" cy="204" r="3.6"/><circle cx="7" cy="204" r="3.6"/><circle cx="21" cy="202" r="3.6"/></g>'
+    + '<path d="M0 148V203" stroke="#bfae94" stroke-width="1.6"/>'
+    + '<rect x="-5" y="135" width="10" height="13" rx="3" fill="#e9bf9c"/>'
+    + '<path d="M-24 152Q-38 168 -34 190" stroke="#b5807a" stroke-width="2" fill="none"/>'
+    + '<path d="M-24 155Q-33 172 -31 189" stroke="#f1e9db" stroke-width="11" stroke-linecap="round" fill="none"/><circle cx="-31" cy="192" r="4.6" fill="#f3d0b2"/>'
+    + '<path d="M-47 189H-23L-25 212H-45Z" fill="#e8b4b8" stroke="#111" stroke-width="1.6"/><path d="M-41 189Q-35 181 -29 189" stroke="#111" stroke-width="1.4" fill="none"/>'
+    + '<use href="#citron" xlink:href="#citron" x="-42" y="196" width="12" height="12"/>'
+    + '<path d="M24 155Q31 170 14 178" stroke="#f1e9db" stroke-width="11" stroke-linecap="round" fill="none"/><circle cx="12" cy="179" r="4.6" fill="#f3d0b2"/>'
+    + TETE_CLEM + '</g>'
+    // les deux cagoulés (le grand qui pointe du doigt, le petit au pompon)
+    + racketteur('r1', 250, true) + racketteur('r2', 314, false)
+    // le super-secrétaire, avec sa cape et le citron sur la poitrine
+    + '<g class="g heros"><g transform="translate(178 0)">'
+    + '<path class="cape" d="M-23 133H23L38 228Q0 238 -38 228Z" fill="#c33a2f" stroke="#7d1f18" stroke-width="2"/>'
+    + '<path d="M-11 196L-12 244M10 196L11 244" stroke="#34466b" stroke-width="11.5" stroke-linecap="round"/>'
+    + '<ellipse cx="-13" cy="247" rx="8.5" ry="4" fill="#f4f1ea" stroke="#111" stroke-width="1.5"/><ellipse cx="12" cy="247" rx="8.5" ry="4" fill="#f4f1ea" stroke="#111" stroke-width="1.5"/>'
+    + '<path d="M-24 133Q0 125 24 133L26 197Q0 203 -26 197Z" fill="#f8f7f2" stroke="#d9d5ca" stroke-width="1.5"/>'
+    + '<circle cx="0" cy="162" r="12.5" fill="#f2cf3b" stroke="#111" stroke-width="2"/><use href="#citron" xlink:href="#citron" x="-9.5" y="152.5" width="19" height="19"/>'
+    + '<circle cx="-19" cy="135" r="3.4" fill="#f2cf3b" stroke="#111" stroke-width="1.2"/><circle cx="19" cy="135" r="3.4" fill="#f2cf3b" stroke="#111" stroke-width="1.2"/>'
+    + '<path d="M-22 140Q-36 150 -31 165" stroke="#f8f7f2" stroke-width="10" stroke-linecap="round" fill="none"/><circle cx="-30" cy="168" r="6" fill="#f2caa7" stroke="#111" stroke-width="1.2"/>'
+    + '<rect class="tel" x="-36" y="158" width="9" height="14" rx="2" fill="#1e2944" stroke="#111" stroke-width="1.2" style="opacity:0"/>'
+    + '<path d="M22 140Q36 146 41 139" stroke="#f8f7f2" stroke-width="10" stroke-linecap="round" fill="none"/><circle cx="44" cy="138" r="6" fill="#f2caa7" stroke="#111" stroke-width="1.2"/>'
+    + '<rect x="-5" y="122" width="10" height="12" rx="3" fill="#e3b18c"/>'
+    + TETE_ENZO + '</g></g>'
+    // le gamin en trottinette
+    + '<g class="g trott"><g transform="translate(250 0)">'
+    + '<circle cx="-16" cy="246" r="4.5" fill="#1b1c20"/><circle cx="16" cy="246" r="4.5" fill="#1b1c20"/><rect x="-19" y="240" width="38" height="4" rx="2" fill="#5d636b"/>'
+    + '<path d="M-14 240L-19 196" stroke="#5d636b" stroke-width="3"/><path d="M-27 196H-12" stroke="#5d636b" stroke-width="3" stroke-linecap="round"/>'
+    + '<path d="M-2 238L0 214M8 238L8 214" stroke="#2b3550" stroke-width="7" stroke-linecap="round"/>'
+    + '<path d="M-10 178Q4 172 16 180L14 216H-8Z" fill="#4f8a5b"/><path d="M-6 184L-22 196" stroke="#4f8a5b" stroke-width="7" stroke-linecap="round"/>'
+    + '<circle cx="3" cy="166" r="11" fill="#e8b994"/><path d="M-9 163Q-8 150 4 151Q16 152 15 163Z" fill="#c33a2f"/><path d="M14 160H24" stroke="#c33a2f" stroke-width="4" stroke-linecap="round"/>'
+    + '<circle cx="-1" cy="167" r="1.4" fill="#111"/><path d="M-2 173q4 3 8 0" stroke="#7a3f33" stroke-width="1.4" fill="none"/>'
+    + '</g></g>'
+    + '</svg>';
+  const TETES_SCOOTER = '<svg viewBox="0 0 150 84" aria-hidden="true"><rect width="150" height="84" fill="#2a3866"/><rect width="150" height="84" fill="url(#bd-trame)"/>'
+    + '<g transform="translate(44 50)"><ellipse rx="21" ry="24" fill="#e8b994" stroke="#111" stroke-width="1.6"/><path d="M-21 -6Q-19 -27 0 -26Q19 -27 21 -6Q12 -15 0 -15Q-12 -15 -21 -6Z" fill="#2b2420"/>'
+    + '<path d="M-12 -6H12" stroke="#2b2420" stroke-width="3"/><path d="M-10 -2l6 6m0-6l-6 6M4 -2l6 6m0-6l-6 6" stroke="#111" stroke-width="2" stroke-linecap="round"/>'
+    + '<ellipse cy="13" rx="6" ry="4.6" fill="#7a3f33"/><rect x="-2.4" y="8.6" width="4.8" height="3.4" fill="#fff"/><rect x=".3" y="8.6" width="2" height="3.4" fill="#7a3f33"/>'
+    + '<path d="M-16 -16l12 8M-16 -8l12 -8" stroke="#f3e2c4" stroke-width="5" stroke-linecap="round"/><circle cx="16" cy="6" r="4" fill="#7f4aa3" opacity=".55"/></g>'
+    + '<g transform="translate(108 52)"><ellipse rx="22" ry="23" fill="#e8b994" stroke="#111" stroke-width="1.6"/><path d="M-22 -5Q-20 -26 0 -25Q20 -26 22 -5Q12 -14 0 -14Q-12 -14 -22 -5Z" fill="#b8742f"/>'
+    + '<path d="M-10 -2l6 6m0-6l-6 6M4 -2l6 6m0-6l-6 6" stroke="#111" stroke-width="2" stroke-linecap="round"/><path d="M-8 9q8 -5 16 0" stroke="#5a3a20" stroke-width="3.4" fill="none" stroke-linecap="round"/>'
+    + '<ellipse cy="15" rx="4.6" ry="3" fill="#7a3f33"/><path d="M8 4l12 -6" stroke="#f3e2c4" stroke-width="5.4" stroke-linecap="round"/><path d="M8 4l12 -6" stroke="#e3cba3" stroke-width="5.4" stroke-dasharray="1 2.4"/></g>'
+    + '<g fill="#f2cf3b" stroke="#111" stroke-width=".8">' + [[30, 14], [56, 10], [96, 16], [122, 12]].map((p) => '<path transform="translate(' + p[0] + ' ' + p[1] + ')" d="M0-6L1.6-1.6L6 0L1.6 1.6L0 6L-1.6 1.6L-6 0L-1.6-1.6Z"/>').join('') + '</g></svg>';
+  const COUPS = ['Coup de cape', 'Carte de fidélité lancée', 'Manchette d’intérimaire', 'Coup de giga chad', 'Prise de cybergendarme', 'Revers de cordon de badge', 'Le coup du roi des intérimaires', 'Coup de LA BOULE'];
+  const BRUITS = ['PAF', 'BIM', 'POC', 'SBLAF', 'VLAN', 'KLONG', 'BOUM', 'TCHAC'];
+  CASES[6] = {
+    icone: '<svg viewBox="0 0 100 80" aria-hidden="true"><path d="M50 4L58 24L80 12L72 34L96 38L74 50L86 72L62 62L50 78L42 60L16 70L28 48L4 40L28 32L18 10L42 22Z" fill="#f2cf3b" stroke="#111" stroke-width="3" stroke-linejoin="round"/>'
+      + '<text x="50" y="49" text-anchor="middle" font-family="Bangers, Impact, sans-serif" font-size="22" fill="#c33a2f" stroke="#111" stroke-width="1">PAF</text></svg>',
+    html: '<div class="f-sur">Casier n°6 · dimanche 6 décembre</div>'
+      + '<h2 class="f-titre" id="f-titre">Sortie du boulot</h2>'
+      + '<div class="bd" id="rk-bd"><div class="bd-cap" id="rk-cap"></div>'
+      + '<div class="vies-r" id="rk-vies" hidden><div>Cagoule 1<i><b id="rk-v1"></b></i></div><div>Cagoule 2<i><b id="rk-v2"></b></i></div></div>'
+      + SCENE_RACKET + '</div>'
+      + '<p class="indice" id="rk-consigne" hidden>Tape sur la BD pour frapper.</p>'
+      + '<button class="suite" type="button" id="rk-aide" hidden>Appeler à l’aide</button>'
+      + '<div class="bd-fin" id="rk-fin" hidden>'
+      + '<p class="com cite">« Ah oui t’es un mec qui se fait vraiment racketter quoi. »<span class="qui">Toi, le 30 octobre</span></p>'
+      + '<button class="f-btn" type="button">Au boulot</button></div>',
+    apres(f) {
+      const bd = f.querySelector('#rk-bd'), svg = bd.querySelector('svg'), cap = f.querySelector('#rk-cap');
+      const r = [svg.querySelector('.r1'), svg.querySelector('.r2')], heros = svg.querySelector('.heros'), trott = svg.querySelector('.trott');
+      const aide = f.querySelector('#rk-aide'), consigne = f.querySelector('#rk-consigne');
+      const bulles = [];
+      const bulle = (t, x, y, cls, q) => {
+        const b = document.createElement('div');
+        b.className = 'bd-bulle' + (cls ? ' ' + cls : ''); b.textContent = t;
+        b.style.left = x + '%'; b.style.top = y + '%';
+        if (q) b.style.setProperty('--q', q);
+        bd.appendChild(b); bulles.push(b);
+      };
+      const effacer = () => { bulles.splice(0).forEach((b) => b.remove()); };
+      const pose = (cls, x, y, extra) => {
+        const e = document.createElement(cls === 'onoma' ? 'span' : 'div');
+        e.className = cls; e.style.left = x + '%'; e.style.top = y + '%';
+        if (extra) extra(e);
+        bd.appendChild(e);
+        setTimeout(() => e.remove(), 1100);
+      };
+      const bruit = (t, x, y) => pose('onoma', x, y, (e) => { e.textContent = t; e.style.setProperty('--r', (Math.round(Math.random() * 30) - 15) + 'deg'); });
+      const secoue = () => { bd.classList.remove('secoue'); void bd.offsetWidth; bd.classList.add('secoue'); };
+      let etape = 'intro', appels = 0;
+      (async () => {
+        cap.textContent = 'Sortie du boulot. Il fait nuit.';
+        await wait(900);
+        r[0].classList.add('la'); r[1].classList.add('la');
+        await wait(800);
+        bulle('Mademoiselle. Ton sac à main.', 66, 27, '', '62%');
+        await wait(1700);
+        bulle('Et ton téléphone.', 79, 41, '', '78%');
+        await wait(1600);
+        effacer();
+        bulle('Et LA BOULE.', 66, 27, '', '62%');
+        await wait(1300);
+        bulle('Pas LA BOULE.', 25, 32, 'cri');
+        await wait(700);
+        aide.hidden = false; aide.classList.add('appear');
+        etape = 'aide';
+      })();
+      aide.addEventListener('click', async () => {
+        if (etape !== 'aide') return;
+        appels++;
+        buzz(10);
+        if (appels === 1) { effacer(); cap.textContent = 'Personne. Juste un grillon.'; bruit('cri-cri', 50, 62); return; }
+        etape = 'arrivee'; aide.hidden = true; effacer();
+        cap.textContent = 'Soudain, dans le ciel de Lyon…';
+        await wait(600);
+        heros.classList.add('la');
+        await wait(520);
+        bruit('BAM', 50, 84); secoue(); buzz([20, 30, 40]);
+        await wait(600);
+        cap.textContent = 'Super-Secrétaire.';
+        bulle('Tu parles à un cybergendarme.', 50, 31);
+        await wait(1900);
+        effacer();
+        f.querySelector('#rk-vies').hidden = false;
+        consigne.hidden = false; consigne.classList.add('appear');
+        consigne.scrollIntoView({ block: 'end', behavior: reduce ? 'auto' : 'smooth' });
+        etape = 'combat';
+      });
+      // la bagarre : chaque tape, un coup ; quatre coups par cagoulé
+      const pv = [4, 4];
+      let n = 0, occupe = false;
+      bd.addEventListener('click', async () => {
+        if (etape !== 'combat' || occupe) return;
+        occupe = true;
+        let c = n % 2;
+        if (pv[c] === 0) c = 1 - c;
+        const cible = r[c], x = c ? 87 : 69, y = c ? 45 : 38;
+        heros.classList.add(c ? 'frappe-2' : 'frappe-1');
+        const old = bd.querySelector('.bd-coup'); if (old) old.remove();
+        const coup = document.createElement('div'); coup.className = 'bd-coup'; coup.textContent = COUPS[n % COUPS.length] + ' !'; bd.appendChild(coup);
+        await wait(150);
+        bruit(BRUITS[n % BRUITS.length], x - 6, y - 6);
+        cible.classList.add('prend'); secoue(); buzz(15);
+        if (pv[c] === 3) pose('dent', x, y + 6, (e) => e.style.setProperty('--dx', (c ? 22 : -26) + 'px'));
+        if (pv[c] === 2 || pv[c] === 4) for (let i = 0; i < 2; i++) pose('goutte', x + 2, y + 4, (e) => { e.style.setProperty('--dx', (Math.random() * 40 - 10) + 'px'); e.style.setProperty('--dy', (20 + Math.random() * 30) + 'px'); });
+        pv[c]--;
+        f.querySelector('#rk-v' + (c + 1)).style.width = (pv[c] * 25) + '%';
+        if (pv[c] <= 2) cible.querySelector('.pansement').classList.add('vu');
+        await wait(260);
+        cible.classList.remove('prend');
+        heros.classList.remove('frappe-1', 'frappe-2');
+        if (pv[c] === 0) {
+          cible.classList.add('ko');
+          cible.querySelector('.etoiles').classList.add('vu');
+          bruit('K.O.', x, y - 16);
+        }
+        n++;
+        occupe = false;
+        if (pv[0] === 0 && pv[1] === 0) finale();
+      });
+      async function finale() {
+        etape = 'fin';
+        consigne.hidden = true;
+        const old = bd.querySelector('.bd-coup'); if (old) old.remove();
+        await wait(1100);
+        cap.textContent = 'On retire les cagoules…';
+        f.querySelector('#rk-vies').hidden = true;
+        const vignette = document.createElement('div');
+        vignette.className = 'bd-case';
+        vignette.innerHTML = TETES_SCOOTER + '<b>Démasqués</b>';
+        bd.appendChild(vignette);
+        buzz(12);
+        await wait(1400);
+        cap.textContent = 'Les deux mecs du scooter.';
+        await wait(1200);
+        bulle('Le cybergendarme n’oublie rien.', 40, 33, '', '62%');
+        await wait(1900);
+        effacer();
+        svg.querySelector('.tel').style.opacity = '1';
+        bulle('On ne rackette pas la présidente.', 40, 33, '', '62%');
+        await wait(1700);
+        vignette.remove();
+        trott.classList.add('passe');
+        await wait(980);
+        svg.querySelector('.tel').style.opacity = '0';
+        effacer();
+        bruit('ZIOU', 40, 84);
+        await wait(1000);
+        cap.textContent = 'Le téléphone du secrétaire.';
+        bulle('…', 50, 33);
+        await wait(1300);
+        const fin = f.querySelector('#rk-fin');
+        fin.hidden = false; fin.classList.add('appear');
+        fin.scrollIntoView({ block: 'end', behavior: reduce ? 'auto' : 'smooth' });
+      }
+    },
+  };
+
+  /* ---------- le départ ---------- */
+  construireCasiers();
+  const t0 = maintenant();
+  if (t0.n < 1) montrer('s-avant');
+  else if (!memo.embauche) {
+    if (params.has('contrat')) montrer('s-contrat'); else conversation();
+  } else vestiaire(false);
+  // revenir au bon jour quand l'appli revient au premier plan (minuit passé)
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && !$('#s-vestiaire').hidden) etatCasiers(); });
+
+  window.__cal = {
+    etat: () => ({ jour: maintenant().n, ouverts: memo.ouverts.slice(), embauche: memo.embauche, ecran: [...document.querySelectorAll('.ecran')].filter((e) => !e.hidden).map((e) => e.id)[0] }),
+    vestiaire: () => vestiaire(false),
+  };
+})();
+</script>
+</body>
+</html>
