@@ -836,7 +836,8 @@ a.f-btn{text-align:center;text-decoration:none}
     return b;
   }
   // une enveloppe : monte en « at » secondes jusqu'à « v », puis s'éteint en « d » secondes
-  function env(g, t, v, at, d) { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + at); g.gain.exponentialRampToValueAtTime(0.0001, t + at + d); }
+  // (le volume part de zéro dès la création : sans ça, le tout premier échantillon d'un son passe à plein volume, un petit clic)
+  function env(g, t, v, at, d) { g.gain.value = 0; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + at); g.gain.exponentialRampToValueAtTime(0.0001, t + at + d); }
   function ton(a, o, t, f, d, type, v, f2, at) {
     const s = a.createOscillator(), g = a.createGain(), m = at || 0.006;
     s.type = type; s.frequency.setValueAtTime(f, t);
@@ -852,6 +853,40 @@ a.f-btn{text-align:center;text-decoration:none}
     env(g, t, v, m, d);
     s.connect(fi); fi.connect(g); g.connect(o);
     s.start(t, Math.random() * 0.5); s.stop(t + m + d + 0.05);
+  }
+  // une voix de dessin animé, sans paroles (une trompette bouchée, « wah-wah ») : elle suit les syllabes et la mélodie
+  // d'une phrase. syl : [début, durée, hauteur au début, hauteur à la fin] ; ouv : jusqu'où le « wah » s'ouvre (Hz) ;
+  // opt.ech : un écho (de loin) ; opt.vibFin : un vibrato qui s'élargit sur la dernière syllabe
+  function voix(a, o, t, syl, v, ouv, opt) {
+    opt = opt || {};
+    const s = a.createOscillator(), f = a.createBiquadFilter(), g = a.createGain(), vib = a.createOscillator(), vg = a.createGain();
+    const ferme = Math.min(ouv * 0.8, 420), der = syl[syl.length - 1], fin = t + der[0] + der[1];
+    s.type = 'sawtooth'; f.type = 'lowpass'; f.Q.value = 8;
+    vib.frequency.value = 5.6; vg.gain.setValueAtTime(syl[0][2] * 0.014, t); vib.connect(vg); vg.connect(s.frequency);
+    g.gain.value = 0; g.gain.setValueAtTime(0, t); f.frequency.setValueAtTime(ferme, t); s.frequency.setValueAtTime(syl[0][2], t);
+    syl.forEach(([d, du, h1, h2]) => {
+      const t0 = t + d, t1 = t0 + du, m = Math.min(0.045, du * 0.3), r = Math.min(0.07, du * 0.35), ou = Math.min(m + 0.03, du - r - 0.004);
+      s.frequency.setValueAtTime(h1, t0); s.frequency.linearRampToValueAtTime(h2, t1);
+      g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(v, t0 + m); g.gain.linearRampToValueAtTime(v * 0.8, t1 - r); g.gain.linearRampToValueAtTime(0, t1);
+      f.frequency.setValueAtTime(ferme, t0); f.frequency.exponentialRampToValueAtTime(ouv, t0 + ou); f.frequency.setValueAtTime(ouv, t1 - r); f.frequency.exponentialRampToValueAtTime(ferme, t1);
+    });
+    if (opt.vibFin) { vg.gain.setValueAtTime(der[2] * 0.014, t + der[0]); vg.gain.linearRampToValueAtTime(der[2] * opt.vibFin, fin); }
+    s.connect(f); f.connect(g); g.connect(o);
+    if (opt.ech) [[0.2, 0.3], [0.4, 0.12]].forEach(([d, k]) => {
+      const de = a.createDelay(1), fe = a.createBiquadFilter(), ge = a.createGain();
+      de.delayTime.value = d; fe.type = 'lowpass'; fe.frequency.value = 1500; ge.gain.value = k;
+      g.connect(de); de.connect(fe); fe.connect(ge); ge.connect(o);
+    });
+    s.start(t); vib.start(t); s.stop(fin + 0.05); vib.stop(fin + 0.05);
+  }
+  // une note de cuivre (la fanfare, les coups de théâtre)
+  function cuivre(a, o, t, f, du, v) {
+    const s = a.createOscillator(), fi = a.createBiquadFilter(), g = a.createGain();
+    s.type = 'sawtooth'; s.frequency.setValueAtTime(f * 0.97, t); s.frequency.linearRampToValueAtTime(f, t + 0.035);
+    fi.type = 'lowpass'; fi.Q.value = 1;
+    fi.frequency.setValueAtTime(500, t); fi.frequency.exponentialRampToValueAtTime(Math.min(9000, f * 7), t + 0.04); fi.frequency.exponentialRampToValueAtTime(Math.min(6000, f * 3.5), t + du);
+    g.gain.value = 0; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + 0.025); g.gain.linearRampToValueAtTime(v * 0.75, t + du); g.gain.linearRampToValueAtTime(0, t + du + 0.07);
+    s.connect(fi); fi.connect(g); g.connect(o); s.start(t); s.stop(t + du + 0.1);
   }
   const SONS = {
     // le magnétoscope : une touche qu'on enfonce
@@ -901,6 +936,204 @@ a.f-btn{text-align:center;text-decoration:none}
       env(g, t, 0.16, 0.01, 0.2);
       s.connect(g); g.connect(o); s.start(t); lfo.start(t); s.stop(t + 0.26); lfo.stop(t + 0.26);
     },
+
+    /* casier n°2 : la casquette */
+    // une casquette qu'on pose (un petit « fop » de tissu), puis ce qui la distingue : le bip de la caisse du magasin,
+    // le moulinet et le plouf du bob de Gégé, les grelots du bonnet de lutin, les lunettes teintées qui brillent
+    casquette(a, o, t, id) {
+      souffle(a, o, t, 0.07, 'lowpass', 1500, 0.7, 0.3, 400); ton(a, o, t, 210, 0.06, 'sine', 0.18, 120);
+      if (id === 'bob') {
+        for (let i = 0, d = 0.08; i < 10; i++, d += 0.018 + i * 0.002) souffle(a, o, t + d, 0.006, 'bandpass', 3800, 3, 0.22);
+        ton(a, o, t + 0.48, 380, 0.07, 'sine', 0.32, 1150, 0.004); souffle(a, o, t + 0.48, 0.15, 'lowpass', 1800, 0.7, 0.11, 500);
+      } else if (id === 'lutin') {
+        [0.07, 0.12, 0.19, 0.23, 0.3, 0.36, 0.44].forEach((d, i) => {
+          const f = [3520, 4186, 3729, 4435, 3951][i % 5];
+          ton(a, o, t + d, f, 0.14, 'sine', 0.055, 0, 0.002); ton(a, o, t + d, f * 2.43, 0.07, 'sine', 0.022, 0, 0.002);
+          souffle(a, o, t + d, 0.02, 'highpass', 6500, 0.7, 0.055);
+        });
+      } else if (id === 'chad') {
+        souffle(a, o, t, 0.2, 'bandpass', 500, 1.4, 0.2, 3200, 0.06);
+        ton(a, o, t + 0.22, 110, 0.3, 'triangle', 0.18, 80);
+        ton(a, o, t + 0.22, 3520, 0.6, 'sine', 0.075, 0, 0.003); ton(a, o, t + 0.27, 5274, 0.45, 'sine', 0.04, 0, 0.003);
+      } else ton(a, o, t + 0.12, 1975.5, 0.11, 'triangle', 0.14, 0, 0.004);
+    },
+    // la manager, au loin : « Ah mais c'est pas vrai, t'as ramené ta meuf ! » (une voix de dessin animé, qui résonne)
+    manager(a, o, t) {
+      voix(a, o, t, [[0, 0.2, 400, 360], [0.27, 0.09, 300, 300], [0.39, 0.09, 310, 316], [0.5, 0.1, 330, 336], [0.63, 0.24, 445, 350],
+        [0.96, 0.09, 300, 300], [1.08, 0.08, 306, 306], [1.18, 0.08, 316, 316], [1.28, 0.12, 340, 346], [1.45, 0.09, 312, 312], [1.57, 0.3, 465, 360]], 0.1, 1900, { ech: true });
+    },
+    // il rougit : un sifflet à coulisse qui monte, plus haut à chaque fois ; la cinquième fois, la bouilloire (il est cuit)
+    rougit(a, o, t, n) {
+      n = n || 1;
+      if (n >= 5) {
+        [2240, 2282].forEach((f) => {
+          const s = a.createOscillator(), g = a.createGain();
+          s.type = 'sine'; s.frequency.setValueAtTime(f * 0.9, t); s.frequency.exponentialRampToValueAtTime(f, t + 0.35);
+          g.gain.value = 0; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.035, t + 0.3); g.gain.setValueAtTime(0.035, t + 0.75); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.9);
+          s.connect(g); g.connect(o); s.start(t); s.stop(t + 0.95);
+        });
+        souffle(a, o, t, 0.85, 'bandpass', 2300, 4, 0.03, 0, 0.3);
+        return;
+      }
+      const f0 = 470 + 120 * n, s = a.createOscillator(), g = a.createGain(), vib = a.createOscillator(), vg = a.createGain();
+      s.type = 'sine'; s.frequency.setValueAtTime(f0, t); s.frequency.exponentialRampToValueAtTime(f0 * 2.1, t + 0.34);
+      vib.frequency.value = 7; vg.gain.value = f0 * 0.018; vib.connect(vg); vg.connect(s.frequency);
+      env(g, t, 0.13, 0.05, 0.32);
+      s.connect(g); g.connect(o); s.start(t); vib.start(t); s.stop(t + 0.42); vib.stop(t + 0.42);
+      souffle(a, o, t, 0.3, 'bandpass', f0 * 1.5, 3, 0.025, f0 * 3, 0.05);
+    },
+
+    /* casier n°3 : la salle de pause est un frigo */
+    // le froid : un courant d'air qui siffle, et le tuteur qui fait « brrr » en claquant des dents
+    froid(a, o, t) {
+      souffle(a, o, t, 1.2, 'bandpass', 620, 6, 0.2, 1150, 0.5);
+      const s = a.createOscillator(), fi = a.createBiquadFilter(), am = a.createGain(), g = a.createGain(), lfo = a.createOscillator(), lg = a.createGain();
+      s.type = 'sawtooth'; s.frequency.value = 150; fi.type = 'lowpass'; fi.frequency.value = 900; fi.Q.value = 1;
+      lfo.frequency.value = 26; lg.gain.value = 0.5; am.gain.value = 0.5; lfo.connect(lg); lg.connect(am.gain);
+      env(g, t + 0.35, 0.28, 0.05, 0.6);
+      s.connect(fi); fi.connect(am); am.connect(g); g.connect(o);
+      s.start(t + 0.35); lfo.start(t + 0.35); s.stop(t + 1.05); lfo.stop(t + 1.05);
+      for (let i = 0; i < 8; i++) souffle(a, o, t + 0.4 + i * 0.09, 0.008, 'bandpass', 3200, 1.5, 0.22);
+    },
+    // ce qu'elle pose dans la salle de pause : LA BOULE (pouf), les poches en moumoute (frrt, frrt), le plaid (on le
+    // secoue), le chocolat chaud (glouglou, puis la cuillère contre la tasse)
+    objet(a, o, t, id) {
+      if (id === 'poches') {
+        [0, 0.15].forEach((d) => souffle(a, o, t + d, 0.11, 'bandpass', 2300, 0.9, 0.26, 1200, 0.03));
+        souffle(a, o, t + 0.3, 0.16, 'lowpass', 1100, 0.7, 0.3, 250);
+      } else if (id === 'plaid') {
+        [0, 0.1, 0.2].forEach((d, i) => souffle(a, o, t + d, 0.08, 'bandpass', 600 + i * 300, 0.8, 0.4 - i * 0.08, 1500, 0.02));
+        souffle(a, o, t + 0.33, 0.22, 'lowpass', 900, 0.7, 0.35, 200, 0.02);
+      } else if (id === 'choco') {
+        [0, 0.07, 0.16, 0.22, 0.31, 0.4].forEach((d, i) => ton(a, o, t + d, 330 + (i % 3) * 90, 0.045, 'sine', 0.12, 900 + (i % 2) * 300, 0.004));
+        souffle(a, o, t, 0.45, 'lowpass', 1100, 0.7, 0.05, 0, 0.05);
+        [0.62, 0.78].forEach((d) => { ton(a, o, t + d, 2794, 0.28, 'sine', 0.06, 0, 0.002); ton(a, o, t + d, 4434, 0.16, 'sine', 0.027, 0, 0.002); ton(a, o, t + d, 6271, 0.1, 'sine', 0.013, 0, 0.002); });
+      } else { souffle(a, o, t, 0.24, 'lowpass', 1600, 0.7, 0.3, 220); ton(a, o, t, 120, 0.14, 'sine', 0.14, 70); }
+    },
+    // le thermomètre qui monte : un tic par degré, de plus en plus aigu (p : [degrés avant, degrés après])
+    thermo(a, o, t, p) {
+      const de = (p && p[0]) || 11, jusque = (p && p[1]) || 14;
+      for (let k = 1; k <= jusque - de; k++) {
+        const f = 880 * Math.pow(2, (de + k - 11) / 9);
+        ton(a, o, t + (k - 1) * 0.13, f, 0.08, 'sine', 0.08, 0, 0.003); ton(a, o, t + (k - 1) * 0.13, f * 2.76, 0.04, 'sine', 0.02, 0, 0.002);
+      }
+      ton(a, o, t, 300 * Math.pow(2, (de - 11) / 9), 0.45, 'triangle', 0.03, 300 * Math.pow(2, (jusque - 11) / 9), 0.05);
+    },
+    // 20 °C : la chaleur revient (un accord tout doux)
+    chaud(a, o, t) { [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => { ton(a, o, t + i * 0.07, f, 1.1, 'triangle', 0.05, 0, 0.05); ton(a, o, t + i * 0.07, f * 2, 0.6, 'sine', 0.01, 0, 0.05); }); },
+
+    /* casier n°4 : la formation */
+    // Gérard refuse : « hm-hm » (non), bouche fermée
+    hmhm(a, o, t) { voix(a, o, t, [[0, 0.17, 134, 128], [0.25, 0.27, 120, 94]], 0.13, 760); },
+    // Gérard souffle : pff
+    pff(a, o, t) { souffle(a, o, t, 0.02, 'highpass', 1800, 0.7, 0.3); souffle(a, o, t + 0.01, 0.34, 'bandpass', 1500, 0.9, 0.18, 650, 0.02); },
+    // le tuteur arrive : « wouf, wouf »
+    wouf(a, o, t) {
+      [0, 0.26].forEach((d, i) => {
+        const t0 = t + d, s = a.createOscillator(), f = a.createBiquadFilter(), g = a.createGain();
+        s.type = 'sawtooth';
+        s.frequency.setValueAtTime(320 - i * 20, t0); s.frequency.linearRampToValueAtTime(520 - i * 30, t0 + 0.035); s.frequency.exponentialRampToValueAtTime(240, t0 + 0.16);
+        f.type = 'bandpass'; f.Q.value = 2.2; f.frequency.setValueAtTime(900, t0); f.frequency.linearRampToValueAtTime(1500, t0 + 0.04); f.frequency.exponentialRampToValueAtTime(700, t0 + 0.16);
+        env(g, t0, 0.5, 0.012, 0.15);
+        s.connect(f); f.connect(g); g.connect(o); s.start(t0); s.stop(t0 + 0.2);
+        souffle(a, o, t0, 0.09, 'bandpass', 1300, 1.2, 0.18, 600, 0.008);
+      });
+    },
+    // Gérard cède : un long soupir
+    soupir(a, o, t) { souffle(a, o, t, 0.8, 'bandpass', 1000, 0.8, 0.1, 420, 0.2); voix(a, o, t + 0.12, [[0, 0.6, 116, 92]], 0.07, 700); },
+    // carte vendue : ka-ching (le tiroir-caisse, sa cloche, quelques pièces)
+    kaching(a, o, t) {
+      souffle(a, o, t, 0.03, 'highpass', 2200, 0.7, 0.25); ton(a, o, t, 260, 0.06, 'triangle', 0.15, 120);
+      souffle(a, o, t + 0.03, 0.12, 'bandpass', 1400, 1.2, 0.06);
+      [[1568, 1.0, 0.09], [3136, 0.7, 0.04], [4328, 0.5, 0.03], [6380, 0.3, 0.015]].forEach(([f, d, v]) => ton(a, o, t + 0.09, f, d, 'sine', v, 0, 0.002));
+      [0.3, 0.38, 0.47].forEach((d, i) => ton(a, o, t + d, 5200 + i * 600, 0.08, 'sine', 0.025, 0, 0.002));
+    },
+
+    /* casier n°5 : Mimine (le jeu a ses propres sons) */
+    // Mimine ronronne : un moteur au ralenti, ou un chat. Les deux.
+    ronron(a, o, t) {
+      const s = a.createOscillator(), n = a.createBufferSource(), fi = a.createBiquadFilter(), fn = a.createBiquadFilter(), gn = a.createGain();
+      const am = a.createGain(), g = a.createGain(), lfo = a.createOscillator(), lg = a.createGain();
+      s.type = 'sawtooth'; s.frequency.value = 72; n.buffer = bruitDe(a); n.loop = true;
+      fi.type = 'lowpass'; fi.frequency.value = 900; fi.Q.value = 2; fn.type = 'lowpass'; fn.frequency.value = 600; gn.gain.value = 0.5;
+      lfo.frequency.value = 24; lg.gain.value = 0.5; am.gain.value = 0.5; lfo.connect(lg); lg.connect(am.gain);
+      g.gain.value = 0; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.2, t + 0.25); g.gain.setValueAtTime(0.2, t + 0.9); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.5);
+      s.connect(fi); n.connect(fn); fn.connect(gn); gn.connect(am); fi.connect(am); am.connect(g); g.connect(o);
+      s.start(t); n.start(t); lfo.start(t); s.stop(t + 1.55); n.stop(t + 1.55); lfo.stop(t + 1.55);
+    },
+    // « Prendre Mimine » : les clés, le démarreur, et le moteur qui part
+    demarre(a, o, t) {
+      [0, 0.06, 0.11].forEach((d, i) => ton(a, o, t + d, [4200, 5300, 4700][i], 0.09, 'sine', 0.04, 0, 0.002));
+      [0.22, 0.33, 0.44].forEach((d) => souffle(a, o, t + d, 0.07, 'bandpass', 500, 1.2, 0.18, 300, 0.02));
+      const s = a.createOscillator(), fi = a.createBiquadFilter(), g = a.createGain();
+      s.type = 'sawtooth'; s.frequency.setValueAtTime(55, t + 0.52); s.frequency.exponentialRampToValueAtTime(130, t + 0.75); s.frequency.exponentialRampToValueAtTime(85, t + 1.1);
+      fi.type = 'lowpass'; fi.Q.value = 3; fi.frequency.setValueAtTime(400, t + 0.52); fi.frequency.exponentialRampToValueAtTime(1600, t + 0.75); fi.frequency.exponentialRampToValueAtTime(700, t + 1.1);
+      env(g, t + 0.52, 0.3, 0.08, 0.6);
+      s.connect(fi); fi.connect(g); g.connect(o); s.start(t + 0.52); s.stop(t + 1.25);
+    },
+
+    /* casier n°6 : la BD du racket */
+    // les deux cagoulés arrivent : deux notes graves
+    menace(a, o, t) { cuivre(a, o, t, 147, 0.16, 0.12); cuivre(a, o, t + 0.24, 110, 0.42, 0.13); },
+    // une bulle de BD qui apparaît
+    pop(a, o, t) { ton(a, o, t, 280, 0.05, 'sine', 0.2, 620, 0.003); souffle(a, o, t, 0.012, 'highpass', 3000, 0.7, 0.07); },
+    // elle : « Pas LA BOULE. »
+    cri(a, o, t) { voix(a, o, t, [[0, 0.1, 560, 600], [0.14, 0.1, 640, 670], [0.28, 0.3, 730, 600]], 0.075, 2400); },
+    // elle appelle à l'aide ; la première fois, ça résonne dans la rue vide
+    appel(a, o, t, n) { voix(a, o, t, [[0, 0.13, 470, 500], [0.17, 0.12, 540, 560], [0.33, 0.34, 630, 500]], 0.08, 2200, { ech: n !== 2 }); },
+    // personne : juste un grillon
+    grillon(a, o, t) { for (let c = 0; c < 4; c++) for (let p = 0; p < 3; p++) ton(a, o, t + c * 0.42 + p * 0.032, 4400, 0.016, 'sine', 0.14, 0, 0.003); },
+    // le Super-Secrétaire tombe du ciel…
+    tombe(a, o, t) { ton(a, o, t, 2400, 0.48, 'sine', 0.07, 520, 0.05); },
+    // … BAM
+    bam(a, o, t) { souffle(a, o, t, 0.3, 'lowpass', 3200, 0.7, 0.5, 300); ton(a, o, t, 160, 0.38, 'sine', 0.4, 40); ton(a, o, t, 330, 0.12, 'triangle', 0.22, 90); },
+    // sa fanfare
+    fanfare(a, o, t) {
+      [[392, 0, 0.1], [523.25, 0.12, 0.1], [659.25, 0.24, 0.1], [783.99, 0.36, 0.62]].forEach(([f, d, du]) => cuivre(a, o, t + d, f, du, 0.06));
+      [329.63, 523.25].forEach((f) => cuivre(a, o, t + 0.36, f, 0.62, 0.04));
+    },
+    // l'élan d'un coup : le vent du bras
+    elan(a, o, t) { souffle(a, o, t, 0.12, 'bandpass', 600, 1.4, 0.26, 2600, 0.04); },
+    // les coups, chacun son bruit : PAF, BIM, POC, SBLAF, VLAN, KLONG, BOUM, TCHAC
+    coup(a, o, t, b) {
+      if (b === 'BIM') { ton(a, o, t, 150, 0.12, 'sine', 0.3, 60); souffle(a, o, t, 0.03, 'highpass', 2000, 0.7, 0.3); ton(a, o, t, 880, 0.3, 'sine', 0.07, 0, 0.002); ton(a, o, t, 1320, 0.2, 'sine', 0.04, 0, 0.002); }
+      else if (b === 'POC') { ton(a, o, t, 560, 0.09, 'sine', 0.24, 430, 0.002); souffle(a, o, t, 0.012, 'bandpass', 3000, 2, 0.15); }
+      else if (b === 'SBLAF') { souffle(a, o, t, 0.2, 'bandpass', 2200, 0.9, 0.4, 500, 0.003); ton(a, o, t, 140, 0.12, 'sine', 0.3, 70); souffle(a, o, t + 0.03, 0.03, 'highpass', 1500, 0.7, 0.2); }
+      else if (b === 'VLAN') { souffle(a, o, t, 0.14, 'lowpass', 3000, 0.7, 0.45, 600); ton(a, o, t, 100, 0.28, 'sine', 0.3, 45); }
+      else if (b === 'KLONG') { [[310, 0.6, 0.09], [790, 0.45, 0.06], [1270, 0.35, 0.045], [2020, 0.25, 0.03]].forEach(([f, d, v]) => ton(a, o, t, f, d, 'sine', v, 0, 0.002)); souffle(a, o, t, 0.02, 'highpass', 2500, 0.7, 0.25); }
+      else if (b === 'BOUM') { ton(a, o, t, 120, 0.45, 'sine', 0.35, 38); souffle(a, o, t, 0.32, 'lowpass', 2000, 0.7, 0.35, 200); ton(a, o, t, 240, 0.15, 'triangle', 0.25, 80); }
+      else if (b === 'TCHAC') { souffle(a, o, t, 0.035, 'highpass', 2600, 0.7, 0.32); souffle(a, o, t, 0.09, 'bandpass', 1400, 1.2, 0.14); ton(a, o, t, 220, 0.05, 'sine', 0.2, 120); }
+      else { souffle(a, o, t, 0.05, 'highpass', 1200, 0.7, 0.3); ton(a, o, t, 190, 0.07, 'sine', 0.2, 110); }   // PAF
+    },
+    // une dent qui vole, et qui rebondit plus loin
+    dent(a, o, t) { ton(a, o, t, 2500, 0.02, 'sine', 0.1, 0, 0.002); [[0.5, 3300, 0.1], [0.62, 3500, 0.06], [0.7, 3600, 0.035]].forEach(([d, f, v]) => ton(a, o, t + d, f, 0.05, 'sine', v, 0, 0.002)); },
+    // K.O. : il tombe, et les étoiles tournent
+    ko(a, o, t) {
+      souffle(a, o, t + 0.3, 0.16, 'lowpass', 1500, 0.7, 0.3, 200); ton(a, o, t + 0.3, 95, 0.3, 'sine', 0.3, 45);
+      [2093, 2637, 3136, 2637, 3520, 3136].forEach((f, i) => ton(a, o, t + 0.1 + i * 0.1, f, 0.14, 'sine', 0.05, 0, 0.004));
+    },
+    // le dernier K.O. : la cloche du ring
+    gong(a, o, t) { [0, 0.22, 0.44].forEach((d) => { [[880, 0.9, 0.07], [2290, 0.5, 0.03], [3520, 0.3, 0.015]].forEach(([f, du, v]) => ton(a, o, t + d, f, du, 'sine', v, 0, 0.002)); souffle(a, o, t + d, 0.01, 'highpass', 4000, 0.7, 0.1); }); },
+    // démasqués : coup de théâtre
+    demasque(a, o, t) { cuivre(a, o, t, 311.1, 0.12, 0.09); cuivre(a, o, t + 0.17, 293.7, 0.12, 0.09); cuivre(a, o, t + 0.34, 277.2, 0.75, 0.1); cuivre(a, o, t + 0.34, 207.7, 0.75, 0.06); },
+    // « Le cybergendarme n'oublie rien. » : l'ordinateur a retrouvé les fiches
+    cyber(a, o, t) { [[0, 1318.5, 0.05], [0.09, 1318.5, 0.05], [0.18, 1760, 0.22]].forEach(([d, f, du]) => ton(a, o, t + d, f, du, 'square', 0.05, 0, 0.003)); },
+    // le gamin en trottinette : les petites roues sur le trottoir, qui arrivent, passent et s'en vont
+    trott(a, o, t) {
+      const s = a.createBufferSource(), fi = a.createBiquadFilter(), am = a.createGain(), g = a.createGain(), lfo = a.createOscillator(), lg = a.createGain();
+      s.buffer = bruitDe(a); s.loop = true;
+      fi.type = 'bandpass'; fi.Q.value = 0.9; fi.frequency.setValueAtTime(900, t); fi.frequency.linearRampToValueAtTime(1100, t + 0.7); fi.frequency.linearRampToValueAtTime(650, t + 1.5);
+      lfo.type = 'square'; lfo.frequency.value = 26; lg.gain.value = 0.35; am.gain.value = 0.65; lfo.connect(lg); lg.connect(am.gain);
+      g.gain.value = 0; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.4, t + 0.75); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.55);
+      s.connect(fi); fi.connect(am); am.connect(g); g.connect(o);
+      s.start(t); lfo.start(t); s.stop(t + 1.6); lfo.stop(t + 1.6);
+    },
+    // il pique le téléphone : ziou
+    ziou(a, o, t) { souffle(a, o, t, 0.18, 'bandpass', 900, 1.5, 0.26, 5000, 0.02); ton(a, o, t, 700, 0.16, 'sine', 0.07, 2800, 0.02); },
+    // et il ricane
+    ricane(a, o, t) { voix(a, o, t, [[0, 0.08, 780, 840], [0.13, 0.08, 760, 820], [0.26, 0.12, 740, 660]], 0.06, 2600); },
+    // la chute : le trombone triste
+    trombone(a, o, t) { voix(a, o, t, [[0, 0.3, 233, 231], [0.38, 0.3, 220, 218], [0.76, 0.3, 208, 206], [1.14, 1.05, 196, 193]], 0.1, 1300, { vibFin: 0.05 }); },
   };
   // la bande qu'on rembobine : un souffle, le moteur, et les petites voix aiguës d'une cassette qui défile
   function creerBande(a, o) {
@@ -947,10 +1180,14 @@ a.f-btn{text-align:center;text-decoration:none}
     } catch (e) { SON.ac = null; }
   }
   ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'].forEach((ev) => document.addEventListener(ev, sonPret, true));
-  function joue(nom, retard) {
+  // joue(nom, retard en secondes, réglage du son : la casquette choisie, le niveau de rouge…)
+  let ECOUTE = null;                   // pour les essais : __cal.ecouter(f) reçoit chaque son joué
+  function joue(nom, retard, p) {
+    if (!SONS[nom]) { try { console.error('son inconnu : ' + nom); } catch (e) {} return; }
+    if (ECOUTE) { try { ECOUTE(nom, retard || 0, p); } catch (e) {} }
     const a = SON.ac;
     if (!a || a.state !== 'running') return;
-    try { SONS[nom](a, SON.sortie, a.currentTime + 0.01 + (retard || 0)); } catch (e) {}
+    try { SONS[nom](a, SON.sortie, a.currentTime + 0.01 + (retard || 0), p); } catch (e) {}
   }
   function bandeSon(v) {
     const a = SON.ac;
@@ -2033,13 +2270,16 @@ a.f-btn{text-align:center;text-decoration:none}
         f.querySelector('.cq-lun').style.opacity = id === 'chad' ? '1' : '0';
         com.textContent = CQ.find((c) => c.id === id).dit;
         buzz(8);
+        joue('casquette', 0, id);
         if (choisi) return;
         choisi = true;
         await wait(1600);
         const m = f.querySelector('#cq-manager');
         m.hidden = false; m.classList.add('appear');
+        joue('manager');
         await wait(800);
         rouge = 1; rg.style.opacity = '0.4'; secoue();
+        joue('rougit', 0, 1);
         com.textContent = 'Et lui, tout gêné, tout rouge.';
         await wait(900);
         f.querySelector('#cq-indice').hidden = false;
@@ -2053,6 +2293,7 @@ a.f-btn{text-align:center;text-decoration:none}
         secoue();
         com.textContent = ROUGE[rouge - 1];
         buzz(10);
+        joue('rougit', 0, rouge);
       });
     },
   };
@@ -2086,6 +2327,7 @@ a.f-btn{text-align:center;text-decoration:none}
     apres(f) {
       let t = 11, faits = 0;
       const merc = f.querySelector('#merc'), deg = f.querySelector('#degres'), com = f.querySelector('#fr-com');
+      joue('froid', 0.45);
       f.querySelectorAll('#o-chaud .opt').forEach((b) => b.addEventListener('click', async () => {
         if (b.disabled) return;
         b.disabled = true; b.classList.add('fait');
@@ -2096,8 +2338,10 @@ a.f-btn{text-align:center;text-decoration:none}
         deg.style.color = t >= 19 ? '#d7322f' : t >= 15 ? '#e08a3c' : '#3a7bd5';
         com.innerHTML = c.dit + (c.qui ? '<span class="qui">' + c.qui + '</span>' : '');
         buzz(8);
+        joue('objet', 0, c.id); joue('thermo', 0.25, [t - c.plus, t]);
         if (faits < CHAUD.length) return;
         await wait(1600);
+        joue('chaud');
         f.querySelector('.chien-froid').classList.remove('grelotte');
         f.querySelector('.givre').style.opacity = '0';
         f.querySelector('#brr').textContent = 'Ah.';
@@ -2141,6 +2385,7 @@ a.f-btn{text-align:center;text-decoration:none}
             b.addEventListener('click', async () => {
               args.querySelectorAll('.opt').forEach((x) => { x.disabled = true; });
               b.classList.add('choisi'); dire(v[1]); buzz(8);
+              joue('envoi'); joue(i === 0 ? 'hmhm' : 'pff', 0.25);
               await wait(1700);
               tour(i + 1);
             });
@@ -2156,11 +2401,14 @@ a.f-btn{text-align:center;text-decoration:none}
           args.innerHTML = '';
           f.querySelector('#v-consigne').textContent = '';
           const c = f.querySelector('#v-chien'); c.hidden = false; c.classList.add('saute');
+          joue('envoi'); joue('wouf', 0.2);
           await wait(1300);
           dire('… Bon. Une carte. Pour le chien.');
+          joue('soupir');
           await wait(1400);
           const com = f.querySelector('#v-com');
           com.textContent = 'Carte vendue. Le roi des intérimaires a une concurrente.';
+          joue('kaching');
           await wait(1100);
           const cite = document.createElement('p');
           cite.className = 'com appear';
@@ -2185,6 +2433,20 @@ a.f-btn{text-align:center;text-decoration:none}
       + '<p class="f-dit">Mimine est prête. Elle a toujours eu un petit côté chat.</p>'
       + '<p class="f-dit">Va chercher le secrétaire à Neyron. Il attend à l’arrêt de bus.</p>'
       + '<a class="f-btn" href="mimine.html">Prendre Mimine</a>',
+    // Mimine ronronne ; « Prendre Mimine » fait démarrer le moteur, puis ouvre le jeu (sans son, il l'ouvre tout de suite)
+    apres(f) {
+      joue('ronron', 0.35);
+      const lien = f.querySelector('.f-btn');
+      let parti = 0;
+      lien.addEventListener('click', (e) => {
+        if (!SON.ac || SON.ac.state !== 'running') return;
+        e.preventDefault(); e.stopImmediatePropagation();
+        if (Date.now() - parti < 1500) return;
+        parti = Date.now();
+        joue('demarre');
+        setTimeout(() => { location.href = lien.getAttribute('href'); }, 850);
+      });
+    },
   };
 
   /* casier n°6 : le racket. Cette fois, c'est lui le super-héros (et il finit quand même racketté).
@@ -2370,15 +2632,16 @@ a.f-btn{text-align:center;text-decoration:none}
         cap.textContent = 'Sortie du boulot. Il fait nuit.';
         await wait(900);
         r[0].classList.add('la'); r[1].classList.add('la');
+        joue('menace');
         await wait(800);
-        bulle('Mademoiselle. Ton sac à main.', 66, 27, '', '62%');
+        bulle('Mademoiselle. Ton sac à main.', 66, 27, '', '62%'); joue('pop');
         await wait(1700);
-        bulle('Et ton téléphone.', 79, 41, '', '78%');
+        bulle('Et ton téléphone.', 79, 41, '', '78%'); joue('pop');
         await wait(1600);
         effacer();
-        bulle('Et LA BOULE.', 66, 27, '', '62%');
+        bulle('Et LA BOULE.', 66, 27, '', '62%'); joue('pop');
         await wait(1300);
-        bulle('Pas LA BOULE.', 25, 32, 'cri');
+        bulle('Pas LA BOULE.', 25, 32, 'cri'); joue('cri');
         await wait(700);
         aide.hidden = false; aide.classList.add('appear');
         etape = 'aide';
@@ -2387,16 +2650,20 @@ a.f-btn{text-align:center;text-decoration:none}
         if (etape !== 'aide') return;
         appels++;
         buzz(10);
-        if (appels === 1) { effacer(); cap.textContent = 'Personne. Juste un grillon.'; bruit('cri-cri', 50, 62); return; }
+        joue('appel', 0, appels);
+        if (appels === 1) { effacer(); cap.textContent = 'Personne. Juste un grillon.'; bruit('cri-cri', 50, 62); joue('grillon', 0.75); return; }
         etape = 'arrivee'; aide.hidden = true; effacer();
         cap.textContent = 'Soudain, dans le ciel de Lyon…';
         await wait(600);
         heros.classList.add('la');
+        joue('tombe');
         await wait(520);
         bruit('BAM', 50, 84); secoue(); buzz([20, 30, 40]);
+        joue('bam');
         await wait(600);
         cap.textContent = 'Super-Secrétaire.';
         bulle('Tu parles à un cybergendarme.', 50, 31);
+        joue('fanfare');
         await wait(1900);
         effacer();
         f.querySelector('#rk-vies').hidden = false;
@@ -2414,12 +2681,14 @@ a.f-btn{text-align:center;text-decoration:none}
         if (pv[c] === 0) c = 1 - c;
         const cible = r[c], x = c ? 87 : 69, y = c ? 45 : 38;
         heros.classList.add(c ? 'frappe-2' : 'frappe-1');
+        joue('elan');
         const old = bd.querySelector('.bd-coup'); if (old) old.remove();
         const coup = document.createElement('div'); coup.className = 'bd-coup'; coup.textContent = COUPS[n % COUPS.length] + ' !'; bd.appendChild(coup);
         await wait(150);
         bruit(BRUITS[n % BRUITS.length], x - 6, y - 6);
+        joue('coup', 0, BRUITS[n % BRUITS.length]);
         cible.classList.add('prend'); secoue(); buzz(15);
-        if (pv[c] === 3) pose('dent', x, y + 6, (e) => e.style.setProperty('--dx', (c ? 22 : -26) + 'px'));
+        if (pv[c] === 3) { pose('dent', x, y + 6, (e) => e.style.setProperty('--dx', (c ? 22 : -26) + 'px')); joue('dent'); }
         if (pv[c] === 2 || pv[c] === 4) for (let i = 0; i < 2; i++) pose('goutte', x + 2, y + 4, (e) => { e.style.setProperty('--dx', (Math.random() * 40 - 10) + 'px'); e.style.setProperty('--dy', (20 + Math.random() * 30) + 'px'); });
         pv[c]--;
         f.querySelector('#rk-v' + (c + 1)).style.width = (pv[c] * 25) + '%';
@@ -2431,10 +2700,11 @@ a.f-btn{text-align:center;text-decoration:none}
           cible.classList.add('ko');
           cible.querySelector('.etoiles').classList.add('vu');
           bruit('K.O.', x, y - 16);
+          joue('ko');
         }
         n++;
         occupe = false;
-        if (pv[0] === 0 && pv[1] === 0) finale();
+        if (pv[0] === 0 && pv[1] === 0) { joue('gong', 0.45); finale(); }
       });
       async function finale() {
         etape = 'fin';
@@ -2448,27 +2718,32 @@ a.f-btn{text-align:center;text-decoration:none}
         vignette.innerHTML = TETES_SCOOTER + '<b>Démasqués</b>';
         bd.appendChild(vignette);
         buzz(12);
+        joue('demasque');
         await wait(1400);
         cap.textContent = 'Les deux mecs du scooter.';
         await wait(1200);
         bulle('Le cybergendarme n’oublie rien.', 40, 33, '', '62%');
+        joue('cyber');
         await wait(1900);
         effacer();
         svg.querySelector('.tel').style.opacity = '1';
-        bulle('On ne rackette pas la présidente.', 40, 33, '', '62%');
+        bulle('On ne rackette pas la présidente.', 40, 33, '', '62%'); joue('pop');
         await wait(1700);
         vignette.remove();
         trott.classList.add('passe');
+        joue('trott');
         await wait(980);
         svg.querySelector('.tel').style.opacity = '0';
         effacer();
         bruit('ZIOU', 40, 84);
+        joue('ziou'); joue('ricane', 0.25);
         await wait(1000);
         cap.textContent = 'Le téléphone du secrétaire.';
         bulle('…', 50, 33);
         await wait(1300);
         const fin = f.querySelector('#rk-fin');
         fin.hidden = false; fin.classList.add('appear');
+        joue('trombone');
         fin.scrollIntoView({ block: 'end', behavior: reduce ? 'auto' : 'smooth' });
       }
     },
@@ -2538,30 +2813,49 @@ a.f-btn{text-align:center;text-decoration:none}
     vestiaire: () => vestiaire(false),
     reve: (t) => { if (rv && !R.fini && typeof t === 'number' && isFinite(t)) placer(t); return R.T; },
     son: () => (SON.ac ? SON.ac.state : 'aucun'),
-    // les essais du son, hors ligne : chaque son mesuré (pic et niveau moyen, de 0 à 1)…
+    // pour les essais : f(nom, retard, réglage) est appelée à chaque son joué (sans f : plus rien)
+    ecouter: (f) => { ECOUTE = typeof f === 'function' ? f : null; return true; },
+    // les essais du son, hors ligne : chaque son mesuré (pic et niveau moyen sur 3 s, de 0 à 1), chaque variante à part…
     sons: async () => {
       const r = {};
-      for (const nom of Object.keys(SONS)) {
-        const a = new OfflineAudioContext(1, 44100 * 2, 44100);
-        SONS[nom](a, a.destination, 0.02);
+      const VAR = { casquette: CQ.map((c) => c.id), rougit: [1, 2, 3, 4, 5], objet: CHAUD.map((c) => c.id), thermo: [[11, 14], [18, 20]], appel: [1, 2], coup: BRUITS };
+      for (const nom of Object.keys(SONS)) for (const p of VAR[nom] || [undefined]) {
+        const a = new OfflineAudioContext(1, 44100 * 3, 44100);
+        SONS[nom](a, a.destination, 0.02, p);
         const d = (await a.startRendering()).getChannelData(0);
         let pic = 0, s = 0;
         for (let i = 0; i < d.length; i++) { const x = Math.abs(d[i]); if (x > pic) pic = x; s += d[i] * d[i]; }
-        r[nom] = { pic: +pic.toFixed(3), rms: +Math.sqrt(s / d.length).toFixed(4) };
+        r[nom + (p === undefined ? '' : ':' + p)] = { pic: +pic.toFixed(3), rms: +Math.sqrt(s / d.length).toFixed(4) };
       }
       return r;
     },
-    // … et tous bout à bout, comme dans la page (le même réglage du volume), dans un fichier WAV à écouter
+    // … et tous bout à bout, comme dans la page (le même réglage du volume), dans un fichier WAV à écouter :
+    // l'ouverture, puis les casiers 2 à 6 (ou une liste [nom, instant, réglage] donnée)
     sonsWav: async (liste) => {
       const L = liste || [['bande', 0.3], ['stop', 4.0], ['lecture', 5.0], ['bulle', 6.4], ['envoi', 7.4], ['bulle', 8.2], ['feuille', 9.2], ['pointe', 10.0],
-        ['porte', 11.4], ['casier', 13.2], ['tada', 13.5], ['feuille', 14.4], ['secoue', 15.4], ['pouet', 16.4], ['clac', 17.4]];
-      const fin = Math.max(...L.map((x) => x[1])) + 1.6;
+        ['porte', 11.4], ['casier', 13.2], ['tada', 13.5], ['feuille', 14.4], ['secoue', 15.4], ['pouet', 16.4], ['clac', 17.4],
+        // casier n°2 : les quatre casquettes, la manager, il rougit cinq fois
+        ['casquette', 19.5, 'magasin'], ['casquette', 20.6, 'bob'], ['casquette', 21.9, 'lutin'], ['casquette', 23.1, 'chad'], ['manager', 24.4],
+        ['rougit', 26.8, 1], ['rougit', 27.7, 2], ['rougit', 28.6, 3], ['rougit', 29.5, 4], ['rougit', 30.4, 5],
+        // casier n°3 : le froid, les quatre objets et le thermomètre, la chaleur
+        ['froid', 32.2], ['objet', 34.0, 'boule'], ['thermo', 34.25, [11, 14]], ['objet', 35.4, 'poches'], ['thermo', 35.65, [14, 16]],
+        ['objet', 36.8, 'plaid'], ['thermo', 37.05, [16, 18]], ['objet', 38.2, 'choco'], ['thermo', 38.45, [18, 20]], ['chaud', 40.0],
+        // casier n°4 : deux refus de Gérard, le chien, le soupir, la vente
+        ['envoi', 42.0], ['hmhm', 42.25], ['envoi', 43.5], ['pff', 43.75], ['envoi', 45.0], ['wouf', 45.2], ['soupir', 46.3], ['kaching', 47.7],
+        // casier n°5 : Mimine ronronne, puis démarre
+        ['ronron', 49.6], ['demarre', 51.4],
+        // casier n°6 : la BD (huit coups, deux dents, deux K.O.)
+        ['menace', 53.4], ['pop', 54.2], ['pop', 55.0], ['pop', 55.8], ['cri', 56.5], ['appel', 57.6, 1], ['grillon', 58.35], ['appel', 60.4, 2],
+        ['tombe', 61.0], ['bam', 61.52], ['fanfare', 62.1],
+        ...BRUITS.flatMap((b, k) => [['elan', 63.6 + k * 0.62], ['coup', 63.75 + k * 0.62, b]]), ['dent', 64.99], ['dent', 65.61], ['ko', 67.73], ['ko', 68.35], ['gong', 68.8],
+        ['demasque', 69.45], ['cyber', 70.9], ['pop', 71.9], ['trott', 72.9], ['ziou', 73.9], ['ricane', 74.15], ['trombone', 75.4]];
+      const fin = Math.max(...L.map((x) => x[1])) + 2.6;
       const a = new OfflineAudioContext(1, Math.ceil(44100 * fin), 44100);
       const c = a.createDynamicsCompressor();
       c.threshold.value = -10; c.knee.value = 6; c.ratio.value = 4; c.attack.value = 0.003; c.release.value = 0.15;
       const m = a.createGain(); m.gain.value = 0.9; m.connect(c); c.connect(a.destination);
-      for (const [nom, t] of L) {
-        if (nom !== 'bande') { SONS[nom](a, m, t); continue; }
+      for (const [nom, t, p] of L) {
+        if (nom !== 'bande') { SONS[nom](a, m, t, p); continue; }
         // la bande : elle démarre, accélère, ralentit, repart, et s'arrête (avec la neige entre deux scènes)
         const b = creerBande(a, m);
         SONS.clac(a, m, t);
