@@ -18,7 +18,7 @@
 <title>Payée double</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Caveat:wght@600;700&family=Courier+Prime:wght@400;700&family=Figtree:wght@400;500;600;700;800;900&family=Fraunces:ital,wght@0,600;0,800;1,500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Caveat:wght@600;700&family=Courier+Prime:wght@400;700&family=Figtree:wght@400;500;600;700;800;900&family=Fraunces:ital,wght@0,600;0,800;1,500&family=VT323&display=swap">
 <style>
 :root{
   --ink:#1e2944;--ink-2:#5b6479;--paper:#fffdf8;--paper-2:#f6f1e5;--line:#e4dac6;
@@ -41,27 +41,91 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 .appear{animation:apparait .5s cubic-bezier(.2,.85,.3,1) both}
 @keyframes apparait{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
-/* ---------- 1. le message ---------- */
-#s-message{background:#eef0f4;display:flex;flex-direction:column}
-.tel-entete{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:11px;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 12px;
-  background:rgba(255,255,255,.94);border-bottom:1px solid #dde1e8;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-.tel-entete .av{width:40px;height:40px;flex:none}
-.tel-entete b{display:block;font:800 16px/1.2 var(--f-texte)}
-.tel-entete span{display:block;font:600 12.5px/1.2 var(--f-texte);color:#2f9a5a}
-.deja{margin-left:auto;padding:9px 12px;border-radius:999px;background:#eef0f4;font:700 12.5px/1 var(--f-texte);color:var(--ink-2)}
-.fil{flex:1;padding:18px 14px 12px;display:flex;flex-direction:column;justify-content:flex-end;gap:7px}
-.jourfil{align-self:center;margin:4px 0 12px;font:700 11.5px/1 var(--f-texte);letter-spacing:.06em;text-transform:uppercase;color:#7c8497;
-  background:#e1e4ea;border-radius:999px;padding:6px 11px}
+/* ---------- 1. le rêve, rembobiné ---------- */
+#s-reve{height:100vh;height:100dvh;min-height:0;overflow:hidden;background:#cbb9ec;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.r-cadre{position:absolute;top:0;left:0;right:0;bottom:0;will-change:transform}
+#r-scene{position:absolute;top:0;left:0;width:100%;height:100%;display:block}
+.r-vhs{position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none;overflow:hidden;transition:opacity .6s}
+.r-lignes{position:absolute;top:0;left:0;right:0;bottom:0;background:repeating-linear-gradient(to bottom,rgba(40,20,70,.09) 0,rgba(40,20,70,.09) 1px,transparent 1px,transparent 3px)}
+.r-bande{position:absolute;left:0;right:0;top:78%;height:6%;opacity:0;background-repeat:repeat;mix-blend-mode:screen}
+.r-voile{position:absolute;top:0;left:0;right:0;bottom:0;background:radial-gradient(130% 95% at 50% 45%,rgba(0,0,0,0) 60%,rgba(40,20,64,.4) 100%)}
+.r-osd{position:absolute;z-index:3;top:calc(env(safe-area-inset-top,0px) + 12px);left:16px;right:16px;display:flex;justify-content:space-between;align-items:center;
+  font:400 25px/1 VT323,'Courier Prime',monospace;color:#fff;letter-spacing:1px;pointer-events:none;
+  text-shadow:1.5px 0 rgba(255,70,130,.75),-1.5px 0 rgba(70,210,255,.75),0 0 6px rgba(255,255,255,.35);transition:opacity .5s}
+.r-osd span{display:flex;align-items:center;gap:7px}
+.r-osd svg{width:22px;height:16px;fill:#fff;filter:drop-shadow(1.5px 0 rgba(255,70,130,.75)) drop-shadow(-1.5px 0 rgba(70,210,255,.75))}
+.r-titre{position:absolute;z-index:3;left:18px;right:18px;top:calc(env(safe-area-inset-top,0px) + 50px);text-align:center;pointer-events:none;
+  font:italic 500 25px/1.2 var(--f-titre);color:#fff;text-shadow:0 2px 14px rgba(40,20,70,.65),0 0 2px rgba(40,20,70,.4);transition:opacity .6s}
+.r-bas{position:absolute;z-index:3;left:0;right:0;bottom:0;padding:34px 16px calc(env(safe-area-inset-bottom,0px) + 18px);
+  background:linear-gradient(to bottom,rgba(32,18,52,0),rgba(32,18,52,.6) 48%);transition:opacity .4s}
+.r-aide{display:flex;align-items:center;justify-content:center;gap:9px;margin-bottom:13px;font:700 15.5px/1.25 var(--f-texte);color:#fff;
+  text-shadow:0 1px 6px rgba(0,0,0,.45);transition:opacity .4s}
+.r-aide i{font-style:normal;font-size:20px;display:inline-block;animation:r-fleche 1.3s ease-in-out infinite}
+@keyframes r-fleche{0%,100%{transform:translateX(5px)}50%{transform:translateX(-7px)}}
+.r-barre{display:flex;align-items:center;gap:13px}
+.r-rew{flex:none;display:flex;align-items:center;justify-content:center;width:54px;height:44px;border-radius:13px;background:rgba(255,255,255,.16);
+  border:2px solid rgba(255,255,255,.7)}
+.r-rew svg{width:26px;height:18px;fill:#fff}
+.r-rew:active{transform:scale(.94)}
+.r-piste{position:relative;flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.3)}
+.r-fait{position:absolute;left:0;top:0;bottom:0;width:100%;border-radius:3px;background:var(--lemon)}
+.r-tete{position:absolute;top:50%;left:100%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#fff;
+  box-shadow:0 0 0 4px rgba(242,207,59,.55),0 2px 6px rgba(0,0,0,.3)}
+.r-doigt{position:absolute;z-index:4;left:58%;top:60%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;pointer-events:none;
+  background:rgba(255,255,255,.3);border:2.5px solid rgba(255,255,255,.9);box-shadow:0 0 18px rgba(255,255,255,.55);opacity:0;animation:r-doigt 2.6s ease-in-out 1.2s infinite}
+@keyframes r-doigt{0%{opacity:0;transform:translateX(40px) scale(.8)}12%{opacity:1;transform:translateX(40px) scale(1)}62%{opacity:1;transform:translateX(-90px) scale(1)}80%,100%{opacity:0;transform:translateX(-100px) scale(.8)}}
+#s-reve.a-bouge .r-doigt{display:none}
+#s-reve.a-bouge .r-aide{opacity:0}
+#s-reve.a-bouge .r-titre{opacity:0}
+.r-fin{position:absolute;z-index:5;top:0;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:calc(env(safe-area-inset-top,0px) + 40px) 24px calc(env(safe-area-inset-bottom,0px) + 40px);text-align:center}
+.r-fin .jourfil{display:inline-block;margin:0 0 22px}
+.r-tape{display:flex;align-items:flex-end;gap:8px;margin:0 0 30px;align-self:flex-start;margin-left:8%}
+.r-tape .av{width:36px;height:36px;flex:none;filter:drop-shadow(0 2px 6px rgba(44,32,80,.25))}
+.r-tape .msg{animation:none}
+.r-tape .msg i{animation-play-state:paused}
+#s-reve.lecture .r-tape .msg i{animation-play-state:running}
+.r-fin p{font:italic 500 23px/1.3 var(--f-titre);color:#2c2050}
+.r-fin p b{display:block;font:700 17px/1.4 var(--f-texte);font-style:normal;color:#4a3d6b;margin-top:8px}
+.r-play{display:inline-flex;align-items:center;gap:12px;margin-top:24px;padding:12px 26px 12px 14px;border-radius:999px;background:#2c2050;color:#fff;
+  font:400 27px/1 VT323,'Courier Prime',monospace;letter-spacing:1px;box-shadow:0 5px 0 #170f2e,0 10px 30px rgba(44,32,80,.35)}
+.r-play i{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:var(--lemon)}
+.r-play i svg{width:18px;height:20px;margin-left:3px;fill:#2c2050}
+.r-play:active{transform:translateY(3px);box-shadow:0 2px 0 #170f2e}
+#s-reve.coupe .r-cadre{animation:r-coupe .3s steps(4,end)}
+@keyframes r-coupe{0%{transform:translate(-10px,0) skewX(-8deg);opacity:.75}33%{transform:translate(12px,-6px) skewX(6deg);opacity:.9}66%{transform:translate(-5px,4px);opacity:.8}100%{transform:none;opacity:1}}
+#s-reve.bouge .r-cadre{animation:r-tremble .12s steps(2,end) infinite}
+@keyframes r-tremble{0%{transform:translateX(-1.2px)}100%{transform:translateX(1.2px)}}
+#s-reve.lecture .r-vhs,#s-reve.lecture .r-osd{opacity:0}
+
+/* ---------- 2. le message, dans le décor du rêve ---------- */
+#s-message{background:linear-gradient(#b3a8ee,#e7c6e6 50%,#ffe1cc);display:flex;flex-direction:column}
+.ciel-fond{position:fixed;top:0;left:50%;z-index:0;width:100%;max-width:540px;height:100vh;transform:translateX(-50%);pointer-events:none}
+.ciel-fond svg{width:100%;height:100%;display:block}
+.ciel-fond .nuage{animation:nuage 26s ease-in-out infinite alternate}
+.ciel-fond .nuage:nth-child(2n){animation-duration:34s;animation-direction:alternate-reverse}
+@keyframes nuage{from{transform:translateX(-14px)}to{transform:translateX(14px)}}
+#s-message > *:not(.ciel-fond){position:relative;z-index:1}
+.tel-entete{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:11px;padding:calc(env(safe-area-inset-top,0px) + 14px) 16px 12px;
+  background:linear-gradient(to bottom,rgba(179,168,238,.95),rgba(179,168,238,0))}
+.tel-entete .av{width:40px;height:40px;flex:none;filter:drop-shadow(0 2px 6px rgba(44,32,80,.25))}
+.tel-entete b{display:block;font:800 16px/1.2 var(--f-texte);color:#2c2050}
+.tel-entete span{display:block;font:600 12.5px/1.2 var(--f-texte);color:#4a3d6b}
+.deja{margin-left:auto;padding:9px 12px;border-radius:999px;background:rgba(255,255,255,.75);font:700 12.5px/1 var(--f-texte);color:#2c2050}
+#s-reve .deja{display:block;margin:14px auto 0}
+.fil{flex:1;padding:18px 14px 12px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px}
+.jourfil{align-self:center;margin:4px 0 12px;font:700 11.5px/1 var(--f-texte);letter-spacing:.06em;text-transform:uppercase;color:#4a3d6b;
+  background:rgba(255,255,255,.55);border-radius:999px;padding:6px 11px}
 .msg{max-width:78%;padding:10px 14px;border-radius:20px;font:500 16.5px/1.35 var(--f-texte);animation:bulle .32s cubic-bezier(.2,.9,.3,1.2) both}
 @keyframes bulle{from{opacity:0;transform:translateY(8px) scale(.94)}to{opacity:1;transform:none}}
-.msg.lui{align-self:flex-start;background:#fff;color:var(--ink);border-bottom-left-radius:6px;box-shadow:0 1px 2px rgba(20,30,50,.08)}
-.msg.elle{align-self:flex-end;background:var(--lemon);color:#3a2f05;border-bottom-right-radius:6px}
+.msg.lui{align-self:flex-start;background:#fff;color:var(--ink);border-bottom-left-radius:6px;box-shadow:0 4px 16px rgba(60,40,110,.16),0 0 0 1px rgba(255,255,255,.6)}
+.msg.elle{align-self:flex-end;background:var(--lemon);color:#3a2f05;border-bottom-right-radius:6px;box-shadow:0 4px 16px rgba(120,90,20,.16)}
 .msg.tape{display:flex;gap:5px;padding:14px 16px}
 .msg.tape i{width:8px;height:8px;border-radius:50%;background:#aab1bf;animation:point 1s infinite}
 .msg.tape i:nth-child(2){animation-delay:.15s}.msg.tape i:nth-child(3){animation-delay:.3s}
 @keyframes point{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
 .choix{position:sticky;bottom:0;padding:10px 14px calc(env(safe-area-inset-bottom,0px) + 16px);display:flex;flex-wrap:wrap;gap:9px;justify-content:flex-end;
-  background:linear-gradient(to bottom,rgba(238,240,244,0),#eef0f4 26%)}
+  background:linear-gradient(to bottom,rgba(255,225,204,0),rgba(255,225,204,.94) 30%)}
 .puce{padding:12px 17px;border-radius:999px;border:2px solid var(--ink);background:#fff;font:700 15.5px/1 var(--f-texte);color:var(--ink);
   animation:apparait .35s cubic-bezier(.2,.85,.3,1) both}
 .puce:active{transform:scale(.97)}
@@ -69,23 +133,25 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
   box-shadow:0 4px 0 #0f1730}
 .suite:active{transform:translateY(2px);box-shadow:0 2px 0 #0f1730}
 
-/* ---------- 2. le contrat ---------- */
-#s-contrat{background:radial-gradient(120% 70% at 50% 0%,#2b3a5f 0%,var(--ink) 60%);padding:calc(env(safe-area-inset-top,0px) + 26px) 16px calc(env(safe-area-inset-bottom,0px) + 30px)}
-.contrat{position:relative;max-width:380px;margin:0 auto;background:var(--paper);border-radius:6px;padding:24px 20px 22px;
-  box-shadow:0 22px 50px rgba(5,8,20,.45);background-image:repeating-linear-gradient(to bottom,transparent 0 31px,rgba(30,41,68,.045) 31px 32px)}
-.contrat::before{content:'';position:absolute;top:0;left:0;right:0;height:6px;border-radius:6px 6px 0 0;
-  background:repeating-linear-gradient(90deg,var(--lemon) 0 14px,var(--ink) 14px 28px)}
-.c-entete{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-top:6px}
-.c-entete small{font:700 10.5px/1.3 var(--f-tape);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
-.contrat h1{font:800 27px/1.05 var(--f-titre);margin-top:10px;letter-spacing:-.01em}
-.contrat h1 em{font-style:italic;font-weight:500;color:var(--red)}
-.champs{margin-top:16px;border-top:1.5px solid var(--ink)}
-.champ{display:grid;grid-template-columns:104px 1fr;gap:10px;padding:9px 0;border-bottom:1px dashed #cfc5b0}
-.champ dt{font:700 10.5px/1.45 var(--f-tape);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);padding-top:2px}
-.champ dd{font:600 15px/1.35 var(--f-texte)}
-.champ dd small{display:block;font:500 13px/1.35 var(--f-texte);color:var(--ink-2)}
-.c-bas{margin-top:18px;display:flex;align-items:center;gap:12px}
-.c-bas p{flex:1;font:500 13px/1.35 var(--f-texte);color:var(--ink-2)}
+/* ---------- 3. la Fnac du rêve, coupée en deux : l'entrée du personnel ---------- */
+#s-fnac{background:linear-gradient(#b3a8ee,#e7c6e6 55%,#ffe1cc);display:flex;flex-direction:column;justify-content:center;
+  padding:calc(env(safe-area-inset-top,0px) + 22px) 0 calc(env(safe-area-inset-bottom,0px) + 92px)}
+#s-fnac > *:not(.ciel-fond){position:relative;z-index:1}
+.fn-haut{text-align:center;padding:0 20px}
+.fn-haut small{display:block;font:800 11px/1.2 var(--f-texte);letter-spacing:.14em;text-transform:uppercase;color:#4a3d6b}
+.fn-haut h1{font:800 31px/1.05 var(--f-titre);color:#2c2050;margin-top:7px;letter-spacing:-.01em}
+.fn-haut p{font:600 14.5px/1.35 var(--f-texte);color:#4a3d6b;margin-top:6px}
+.fn-bat{display:block;width:100%;height:auto;margin-top:6px}
+.fn-porte{transform-box:fill-box;-webkit-transform-origin:0 50%;transform-origin:0 50%;transition:transform 1s cubic-bezier(.3,.9,.3,1)}
+.fn-bat.ouverte .fn-porte{transform:scaleX(.16)}
+.fn-lueur{opacity:0;transition:opacity 1s}
+.fn-bat.ouverte .fn-lueur{opacity:1}
+.fn-bas{display:flex;align-items:flex-start;gap:14px;margin:-2px 16px 0;padding:14px;border-radius:18px;background:rgba(255,255,255,.66);
+  box-shadow:0 8px 24px rgba(60,40,110,.14)}
+.fn-texte{flex:1;min-width:0}
+.fn-texte b{display:block;font:800 16px/1.2 var(--f-texte);color:#2c2050}
+.fn-texte span{display:block;font:500 13.5px/1.35 var(--f-texte);color:#4a3d6b;margin-top:3px}
+.fn-texte .btn-pointer{margin-top:11px}
 .btn-pointer{flex:none;padding:14px 20px;border-radius:12px;background:var(--ink);color:#fff;font:800 16px/1 var(--f-texte);box-shadow:0 4px 0 #0f1730;
   display:flex;align-items:center;gap:8px}
 .btn-pointer:active{transform:translateY(2px);box-shadow:0 2px 0 #0f1730}
@@ -249,7 +315,8 @@ a.f-btn{text-align:center;text-decoration:none}
   font:400 17px/1 Bangers,Impact,sans-serif;letter-spacing:1px;animation:bd-pop2 .3s ease both}
 @keyframes bd-pop2{from{opacity:0;transform:translate(-50%,6px)}to{opacity:1;transform:translate(-50%,0)}}
 .vies-r{position:absolute;z-index:3;top:9px;right:8px;display:flex;flex-direction:column;gap:5px;align-items:flex-end}
-.vies-r div{display:flex;align-items:center;gap:5px;font:400 12px/1 Bangers,Impact,sans-serif;letter-spacing:1px;color:#fff}
+.vies-r div{display:flex;align-items:center;gap:5px;font:400 12px/1 Bangers,Impact,sans-serif;letter-spacing:1px;color:#fff;
+  text-shadow:-1px -1px 0 #111,1px -1px 0 #111,-1px 1px 0 #111,1px 1px 0 #111,0 2px 0 #111}
 .vies-r i{display:block;width:70px;height:8px;border:2px solid #111;background:#2b2f3d;border-radius:3px;overflow:hidden}
 .vies-r i b{display:block;height:100%;width:100%;background:#e8452f;transition:width .3s}
 /* les mouvements */
@@ -560,12 +627,37 @@ a.f-btn{text-align:center;text-decoration:none}
     </div>
   </section>
 
-  <!-- 1. le message, comme dans son rêve -->
+  <!-- 1. son rêve, qu'elle rembobine : elle ne se souvient que de la fin -->
+  <section class="ecran" id="s-reve" hidden>
+    <div class="r-cadre">
+      <svg id="r-scene" viewBox="0 0 360 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+      <div class="r-vhs" aria-hidden="true"><i class="r-lignes"></i><i class="r-bande" id="r-bande"></i><i class="r-voile"></i></div>
+    </div>
+    <div class="r-osd" aria-hidden="true"><span id="r-osd-g"></span><span id="r-osd-d">0:08:47</span></div>
+    <p class="r-titre" id="r-titre">Tu ne te souviens que de la fin.</p>
+    <i class="r-doigt" aria-hidden="true"></i>
+    <div class="r-bas" id="r-bas">
+      <p class="r-aide"><i aria-hidden="true">←</i>Fais glisser pour rembobiner</p>
+      <div class="r-barre">
+        <button class="r-rew" id="r-rew" type="button" aria-label="Rembobiner"><svg viewBox="0 0 26 18" aria-hidden="true"><path d="M12 1L1 9l11 8zM25 1L14 9l11 8z"/></svg></button>
+        <div class="r-piste" aria-hidden="true"><i class="r-fait" id="r-fait"></i><b class="r-tete" id="r-tete"></b></div>
+      </div>
+      <button class="deja" id="b-deja" type="button" hidden>Déjà embauchée ? Aller aux casiers</button>
+    </div>
+    <div class="r-fin" id="r-fin" hidden>
+      <span class="jourfil">26 novembre · le début de ton rêve</span>
+      <div class="r-tape"><svg class="av" viewBox="0 0 100 100" aria-hidden="true"><use href="#av-enzo" xlink:href="#av-enzo"/></svg><div class="msg lui tape"><i></i><i></i><i></i></div></div>
+      <p>On le remet dans l’ordre.<b>Une case par jour, jusqu’à la fin, le 24.</b></p>
+      <button class="r-play" id="r-play" type="button"><i><svg viewBox="0 0 18 20" aria-hidden="true"><path d="M1 1l16 9-16 9z"/></svg></i>LECTURE</button>
+    </div>
+  </section>
+
+  <!-- 2. son message, dans le décor du rêve -->
   <section class="ecran" id="s-message" hidden>
+    <div class="ciel-fond" aria-hidden="true"><svg viewBox="0 0 360 640" preserveAspectRatio="xMidYMid slice"></svg></div>
     <header class="tel-entete">
       <svg class="av" viewBox="0 0 100 100" aria-hidden="true"><use href="#av-enzo" xlink:href="#av-enzo"/></svg>
-      <div><b>Le secrétaire</b><span>en ligne</span></div>
-      <button class="deja" id="b-deja" type="button" hidden>Déjà embauchée ?</button>
+      <div><b>Le secrétaire</b><span>en ligne, dans ton rêve</span></div>
     </header>
     <div class="fil" id="fil" aria-live="polite">
       <div class="jourfil">26 novembre · dans ton rêve</div>
@@ -573,32 +665,26 @@ a.f-btn{text-align:center;text-decoration:none}
     <div class="choix" id="choix"></div>
   </section>
 
-  <!-- 2. le contrat -->
-  <section class="ecran" id="s-contrat" hidden>
-    <article class="contrat appear">
-      <div class="c-entete">
-        <small>Contrat de mission<br>n° 2611 · Noël 2026</small>
-        <div class="pointeuse" id="pointeuse-c" aria-hidden="true">
-          <div class="boitier"><div class="ecr"><b class="heure">--:--</b><small>pointeuse</small></div><div class="fente"></div></div>
-          <div class="ticket"></div>
-        </div>
+  <!-- 3. la Fnac du rêve, coupée en deux : on pointe à l'entrée du personnel -->
+  <section class="ecran" id="s-fnac" hidden>
+    <div class="ciel-fond" aria-hidden="true"><svg viewBox="0 0 360 640" preserveAspectRatio="xMidYMid slice"></svg></div>
+    <div class="fn-haut appear">
+      <small>Jeudi · dans ton rêve</small>
+      <h1>La Fnac de ton rêve</h1>
+      <p>En bas, la Fnac. En haut, le bar.</p>
+    </div>
+    <svg class="fn-bat" id="fn-bat" viewBox="14 36 332 290" role="img" aria-label="La Fnac de ton rêve, coupée en deux : le magasin en bas, le bar en haut"></svg>
+    <div class="fn-bas appear">
+      <div class="pointeuse" id="pointeuse-c" aria-hidden="true">
+        <div class="boitier"><div class="ecr"><b class="heure">--:--</b><small>pointeuse</small></div><div class="fente"></div></div>
+        <div class="ticket"></div>
       </div>
-      <h1>Intérim de Noël,<br><em>payée double.</em></h1>
-      <dl class="champs">
-        <div class="champ"><dt>Employeur</dt><dd>La Fnac de ton rêve<small>Le bar est à l’étage.</small></dd></div>
-        <div class="champ"><dt>Intérimaire</dt><dd>Clémence<small>Pas Clémentine.</small></dd></div>
-        <div class="champ"><dt>Motif</dt><dd>Ton rêve du 26 novembre</dd></div>
-        <div class="champ"><dt>Mission</dt><dd>Du 1<sup>er</sup> au 24 décembre<small>Un casier par jour.</small></dd></div>
-        <div class="champ"><dt>Salaire</dt><dd>Double<small>Négocié par le secrétaire.</small></dd></div>
-        <div class="champ"><dt>Tenue</dt><dd>T-shirt fourni<small>Masque chirurgical déconseillé.</small></dd></div>
-        <div class="champ"><dt>Tuteur</dt><dd>Le berger américain<small>Il sait ce qu’il fait.</small></dd></div>
-        <div class="champ"><dt>Avantage</dt><dd>Un collègue qui rougit</dd></div>
-      </dl>
-      <div class="c-bas">
-        <p>Ici, on ne signe pas. On pointe.</p>
+      <div class="fn-texte">
+        <b>Entrée du personnel</b>
+        <span>Payée double. C’est négocié.</span>
         <button class="btn-pointer" id="b-pointer-c" type="button"><svg aria-hidden="true"><use href="#i-pointer" xlink:href="#i-pointer"/></svg>Pointer</button>
       </div>
-    </article>
+    </div>
   </section>
 
   <!-- 3. le vestiaire : les 24 casiers -->
@@ -696,7 +782,688 @@ a.f-btn{text-align:center;text-decoration:none}
     bulleT = setTimeout(() => bulleEl.classList.remove('vue'), ms);
   }
 
-  /* ---------- 1. le message ---------- */
+  /* ---------- le ciel du rêve (derrière le message et la Fnac) ---------- */
+  const NUAGES = [[60, 120, 1.1, .75], [300, 90, .9, .7], [250, 210, .7, .5], [40, 300, .8, .45], [320, 360, 1, .4], [110, 520, 1.3, .35], [290, 590, .9, .35]]
+    .map((n) => '<g class="nuage"><g transform="translate(' + n[0] + ' ' + n[1] + ') scale(' + n[2] + ')" opacity="' + n[3] + '"><path d="M-40 10Q-44 -6 -28 -8Q-26 -24 -8 -22Q2 -34 18 -24Q36 -26 34 -8Q48 -6 44 10Z" fill="#fff"/></g></g>').join('');
+  document.querySelectorAll('.ciel-fond svg').forEach((s) => { s.innerHTML = NUAGES; });
+
+  /* ---------- 1. le rêve, rembobiné : elle ne se souvient que de la fin ---------- */
+  /* <reve> */
+  /* Le rêve rembobiné : trois scènes posées pour un temps T, de 3 (la fin : le banc) à 0 (le haut de l'escalier).
+     creerReve(svg) dessine tout dans le <svg> (viewBox 0 0 360 640) et rend { poser(T) }. */
+  function creerReve(svg) {
+    const lerp = (a, b, u) => a + (b - a) * u;
+    const cl = (u) => (u < 0 ? 0 : u > 1 ? 1 : u);
+    const seg = (p, a, b) => cl((p - a) / (b - a));
+    const doux = (u) => u * u * (3 - 2 * u);
+    const r1 = (x) => Math.round(x * 10) / 10;
+    const tr = (el, x, y, r, s) => el.setAttribute('transform', 'translate(' + r1(x) + ' ' + r1(y) + ')'
+      + (r ? ' rotate(' + r1(r) + ')' : '') + (s !== undefined && s !== 1 ? ' scale(' + (Math.round(s * 1000) / 1000) + ')' : ''));
+    const op = (el, v) => el.setAttribute('opacity', String(Math.round(cl(v) * 100) / 100));
+    const vu = (el, b) => { el.style.display = b ? '' : 'none'; };
+
+    /* ---------- les têtes (le visage centré en 0,0) ---------- */
+    function teteC(expr, larmes) {
+      let yeux, sourcils, bouche,
+        joues = '<circle cx="-13" cy="8.5" r="3.6" fill="#f08f8f" opacity=".28"/><circle cx="13" cy="8.5" r="3.6" fill="#f08f8f" opacity=".28"/>';
+      if (expr === 'pleure') {
+        yeux = '<path d="M-10.6 -1.8L-4.8 .5L-10.6 2.8M10.6 -1.8L4.8 .5L10.6 2.8" stroke="#3a2a20" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+        sourcils = 'M-12.4 -6Q-8 -6.6 -3.6 -10M3.6 -10Q8 -6.6 12.4 -6';
+        bouche = '<path d="M-6.4 10.6Q0 7.4 6.4 10.6Q6.6 19.6 0 20.4Q-6.6 19.6 -6.4 10.6Z" fill="#6e2f2c"/><ellipse cx="0" cy="17.6" rx="3.6" ry="1.9" fill="#e07a7c"/>'
+          + '<path d="M-5 10.8Q0 9 5 10.8L4.6 12.2Q0 10.8 -4.6 12.2Z" fill="#fff"/>';
+        joues = '<ellipse cx="-12.6" cy="8.6" rx="4.6" ry="3.4" fill="#ef7f7f" opacity=".45"/><ellipse cx="12.6" cy="8.6" rx="4.6" ry="3.4" fill="#ef7f7f" opacity=".45"/>'
+          + '<ellipse cx=".6" cy="6.4" rx="2.6" ry="1.9" fill="#ec8c86" opacity=".65"/>';
+      } else if (expr === 'rit') {
+        yeux = '<path d="M-10.4 2Q-7.5 -2.6 -4.6 2M4.6 2Q7.5 -2.6 10.4 2" stroke="#3a2a20" stroke-width="1.6" fill="none" stroke-linecap="round"/>';
+        sourcils = 'M-12 -8.4Q-8 -11.2 -3.4 -9.2M3.4 -9.2Q8 -11.2 12 -8.4';
+        bouche = '<path d="M-7.2 8.8Q0 10.2 7.2 8.8Q6.4 18.6 0 19Q-6.4 18.6 -7.2 8.8Z" fill="#6e2f2c"/><ellipse cx="0" cy="16.2" rx="3.8" ry="2" fill="#e07a7c"/>'
+          + '<path d="M-6.4 9.4Q0 10.6 6.4 9.4L6 11.2Q0 12.2 -6 11.2Z" fill="#fff"/>';
+        joues = '<ellipse cx="-12.6" cy="8" rx="4.4" ry="3.2" fill="#f08f8f" opacity=".42"/><ellipse cx="12.6" cy="8" rx="4.4" ry="3.2" fill="#f08f8f" opacity=".42"/>'
+          + '<ellipse cx=".6" cy="6.4" rx="2.4" ry="1.7" fill="#ec8c86" opacity=".45"/>';
+      } else {
+        yeux = '<ellipse cx="-7.5" cy=".5" rx="2.6" ry="2.9" fill="#fff"/><ellipse cx="7.5" cy=".5" rx="2.6" ry="2.9" fill="#fff"/>'
+          + '<circle cx="-7.2" cy=".7" r="2" fill="#7f9584"/><circle cx="7.8" cy=".7" r="2" fill="#7f9584"/>'
+          + '<circle cx="-7.2" cy=".7" r=".95" fill="#22201f"/><circle cx="7.8" cy=".7" r=".95" fill="#22201f"/>'
+          + '<circle cx="-6.5" cy="-.2" r=".6" fill="#fff"/><circle cx="8.5" cy="-.2" r=".6" fill="#fff"/>'
+          + '<path d="M-10.4 -.8Q-7.5 -3.2 -4.4 -1M4.6 -1Q7.5 -3.2 10.4 -.8" stroke="#3a2a20" stroke-width="1.1" fill="none" stroke-linecap="round"/>';
+        sourcils = 'M-12 -6.6Q-8 -9.4 -3.4 -7.4M3.4 -7.4Q8 -9.4 12 -6.6';
+        if (expr === 'sourit') {
+          bouche = '<path d="M-5.2 11Q0 12 5.2 11Q4.4 16.4 0 16.8Q-4.4 16.4 -5.2 11Z" fill="#8e3f3b"/><path d="M-4.6 11.3Q0 12.2 4.6 11.3L4.3 12.6Q0 13.4 -4.3 12.6Z" fill="#fff"/>';
+          joues = '<ellipse cx="-12.6" cy="8.2" rx="4.4" ry="3" fill="#f58ea6" opacity=".5"/><ellipse cx="12.6" cy="8.2" rx="4.4" ry="3" fill="#f58ea6" opacity=".5"/>';
+        } else bouche = '<path d="M-3.6 12.4Q0 14.6 3.6 12.4" stroke="#a5605a" stroke-width="1.5" fill="none" stroke-linecap="round"/>';
+      }
+      return '<ellipse cx="0" cy="0" rx="19.5" ry="22.5" fill="#f3d0b2"/>'
+        + '<path d="M-19 5Q-16 19 0 22.5Q16 19 19 5Q15 15 0 17Q-15 15 -19 5Z" fill="#e9bf9c" opacity=".6"/>'
+        + joues + yeux
+        + '<path d="' + sourcils + '" stroke="#4a3424" stroke-width="2" fill="none" stroke-linecap="round"/>'
+        + '<path d="M.4 .5Q2.8 6.5 -.6 7.6" stroke="#d6a080" stroke-width="1.3" fill="none" stroke-linecap="round"/>'
+        + bouche
+        + (larmes ? '<path d="M-11.4 3.4Q-14.6 11 -13 21M11.4 3.4Q14.6 11 13 21" stroke="#8fd3f7" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".9"/>'
+          + '<path d="M-11.6 4.4Q-13.6 9 -12.8 13M11.6 4.4Q13.6 9 12.8 13" stroke="#e8f8ff" stroke-width=".9" fill="none" stroke-linecap="round"/>' : '')
+        + '<g stroke="#c9a24a" stroke-width="1.1" fill="#f7c3bb" fill-opacity=".3"><rect x="-14.4" y="-5.4" width="13.4" height="11.6" rx="2.6"/><rect x="1" y="-5.4" width="13.4" height="11.6" rx="2.6"/></g>'
+        + '<path d="M-1 -2.4Q0 -3.4 1 -2.4M-14.4 -3L-18.5 -4M14.4 -3L18.5 -4" stroke="#c9a24a" stroke-width="1.1" fill="none" stroke-linecap="round"/>'
+        + '<path d="M-20 4C-24 -15 -15 -26 0 -26C15 -26 24 -15 20.5 6C18.5 -5 15 -11 10 -14C4 -13.5 -2 -16 -6.5 -19.5C-10 -13.5 -15.5 -8.5 -20 4Z" fill="#8d6b46"/>'
+        + '<path d="M-6.5 -19.5C-11 -14 -16 -9 -19 -1M-3 -21C5 -18 13 -15 18 -5" stroke="#d3b47e" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".85"/>'
+        + '<path d="M14 -13C23 -3 25.5 11 22 24C20 34 24 40 30 46C19 47 12.5 38 13 27C13.5 15 18 3 11 -9Z" fill="#8d6b46"/>'
+        + '<path d="M17 -5C21.5 7 20 21 19 31" stroke="#d3b47e" stroke-width="2" fill="none" stroke-linecap="round" opacity=".85"/>'
+        + '<path d="M-14 -13C-21 -5 -23.5 8 -20.5 21C-26 14 -28.5 1 -24 -10Z" fill="#8d6b46"/>';
+    }
+    function teteE(expr) {
+      const fier = expr === 'fier';
+      return '<ellipse cx="-19.5" cy="1" rx="3.6" ry="5.2" fill="#e8b994"/><ellipse cx="19.5" cy="1" rx="3.6" ry="5.2" fill="#e8b994"/>'
+        + '<ellipse cx="0" cy="0" rx="19.5" ry="22.5" fill="#f2caa7"/>'
+        + '<path d="M-19.2 1Q-18.5 21 0 23.5Q18.5 21 19.2 1Q17 12 11 14.5Q0 18 -11 14.5Q-17 12 -19.2 1Z" fill="#9b774f" opacity=".85"/>'
+        + '<path d="M-7 9.6Q0 7 7 9.6" fill="none" stroke="#9b774f" stroke-width="2.4" stroke-linecap="round" opacity=".8"/>'
+        + (fier ? '<path d="M-6.8 11Q0 12.8 6.8 11Q6 18.2 0 18.6Q-6 18.2 -6.8 11Z" fill="#5c2a26"/><path d="M-6 11.4Q0 13 6 11.4L5.6 13Q0 14.4 -5.6 13Z" fill="#fff"/>'
+          : '<path d="M-5.5 12.6Q0 16 5.5 12.6" fill="none" stroke="#7a3f33" stroke-width="1.6" stroke-linecap="round"/>')
+        + '<path d="M0 -1Q3 5 -.5 6.5" fill="none" stroke="#d29b78" stroke-width="1.4" stroke-linecap="round"/>'
+        + (fier ? '<path d="M-10.6 -.6Q-8 -4 -5.4 -.6M5.4 -.6Q8 -4 10.6 -.6" stroke="#3b2d24" stroke-width="1.9" fill="none" stroke-linecap="round"/>'
+          : '<ellipse cx="-8" cy="-2" rx="2.1" ry="2.4" fill="#3b2d24"/><ellipse cx="8" cy="-2" rx="2.1" ry="2.4" fill="#3b2d24"/>')
+        + '<path d="' + (fier ? 'M-12.5 -9.6Q-8 -12.4 -4 -10.4M4 -10.4Q8 -12.4 12.5 -9.6' : 'M-12.5 -7.4Q-8 -9.4 -4 -7.9M4 -7.9Q8 -9.4 12.5 -7.4') + '" fill="none" stroke="#7d5c3a" stroke-width="1.8" stroke-linecap="round"/>'
+        + '<path d="M-21 0Q-25 -14 -18 -21Q-15 -31 -4 -31Q1 -37 8 -32Q19 -33 21 -22Q26 -13 21 0Q19 -9 14 -13Q13 -10 10 -11Q7 -15 2 -14Q3 -19 -2 -17Q-6 -13 -10 -15Q-10 -11 -14 -12Q-18 -8 -21 0Z" fill="#8b6943"/>'
+        + '<path d="M-13 -26Q-7 -30 -3 -25M5 -28Q11 -30 14 -25M-18 -17Q-15 -20 -12 -18" fill="none" stroke="#b08e60" stroke-width="1.6" stroke-linecap="round"/>'
+        + '<path d="M-3 -31Q-5 -38 0 -40Q-2 -35 2.5 -32Z" fill="#8b6943"/>';
+    }
+    // de profil, tournés vers la droite (lui est retourné par celui qui le pose)
+    const PROFIL_C = {
+      cheveuxDos: '<path d="M-13 -19C-6 -31 12 -31 18 -19C20 -15 20.5 -13 20 -12C16 -18 8 -20 2 -18.6C-3 -17.6 -7 -13 -8.6 -6C-10 2 -9 10 -7 18C-5 28 -5 40 -8 54C-10 62 -14 70 -18 76C-24 72 -30 62 -32 50C-35 32 -33 12 -27 -2C-24 -10 -19 -16 -13 -19Z" fill="#8d6b46"/>'
+        + '<path d="M-21 0C-25 16 -25 34 -21 52M-14 12C-16 28 -15 46 -12 62" stroke="#d3b47e" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".8"/>',
+      visage: '<path d="M-12 -14C-4 -27 14 -26 18 -14C19.5 -10 19.6 -6 20.6 -3.2C22.8 .5 25.6 4.2 25.8 6.6C25.9 8.3 23.6 8.8 21.6 8.7C21.7 10.4 22.9 11.3 22.8 12.6C22.7 13.6 21.6 14 21.4 14.4C22.2 15.2 22.4 16.3 21.8 17.2C21 18.6 20.4 19.6 20.6 21.4C20.8 24.4 17.8 26.8 13.4 27C11 27.1 9 26.6 7.6 26L7.4 40L-9 40L-9 18C-14 12 -16 0 -12 -14Z" fill="#f3d0b2"/>'
+        + '<path d="M7.6 26C3 25 -1 21 -3 15" stroke="#e2b493" stroke-width="1" fill="none" stroke-linecap="round"/>'
+        + '<circle cx="12.4" cy="6.4" r="3.8" fill="#f08f8f" opacity=".3"/>'
+        + '<path d="M20 11.4C21.4 11.1 22.8 12 22.8 12.6C22.7 13.6 21.6 14 21.4 14.4C22.2 15.2 22.4 16.3 21.8 17.2C21 17.6 20.2 17.2 19.8 16.4Z" fill="#d48a85"/>'
+        + '<path d="M19.4 14.4L21.4 14.4" stroke="#a5605a" stroke-width="1" stroke-linecap="round"/>'
+        + '<path d="M12 -4.4Q14.8 -6.8 17.4 -4.2Q14.8 -2.4 12 -4.4Z" fill="#fff"/><circle cx="15.3" cy="-4.4" r="1.7" fill="#7f9584"/><circle cx="15.8" cy="-4.4" r=".85" fill="#22201f"/>'
+        + '<path d="M11.6 -4.8Q14.8 -7.6 17.8 -4.6L19 -5.6" stroke="#3a2a20" stroke-width="1.2" fill="none" stroke-linecap="round"/>'
+        + '<path d="M10.6 -10.4Q14.4 -12.6 18.6 -10.8" stroke="#4a3424" stroke-width="1.9" fill="none" stroke-linecap="round"/>'
+        + '<path d="M23.8 7.6Q22.8 8.4 21.9 8" stroke="#d6a080" stroke-width="1" fill="none" stroke-linecap="round"/>',
+      masque: '<path d="M6.8 6.8Q0 2 -6.4 -2.4M6.4 27.4Q0 20 -6.4 -.8" stroke="#e3eef7" stroke-width="1.3" fill="none"/>'
+        + '<path d="M19.6 -1.6C23.6 1.2 27.8 5.4 27.2 9.6C26.8 15.6 25.4 22 21.4 27.8C17 29.6 10.6 29.2 6.4 27.4L6.8 6.8C10.2 2.6 15 -1 19.6 -1.6Z" fill="#cfe3f2" stroke="#a8c3d8" stroke-width=".8"/>'
+        + '<path d="M8.6 10.4Q17 9 26 11.4M8.4 15.6Q17 14.4 26.2 16.8M8.2 20.8Q16 20 24 22.8" stroke="#afc8dc" stroke-width=".9" fill="none"/>'
+        + '<path d="M15 -.4Q19.6 -1.6 23 1.4" stroke="#8fa6b8" stroke-width="1.1" fill="none" stroke-linecap="round"/>',
+      cheveuxDevant: '<path d="M-14 -16C-8 -30 12 -31 18.5 -17C19.6 -14.6 19.8 -12.6 19.4 -11.6C15.6 -16.6 9 -18.4 3.4 -17.4C-1 -16.6 -4 -13.4 -5.4 -8.6C-6.6 -4.4 -6 1 -4.6 5.6C-3 11 -3.6 16 -6 20C-9.4 14 -12.6 6 -13.6 -2C-14.4 -8 -14.6 -12.4 -14 -16Z" fill="#8d6b46"/>'
+        + '<path d="M14 -22C6 -24 -2 -20 -6 -12M-2 -8C-4 2 -3 10 -6 18" stroke="#d3b47e" stroke-width="2" fill="none" stroke-linecap="round" opacity=".85"/>',
+      lunettes: '<path d="M10.4 -6.4L-6 -4.6" stroke="#c9a24a" stroke-width="1.2" stroke-linecap="round"/>'
+        + '<rect x="10.4" y="-9.6" width="10.8" height="11.2" rx="2.6" fill="#f7c3bb" fill-opacity=".3" stroke="#c9a24a" stroke-width="1.1"/>',
+    };
+    const PROFIL_E = '<ellipse cx="-3.6" cy="1" rx="4.2" ry="6.2" fill="#e8b994"/>'
+      + '<path d="M-12 -13C-5 -28 14 -27 18 -15C19.6 -11 19.8 -7 20.6 -4C23.4 0 26.8 4.8 27 7.6C27.2 9.4 24.8 10 22.2 9.8C22.4 11.4 23.4 12.2 23.3 13.4C23.2 14.6 22.2 15 22 15.4C22.8 16.2 22.9 17.4 22.3 18.2C21.6 19.4 21.2 20.8 21.4 22.6C21.6 26.2 18.2 28.8 13.2 29C10.6 29.1 8.8 28.6 7.6 28L7.8 48L-10 48L-10 18C-15.4 12 -16.8 0 -12 -13Z" fill="#f2caa7"/>'
+      + '<ellipse cx="-3.6" cy="1" rx="4.2" ry="6.2" fill="#e8b994"/><path d="M-2 -2.4Q-5.4 1 -2.4 4.6" stroke="#d29b78" stroke-width="1.1" fill="none" stroke-linecap="round"/>'
+      + '<path d="M-8.6 6C-7 16 -1 25 8 28.6C14 30.6 20.6 28.6 21.8 23.4C22.2 21 21.4 19.6 22.4 18.4L20.6 17C19 17.6 17.6 17.2 17 16.2L17.2 12.2C19.4 12 21.2 11.4 22.4 10.4C19.2 9.6 15.2 9.8 12.2 10.8C6 12.6 -2 11 -8.6 6Z" fill="#9b774f" opacity=".94"/>'
+      + '<path d="M17.4 14.8L22.2 14.6" stroke="#7a3f33" stroke-width="1.5" stroke-linecap="round"/>'
+      + '<ellipse cx="14.4" cy="-4.6" rx="1.8" ry="2.2" fill="#3b2d24"/><circle cx="15" cy="-5.4" r=".55" fill="#fff"/>'
+      + '<path d="M10.4 -10.6Q14.6 -12.8 19 -10.6" stroke="#7d5c3a" stroke-width="2" fill="none" stroke-linecap="round"/>'
+      + '<path d="M24.4 8.4Q23.2 9.4 22.2 8.9" stroke="#d29b78" stroke-width="1" fill="none" stroke-linecap="round"/>'
+      + '<path d="M-14 -10C-16.6 -23 -6.6 -33 6 -32.4C12.6 -34.6 19 -30 19.6 -22C20 -18.4 19.4 -15.6 18 -13.6C15.4 -17.6 12 -18.6 8 -17.8C4 -17 .4 -16.6 -2.6 -14.4C-5.4 -12.4 -7.2 -8.4 -7.6 -3.4C-10 -5.4 -12.4 -7.4 -14 -10Z" fill="#8b6943"/>'
+      + '<path d="M-7.6 -3.4C-7.8 1 -7.6 4.6 -8.6 6L-5 6.4C-5.6 3 -5.4 -.6 -4.6 -4Z" fill="#8b6943"/>'
+      + '<path d="M-6 -27Q1 -31 7 -28M9 -29Q15 -30 17 -24" stroke="#b08e60" stroke-width="1.5" fill="none" stroke-linecap="round"/>';
+
+    /* ---------- les corps en pied (les pieds en 0,0 ; la tête vers y = -190) ---------- */
+    const BOULE = '#f1e9db', BOULE_B = '#f8f3ea', BOULE_T = '#ddd2bd';
+    const pompons = (pts, r) => '<g fill="' + BOULE_B + '" stroke="' + BOULE_T + '" stroke-width=".9">' + pts.map((q) => '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="' + r + '"/>').join('') + '</g>';
+    // Clémence debout ; les jambes et les bras se dessinent à part (classes jg, jd, bg, bd)
+    function corpsC(expr, id) {
+      return '<g id="' + id + '">'
+        + '<path class="jg" stroke="#3d4f73" stroke-width="15" stroke-linecap="round" fill="none"/><path class="jd" stroke="#3d4f73" stroke-width="15" stroke-linecap="round" fill="none"/>'
+        + '<ellipse class="pg" rx="9.4" ry="4.4" fill="#f4f1ea" stroke="#c9c2b6" stroke-width="1"/><ellipse class="pd" rx="9.4" ry="4.4" fill="#f4f1ea" stroke="#c9c2b6" stroke-width="1"/>'
+        + '<path class="bg" stroke="' + BOULE + '" stroke-width="13" stroke-linecap="round" fill="none"/>'
+        + '<rect x="-5" y="-170" width="10" height="16" rx="3" fill="#e9bf9c"/>'
+        + '<path d="M-25 -152Q0 -162 25 -152L29 -76Q0 -70 -29 -76Z" fill="' + BOULE + '"/>'
+        + pompons([[-27, -140], [-28, -124], [-29, -108], [-29, -92], [27, -140], [28, -124], [29, -108], [29, -92], [-22, -76], [-8, -73], [8, -73], [22, -76]], 4)
+        + '<path d="M0 -158V-74" stroke="#bfae94" stroke-width="1.5"/><path d="M-11 -158Q0 -150 11 -158L9 -164Q0 -156 -9 -164Z" fill="#e6dac6"/>'
+        + '<path class="bd" stroke="' + BOULE + '" stroke-width="13" stroke-linecap="round" fill="none"/>'
+        + '<circle class="mg" r="5.4" fill="#f3d0b2"/><circle class="md" r="5.4" fill="#f3d0b2"/>'
+        + '<g transform="translate(0 -190)">' + teteC(expr, expr === 'pleure') + '</g>'
+        + '</g>';
+    }
+    function corpsE(expr, id) {
+      return '<g id="' + id + '">'
+        + '<path class="jg" stroke="#34466b" stroke-width="16" stroke-linecap="round" fill="none"/><path class="jd" stroke="#34466b" stroke-width="16" stroke-linecap="round" fill="none"/>'
+        + '<ellipse class="pg" rx="10.4" ry="4.6" fill="#2a2d36"/><ellipse class="pd" rx="10.4" ry="4.6" fill="#2a2d36"/>'
+        + '<path class="bg" stroke="#f2caa7" stroke-width="9" stroke-linecap="round" fill="none"/>'
+        + '<rect x="-5" y="-172" width="10" height="16" rx="3" fill="#e3b18c"/>'
+        + '<path d="M-24 -154Q0 -162 24 -154L27 -78Q0 -72 -27 -78Z" fill="#f8f7f2"/>'
+        + '<path d="M-24 -154Q-34 -150 -36 -134L-26 -130ZM24 -154Q34 -150 36 -134L26 -130Z" fill="#f8f7f2"/>'
+        + '<path d="M-9 -158Q0 -150 9 -158" stroke="#dedbd1" stroke-width="2" fill="none"/><path d="M-7 -156Q0 -142 7 -156" stroke="#d6a83a" stroke-width="1.2" fill="none"/>'
+        + '<path d="M-27 -80Q0 -74 27 -80L27 -76Q0 -70 -27 -76Z" fill="#2c3a5c"/>'
+        + '<path class="bd" stroke="#f2caa7" stroke-width="9" stroke-linecap="round" fill="none"/>'
+        + '<circle class="mg" r="5.6" fill="#f2caa7"/><circle class="md" r="5.6" fill="#f2caa7"/>'
+        + '<g class="pouce" transform="translate(31 -114)" style="display:none"><rect x="-6.4" y="-5" width="12.8" height="12" rx="4.6" fill="#f2caa7"/><rect x="-3.2" y="-15.4" width="5.6" height="12" rx="2.8" fill="#f2caa7"/>'
+        + '<path d="M-6 -.6H4M-6 3H4" stroke="#d6a585" stroke-width="1" stroke-linecap="round"/></g>'
+        + '<g transform="translate(0 -192)">' + teteE(expr) + '</g>'
+        + '</g>';
+    }
+    // la marche : phase en radians ; ampl 0 = debout
+    function marche(g, phase, ampl, bras) {
+      const a = 0.42 * Math.sin(phase) * ampl, L = 76;
+      const jambe = (hx, an) => { const fx = hx + L * Math.sin(an), fy = -80 + L * Math.cos(an); return [fx, fy]; };
+      const [gx, gy] = jambe(-9, a), [dx, dy] = jambe(9, -a);
+      g.querySelector('.jg').setAttribute('d', 'M-9 -80L' + r1(gx) + ' ' + r1(gy));
+      g.querySelector('.jd').setAttribute('d', 'M9 -80L' + r1(dx) + ' ' + r1(dy));
+      tr(g.querySelector('.pg'), gx + 2, gy + 2);
+      tr(g.querySelector('.pd'), dx + 2, dy + 2);
+      if (bras !== false) {
+        const b = -0.5 * Math.sin(phase) * ampl, B = 60;
+        const mains = [[-22 + B * Math.sin(b) - 3, -146 + B * Math.cos(b)], [22 - B * Math.sin(b) + 3, -146 + B * Math.cos(-b)]];
+        g.querySelector('.bg').setAttribute('d', 'M-21 -146L' + r1(mains[0][0]) + ' ' + r1(mains[0][1]));
+        g.querySelector('.bd').setAttribute('d', 'M21 -146L' + r1(mains[1][0]) + ' ' + r1(mains[1][1]));
+        tr(g.querySelector('.mg'), mains[0][0], mains[0][1] + 3);
+        tr(g.querySelector('.md'), mains[1][0], mains[1][1] + 3);
+      }
+    }
+
+    /* ---------- les déguisés qui chantent (repère : la taille en 0,0) ---------- */
+    function deguise(type, k) {
+      const visage = '<circle cx="0" cy="-60" r="10" fill="' + (k % 2 ? '#e8b994' : '#f2caa7') + '"/>'
+        + '<circle cx="-3.6" cy="-62" r="1.3" fill="#2a2420"/><circle cx="3.6" cy="-62" r="1.3" fill="#2a2420"/>'
+        + '<ellipse cx="0" cy="-55.4" rx="2.8" ry="3.4" fill="#6e2f2c"/>';
+      const corps = (c) => '<path d="M-17 0Q-18 -30 -12 -44Q0 -50 12 -44Q18 -30 17 0Z" fill="' + c + '"/>';
+      const brasHaut = (c) => '<path d="M-12 -40Q-24 -54 -22 -70M12 -40Q24 -54 22 -70" stroke="' + c + '" stroke-width="7" stroke-linecap="round" fill="none"/><circle cx="-22" cy="-72" r="3.6" fill="#f2caa7"/><circle cx="22" cy="-72" r="3.6" fill="#f2caa7"/>';
+      if (type === 'dino') return corps('#6cb36f') + brasHaut('#6cb36f')
+        + '<path d="M-15 -60Q-15 -80 0 -82Q15 -80 15 -60Q15 -46 0 -45Q-15 -46 -15 -60Z" fill="#6cb36f"/>' + visage
+        + '<path d="M-14 -66Q0 -92 16 -70Q20 -80 10 -86Q0 -90 -10 -84Q-16 -78 -14 -66Z" fill="#7fc782"/><path d="M-10 -71l3 3 3-3 3 3 3-3 3 3 3-3" stroke="#fff" stroke-width="1.6" fill="none"/>'
+        + '<circle cx="-6" cy="-80" r="2" fill="#fff"/><circle cx="6" cy="-80" r="2" fill="#fff"/><circle cx="-6" cy="-80" r="1" fill="#222"/><circle cx="6" cy="-80" r="1" fill="#222"/>'
+        + '<path d="M-17 -54l-6-4 4-3-5-5 6-1-2-6" stroke="#4f9152" stroke-width="2" fill="#4f9152" stroke-linejoin="round"/>';
+      if (type === 'pere') return corps('#d6453b') + brasHaut('#d6453b') + visage
+        + '<path d="M-10 -58Q-12 -44 0 -40Q12 -44 10 -58Q6 -52 0 -52Q-6 -52 -10 -58Z" fill="#fff"/><ellipse cx="0" cy="-54" rx="2.6" ry="2.4" fill="#6e2f2c"/>'
+        + '<path d="M-11 -66Q-8 -86 10 -82Q18 -80 22 -70Q14 -76 9 -72Z" fill="#d6453b"/><rect x="-12" y="-69" width="24" height="6" rx="3" fill="#fff"/><circle cx="22" cy="-69" r="4" fill="#fff"/>';
+      if (type === 'banane') return '<path d="M-14 0Q-20 -40 -8 -78Q-2 -92 6 -96Q2 -84 8 -70Q20 -40 14 0Z" fill="#f2d34b" stroke="#d8b636" stroke-width="1.4"/>'
+        + '<path d="M6 -96Q8 -102 12 -100Q10 -96 7 -94Z" fill="#6b4a2a"/>' + visage.replace(/-60/g, '-56').replace(/-62/g, '-58').replace(/-55.4/g, '-51.4')
+        + '<path d="M-14 -36Q-26 -46 -26 -62M14 -36Q26 -46 26 -62" stroke="#f2d34b" stroke-width="6.4" stroke-linecap="round" fill="none"/><circle cx="-26" cy="-64" r="3.4" fill="#f2caa7"/><circle cx="26" cy="-64" r="3.4" fill="#f2caa7"/>';
+      if (type === 'vache') return corps('#fbfaf6') + '<path d="M-14 -30q6 -6 10 2q-4 8 -10 -2ZM6 -20q8 -4 9 4q-6 6 -9 -4Z" fill="#2c2c32"/>' + brasHaut('#fbfaf6')
+        + '<path d="M-14 -60Q-14 -79 0 -80Q14 -79 14 -60Q14 -46 0 -45Q-14 -46 -14 -60Z" fill="#fbfaf6" stroke="#e2ded4" stroke-width="1"/>' + visage
+        + '<path d="M-12 -74q-6 -10 -2 -14q2 6 6 8ZM12 -74q6 -10 2 -14q-2 6 -6 8Z" fill="#e8d8b0"/><ellipse cx="-16" cy="-70" rx="5" ry="2.6" fill="#f4b6c2" transform="rotate(-20 -16 -70)"/><ellipse cx="16" cy="-70" rx="5" ry="2.6" fill="#f4b6c2" transform="rotate(20 16 -70)"/>'
+        + '<path d="M2 -78q6 -3 8 2q-4 4 -8 -2Z" fill="#2c2c32"/>';
+      if (type === 'licorne') return corps('#f7f2fb') + brasHaut('#f7f2fb')
+        + '<path d="M-14 -60Q-14 -79 0 -80Q14 -79 14 -60Q14 -46 0 -45Q-14 -46 -14 -60Z" fill="#f7f2fb" stroke="#e4dcec" stroke-width="1"/>' + visage
+        + '<path d="M-2 -79L1 -98L5 -79Z" fill="#f2cf3b" stroke="#d8b02a" stroke-width="1"/><path d="M8 -78q10 4 10 16M11 -77q8 6 6 18" stroke="#ff8fc4" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M10 -76q11 8 9 20" stroke="#8fd0ff" stroke-width="2.6" fill="none" stroke-linecap="round"/>';
+      // le requin
+      return corps('#9fb1c4') + brasHaut('#9fb1c4')
+        + '<path d="M-15 -60Q-15 -80 0 -82Q15 -80 15 -60Q15 -46 0 -45Q-15 -46 -15 -60Z" fill="#9fb1c4"/><path d="M-2 -82L6 -100L10 -80Z" fill="#8a9cb0"/>' + visage
+        + '<path d="M-11 -70l2.6 3 2.6-3 2.6 3 2.6-3 2.6 3 2.6-3 2.6 3 2.6-3" stroke="#fff" stroke-width="1.5" fill="none"/>';
+    }
+    const note = (id) => '<g id="' + id + '"><ellipse cx="0" cy="0" rx="4" ry="3" fill="#fff" transform="rotate(-20)"/><path d="M3.4 -1.4V-16Q7 -14 9 -9" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/></g>';
+
+    /* ---------- les décors communs ---------- */
+    const DEFS = '<defs>'
+      + '<linearGradient id="r-ciel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b3a8ee"/><stop offset=".5" stop-color="#e7c6e6"/><stop offset="1" stop-color="#ffe1cc"/></linearGradient>'
+      + '<linearGradient id="r-beton" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9d2e2"/><stop offset="1" stop-color="#c2b9cf"/></linearGradient>'
+      + '<linearGradient id="r-mur-g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#bcb2cb"/><stop offset="1" stop-color="#d6cfe0"/></linearGradient>'
+      + '<linearGradient id="r-mur-d" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#b3a9c3"/><stop offset="1" stop-color="#d0c8db"/></linearGradient>'
+      + '<linearGradient id="r-sol" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c7bfd2"/><stop offset="1" stop-color="#9d94ad"/></linearGradient>'
+      + '<linearGradient id="r-amour" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc6dc"/><stop offset="1" stop-color="#ffe8f1"/></linearGradient>'
+      + '<linearGradient id="r-realite" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#aeb6c6"/><stop offset="1" stop-color="#cdd2dc"/></linearGradient>'
+      + '<radialGradient id="r-feu" cx=".5" cy=".8" r=".7"><stop offset="0" stop-color="#fff3a0"/><stop offset=".45" stop-color="#ffb43a"/><stop offset="1" stop-color="#ff5a2a"/></radialGradient>'
+      + '<radialGradient id="r-sortie" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#ffe7c4"/></radialGradient>'
+      + '<radialGradient id="r-lueur" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd27a" stop-opacity=".7"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>'
+      + '<clipPath id="r-ecran"><rect x="-41" y="-77" width="82" height="154" rx="9"/></clipPath>'
+      + '</defs>';
+    // la baleine, couchée (repère : le milieu du ventre en 0,0 ; environ 230 de long)
+    const BALEINE = '<g>'
+      + '<path d="M-118 -10Q-122 -52 -80 -66Q-20 -84 52 -66Q92 -56 104 -34L126 -58Q142 -66 146 -50Q138 -36 126 -26Q140 -16 150 -2Q144 10 126 4L108 -6Q100 8 70 14Q0 24 -70 14Q-112 8 -118 -10Z" fill="#7487a2"/>'
+      + '<path d="M-116 -4Q-108 12 -70 14Q0 24 70 14Q96 9 106 -4Q60 4 0 6Q-70 6 -116 -4Z" fill="#c4cfdc"/>'
+      + '<path d="M-96 6Q-40 13 20 12M-90 1Q-30 8 30 6M-60 11Q0 17 50 12" stroke="#a7b5c6" stroke-width="1.6" fill="none" stroke-linecap="round"/>'
+      + '<path d="M-118 -10Q-96 -6 -72 -10" stroke="#55667f" stroke-width="2.2" fill="none" stroke-linecap="round"/>'
+      + '<path d="M-96 -32l9 9m0-9l-9 9" stroke="#2c3442" stroke-width="2.8" stroke-linecap="round"/>'
+      + '<path d="M-40 0Q-22 22 -6 8Q-18 6 -40 0Z" fill="#5f7290"/>'
+      + '<path d="M-60 -70Q-30 -80 10 -76" stroke="#93a5bd" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/>'
+      + '<path d="M-114 -12Q-110 -2 -104 -2" stroke="#e07a7c" stroke-width="3.4" fill="none" stroke-linecap="round"/>'
+      + '</g>';
+    function nuages() {
+      const n = (x, y, s, o) => '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')" opacity="' + o + '"><path d="M-40 10Q-44 -6 -28 -8Q-26 -24 -8 -22Q2 -34 18 -24Q36 -26 34 -8Q48 -6 44 10Z" fill="#fff"/></g>';
+      return n(60, 120, 1.1, .75) + n(300, 90, .9, .7) + n(250, 210, .7, .5) + n(40, 300, .8, .45) + n(320, 360, 1, .4) + n(110, 520, 1.3, .35) + n(290, 590, .9, .35);
+    }
+
+    /* ---------- scène 1 (T de 0 à 1) : l'escalier, le bisou à travers le masque ---------- */
+    const guirlande = Array.from({ length: 13 }, (_, i) => { const x = -6 + i * 31, y = 62 + 26 * Math.sin((i / 12) * Math.PI) - (i % 2) * 2; return '<circle cx="' + x + '" cy="' + r1(y + 6) + '" r="3.6" fill="' + ['#ffd27a', '#ff9ec8', '#9fe0ff'][i % 3] + '"/><circle cx="' + x + '" cy="' + r1(y + 6) + '" r="8" fill="url(#r-lueur)"/>'; }).join('');
+    const bouteilles = [[196, '#7fc98a'], [212, '#e8a33c'], [226, '#c45b8a'], [244, '#9fd0e6'], [258, '#e2c35a'], [276, '#7fc98a'], [292, '#d97a5a'], [308, '#b9a3e3'], [324, '#e8a33c']]
+      .map((b, i) => '<rect x="' + b[0] + '" y="' + (i % 2 ? 150 : 146) + '" width="10" height="' + (i % 2 ? 26 : 30) + '" rx="3" fill="' + b[1] + '"/><rect x="' + (b[0] + 3) + '" y="' + (i % 2 ? 142 : 137) + '" width="4" height="10" rx="1.5" fill="' + b[1] + '"/>').join('');
+    const disques = Array.from({ length: 44 }, (_, i) => { const r = Math.floor(i / 11), c = i % 11; return '<rect x="' + (4 + c * 33 + (r % 2) * 6) + '" y="' + (392 + r * 62) + '" width="' + (8 + (i * 7) % 9) + '" height="44" rx="1.5" fill="' + ['#e58f8f', '#8fb4e5', '#f2cf3b', '#9bd1a5', '#c3a3e6', '#f0a86c'][i % 6] + '" opacity=".75"/>'; }).join('');
+    const ESC = '<g id="r-esc">'
+      + '<rect width="360" height="332" fill="#5a4166"/>'
+      + '<path d="M-10 66Q180 108 370 66" stroke="#2c2036" stroke-width="1.5" fill="none"/>' + guirlande
+      + '<g transform="translate(34 176)"><text font-family="Bangers, Impact, sans-serif" font-size="50" letter-spacing="3" fill="none" stroke="#ff6fb0" stroke-width="7" opacity=".35">BAR</text>'
+      + '<text font-family="Bangers, Impact, sans-serif" font-size="50" letter-spacing="3" fill="none" stroke="#ffd0e6" stroke-width="2.2">BAR</text></g>'
+      + '<rect x="186" y="176" width="150" height="5" rx="2" fill="#3a2a45"/>' + bouteilles
+      + '<rect y="318" width="360" height="16" fill="#2f2238"/><rect y="318" width="360" height="3" fill="#7c6489"/>'
+      + '<rect y="334" width="360" height="306" fill="#ded4ea"/>' + disques
+      + '<path d="M370 386H-10" stroke="#cbbfdb" stroke-width="3"/>'
+      // la rampe de l'escalier
+      + '<path d="M-20 186L380 474" stroke="#3a2c44" stroke-width="10" stroke-linecap="round" opacity=".25"/><path d="M-20 180L380 468" stroke="#d8cfe4" stroke-width="7" stroke-linecap="round"/>'
+      + '<path d="M40 224V300M120 281V357M200 339V415M280 396V472" stroke="#cfc6dc" stroke-width="4" stroke-linecap="round"/>'
+      // elle (de profil, vers la droite)
+      + '<g id="r-e-c"><g transform="scale(1.75)">'
+      + '<path d="M-8 31C-20 34 -30 42 -32 56L-36 240H25L24 66C24 50 17 38 7 34Z" fill="' + BOULE + '" stroke="' + BOULE_T + '" stroke-width="1.2"/>'
+      + pompons([[24, 56], [24.6, 70], [25, 84], [25, 98], [25, 112], [-32, 58], [-33.4, 72], [-34.2, 86], [-35, 100], [-35, 114]], 3.8)
+          + PROFIL_C.cheveuxDos + PROFIL_C.visage
+      + '<path d="M-8 30C0 34 8 35 14 33L15 39C8 41 -2 40 -9 36Z" fill="#e6dac6"/>'
+      + '<g id="r-masque">' + PROFIL_C.masque + '</g>'
+      + PROFIL_C.cheveuxDevant + PROFIL_C.lunettes
+      + '<path id="r-bras-c-o" stroke="' + BOULE_T + '" stroke-width="19" stroke-linecap="round" fill="none"/><path id="r-bras-c" stroke="' + BOULE + '" stroke-width="17" stroke-linecap="round" fill="none"/>'
+      + '<g id="r-main-c"><ellipse cx="0" cy="0" rx="5.6" ry="6.2" fill="#f3d0b2"/><path d="M-3 -5Q2 -8 5 -4" stroke="#f3d0b2" stroke-width="3.4" stroke-linecap="round" fill="none"/></g>'
+      + '</g></g>'
+      // lui (de profil, vers la gauche)
+      + '<g id="r-e-e"><g transform="scale(-1.75 1.75)">'
+      + PROFIL_E
+      + '<path d="M-9 33C-21 36 -31 44 -33 58L-36 240H26L25 68C25 52 18 40 8 36Z" fill="#f8f7f2" stroke="#d9d5cb" stroke-width="1.2"/>'
+      + '<path d="M-8 34C0 38 8 39 15 36" stroke="#dedbd1" stroke-width="2" fill="none"/><path d="M-4 37C2 47 9 47 14 40" stroke="#d6a83a" stroke-width="1.1" fill="none"/>'
+      + '<path d="M-18 66Q-20 120 -16 170" stroke="#e8e5dc" stroke-width="2" fill="none"/>'
+      + '<path d="M-4 52Q-3 68 -1 82" stroke="#d9d5cb" stroke-width="20" stroke-linecap="round" fill="none"/><path d="M-4 52Q-3 68 -1 82" stroke="#f8f7f2" stroke-width="18" stroke-linecap="round" fill="none"/>'
+      + '<path d="M-1 84Q-3 116 2 150" stroke="#e3b18c" stroke-width="12" stroke-linecap="round" fill="none"/><path d="M0 84Q-2 116 3 150" stroke="#f2caa7" stroke-width="9" stroke-linecap="round" fill="none"/>'
+      + '<ellipse cx="3" cy="156" rx="6.4" ry="8" fill="#f2caa7"/>'
+      + '</g></g>'
+      // le bisou raté : le smack, le cœur qui se dégonfle, et sa phrase
+      + '<g id="r-smack"><path d="M0 -14V-22M10 -10L16 -16M-10 -10L-16 -16M12 0H20M-12 0H-20" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></g>'
+      + '<g id="r-coeur"><path d="M0 8C-14 -2 -18 -10 -12 -16C-7 -21 -2 -18 0 -13C2 -18 7 -21 12 -16C18 -10 14 -2 0 8Z" fill="#ff7aa8" stroke="#fff" stroke-width="2"/></g>'
+      + '<g id="r-bulle-e"><path d="M10 0H190Q202 0 202 12V58Q202 70 190 70H64L44 88L46 70H10Q-2 70 -2 58V12Q-2 0 10 0Z" fill="#fff" stroke="#2c2036" stroke-width="2"/>'
+      + '<text x="100" y="30" text-anchor="middle" font-family="Figtree, Arial, sans-serif" font-weight="800" font-size="15" fill="#1e2944">Bah, tu veux pas</text>'
+      + '<text x="100" y="50" text-anchor="middle" font-family="Figtree, Arial, sans-serif" font-weight="800" font-size="15" fill="#1e2944">me faire un vrai bisou ?</text></g>'
+      + '</g>';
+
+    /* ---------- scène 2 (T de 1 à 2) : le tunnel, les voitures brûlées, les chanteurs, la baleine ---------- */
+    const voiture = (propre) => '<g>'
+      + '<path d="M-56 -8Q-58 -26 -44 -30L-28 -48Q-22 -54 -10 -54H22Q34 -54 42 -44L52 -30Q60 -28 60 -16V-8Z" fill="' + (propre ? '#d9534f' : '#34303a') + '"/>'
+      + '<path d="M-24 -46Q-20 -50 -12 -50H-2V-32H-36ZM4 -50H20Q28 -50 34 -42L42 -32H4Z" fill="' + (propre ? '#bfe0f0' : '#1f1c24') + '"/>'
+      + (propre ? '<path d="M-50 -22H56" stroke="#f08a86" stroke-width="2"/><rect x="50" y="-26" width="8" height="5" rx="2" fill="#ffe7a0"/>' : '<path d="M-40 -30Q-20 -36 0 -28M10 -40Q24 -34 40 -30M-50 -18Q-10 -24 52 -16" stroke="#ff7a3a" stroke-width="1.6" fill="none" opacity=".8"/>')
+      + '<circle cx="-34" cy="-6" r="10" fill="#1b1a20"/><circle cx="36" cy="-6" r="10" fill="#1b1a20"/><circle cx="-34" cy="-6" r="4" fill="' + (propre ? '#b9b9c2' : '#4a4450') + '"/><circle cx="36" cy="-6" r="4" fill="' + (propre ? '#b9b9c2' : '#4a4450') + '"/>'
+      + '</g>';
+    // un scooter rond, vu de côté (l'avant à droite)
+    const scooter = (propre) => {
+      const c = propre ? '#6ec1e4' : '#34303a', f = propre ? '#4a9fc4' : '#26232b', n = propre ? '#2a2d36' : '#1f1c24';
+      return '<g>'
+        + '<circle cx="-24" cy="-8" r="9" fill="#1b1a20"/><circle cx="26" cy="-8" r="9" fill="#1b1a20"/><circle cx="-24" cy="-8" r="3.4" fill="' + (propre ? '#b9b9c2' : '#4a4450') + '"/><circle cx="26" cy="-8" r="3.4" fill="' + (propre ? '#b9b9c2' : '#4a4450') + '"/>'
+        + '<path d="M-40 -14Q-42 -34 -22 -38H-2Q2 -26 10 -20H16Q14 -10 2 -10H-36Q-40 -10 -40 -14Z" fill="' + c + '"/>'
+        + '<path d="M-36 -38Q-30 -46 -14 -46H-2Q2 -46 2 -40V-37H-34Z" fill="' + n + '"/>'
+        + '<path d="M10 -20L22 -54Q24 -58 28 -56L32 -52Q24 -36 22 -18Q20 -12 14 -12Z" fill="' + c + '"/>'
+        + '<path d="M14 -16Q26 -18 34 -14" stroke="' + f + '" stroke-width="5" stroke-linecap="round" fill="none"/>'
+        + '<path d="M26 -56L22 -66M16 -66H30" stroke="' + n + '" stroke-width="3" stroke-linecap="round" fill="none"/>'
+        + '<ellipse cx="31" cy="-50" rx="3.4" ry="4.4" fill="' + (propre ? '#fff3b8' : '#4a4450') + '"/>'
+        + (propre ? '<path d="M-34 -24H4" stroke="#bfe6f5" stroke-width="2" stroke-linecap="round"/>' : '<path d="M-34 -24Q-14 -30 4 -22M14 -40Q20 -32 22 -24" stroke="#ff7a3a" stroke-width="1.4" fill="none" opacity=".8"/>')
+        + '</g>';
+    };
+    const flammes = '<path d="M-26 0Q-34 -22 -20 -40Q-18 -26 -10 -24Q-14 -46 2 -64Q4 -42 14 -36Q16 -50 26 -54Q22 -36 30 -22Q34 -10 26 0Z" fill="url(#r-feu)"/>'
+      + '<path d="M-12 0Q-18 -14 -8 -24Q-4 -14 2 -16Q0 -30 10 -38Q12 -22 18 -16Q20 -6 14 0Z" fill="#fff3a0" opacity=".85"/>';
+    const fumee = '<g fill="#7d7590"><circle cx="0" cy="0" r="11" opacity=".5"/><circle cx="9" cy="-15" r="14" opacity=".42"/><circle cx="-4" cy="-33" r="17" opacity=".34"/><circle cx="8" cy="-54" r="20" opacity=".26"/><circle cx="-2" cy="-78" r="23" opacity=".18"/></g>';
+    const CHANTEURS = [['dino', 42, 176, .92], ['pere', 80, 212, .64], ['banane', 109, 239, .44], ['vache', 318, 176, .92], ['licorne', 280, 212, .64], ['requin', 251, 239, .44]];
+    const rambarde = (x0, y0, x1, y1, haut0, haut1) => {
+      let s = '<path d="M' + x0 + ' ' + (y0 - haut0) + 'L' + x1 + ' ' + (y1 - haut1) + '" stroke="#8e84a3" stroke-width="3" stroke-linecap="round"/>';
+      for (let i = 0; i <= 9; i++) { const u = i / 9, x = lerp(x0, x1, u), y = lerp(y0, y1, u), h = lerp(haut0, haut1, u); s += '<path d="M' + r1(x) + ' ' + r1(y) + 'V' + r1(y - h) + '" stroke="#8e84a3" stroke-width="' + r1(lerp(2.6, 1.2, u)) + '"/>'; }
+      return s;
+    };
+    const TUN = '<g id="r-tun">'
+      + '<rect width="360" height="640" fill="url(#r-ciel)"/>' + nuages()
+      // la grue et la baleine (derrière les murs du haut, devant le ciel)
+      + '<g id="r-grue"><path d="M400 -8L178 46" stroke="#e9b93a" stroke-width="12" stroke-linecap="round"/><path d="M398 4L180 56" stroke="#c7951f" stroke-width="3"/>'
+      + '<path d="M390 -6L370 8M350 4L330 18M310 14L290 28M270 24L250 38M230 34L210 48" stroke="#c7951f" stroke-width="2.4"/>'
+      + '<rect x="172" y="40" width="16" height="12" rx="2" fill="#5b5f6b"/></g>'
+      // les murs, le sol, la sortie au loin
+      + '<path d="M128 258H232V334H128Z" fill="url(#r-sortie)"/>'
+      + '<path d="M-30 640L128 332H232L390 640Z" fill="url(#r-sol)"/>'
+      + '<path d="M180 340V352M180 372V392M180 420V452M180 490V540M180 590V660" stroke="#e8e1ee" stroke-width="4" stroke-linecap="round"/>'
+      + '<path d="M-30 110L128 258V332L-30 640Z" fill="url(#r-mur-g)"/><path d="M390 110L232 258V332L390 640Z" fill="url(#r-mur-d)"/>'
+      + '<path d="M10 148V562M56 192V472M90 224V406M112 245V366M350 148V562M304 192V472M270 224V406M248 245V366" stroke="#aaa0bb" stroke-width="1.4" opacity=".7"/>'
+      + '<path d="M-30 380L128 300M390 380L232 300" stroke="#aaa0bb" stroke-width="1.4" opacity=".6"/>'
+      + '<path d="M-30 110L128 258M390 110L232 258" stroke="#8e84a3" stroke-width="6" stroke-linecap="round"/>'
+      // la baleine posée cache la sortie : elle se redessine devant le mur du fond quand elle est en bas
+      // les chanteurs derrière les rambardes
+      + CHANTEURS.map((c, i) => '<g transform="translate(' + c[1] + ' ' + c[2] + ') scale(' + c[3] + ')"><g id="r-ch' + i + '">' + deguise(c[0], i) + '</g></g>').join('')
+      + rambarde(-30, 110, 128, 258, 46, 12) + rambarde(390, 110, 232, 258, 46, 12)
+      + CHANTEURS.map((c, i) => [0, 1, 2].map((j) => '<g id="r-n' + i + '-' + j + '">' + note('') + '</g>').join('')).join('')
+      // la baleine, descendue par la grue au milieu du tunnel
+      + '<path id="r-cable" stroke="#3c3f49" stroke-width="2" fill="none"/>'
+      + '<g id="r-baleine-g"><g id="r-crochet"><path d="M0 -14V0Q0 8 -8 8Q-14 8 -14 2" stroke="#3c3f49" stroke-width="3.2" fill="none" stroke-linecap="round"/></g>'
+      + '<path d="M0 8L-64 70M0 8L54 72" stroke="#ff8a3a" stroke-width="4"/>'
+      + '<g transform="translate(-4 112)">' + BALEINE + '</g>'
+      + '<path d="M-66 50Q-64 76 -60 100M52 52Q58 78 56 104" stroke="#ff8a3a" stroke-width="7" stroke-linecap="round" fill="none"/></g>'
+      + '<g id="r-poussiere" fill="#e9e3ef"><ellipse cx="-110" cy="0" rx="26" ry="9"/><ellipse cx="-70" cy="4" rx="20" ry="7"/><ellipse cx="96" cy="2" rx="24" ry="8"/><ellipse cx="130" cy="-2" rx="18" ry="7"/></g>'
+      // la porte de sortie de la Fnac, dans le mur de gauche
+      + '<path d="M36 334L88 311V409L36 511Z" fill="#3b2f45"/><path d="M42 340L82 322V407L42 498Z" fill="url(#r-lueur)" opacity=".9"/>'
+      + '<path d="M36 334L88 311V409L36 511Z" fill="none" stroke="#7a6e8c" stroke-width="3"/>'
+      + '<path d="M40 312L86 292V308L40 328Z" fill="#2f9a5a"/><text x="0" y="0" transform="matrix(1 -.44 0 1 46 323)" font-family="Figtree, Arial, sans-serif" font-weight="900" font-size="9.4" fill="#fff">SORTIE</text>'
+      // les véhicules (propres, puis brûlés), leur feu et leur fumée
+      + '<g transform="translate(112 456) scale(.82)"><g id="r-v1p">' + voiture(true) + '</g><g id="r-v1b">' + voiture(false) + '</g></g>'
+      + '<g transform="translate(264 452) scale(.86)"><g id="r-v2p">' + scooter(true) + '</g><g id="r-v2b">' + scooter(false) + '</g></g>'
+      + '<g id="r-fu1">' + fumee + '</g><g id="r-fu2">' + fumee + '</g>'
+      + '<g id="r-f1">' + flammes + '</g><g id="r-f2">' + flammes + '</g><g id="r-f3">' + flammes + '</g>'
+      // eux deux
+      + corpsE('neutre', 'r-t-e') + corpsC('neutre', 'r-t-c')
+      + '<g id="r-t-cg"><g>' // elle, effondrée à genoux
+      + '<ellipse cx="-11" cy="-8" rx="11" ry="10" fill="#3d4f73"/><ellipse cx="11" cy="-8" rx="11" ry="10" fill="#3d4f73"/>'
+      + '<path d="M-12 -50L-11 -14M12 -50L11 -14" stroke="#3d4f73" stroke-width="16" stroke-linecap="round"/>'
+      + '<path d="M-25 -120Q0 -130 25 -120L29 -46Q0 -40 -29 -46Z" fill="' + BOULE + '"/>'
+      + pompons([[-27, -108], [-28, -92], [-29, -76], [-29, -60], [27, -108], [28, -92], [29, -76], [29, -60], [-22, -46], [-8, -43], [8, -43], [22, -46]], 4)
+      + '<rect x="-5" y="-138" width="10" height="16" rx="3" fill="#e9bf9c"/>'
+      + '<g transform="translate(0 -160) rotate(6)">' + teteC('pleure', true) + '</g>'
+      + '<path d="M-21 -114Q-36 -90 -14 -70M21 -114Q36 -90 14 -70" stroke="' + BOULE + '" stroke-width="13" stroke-linecap="round" fill="none"/><circle cx="-12" cy="-68" r="5.4" fill="#f3d0b2"/><circle cx="12" cy="-68" r="5.4" fill="#f3d0b2"/>'
+      + '<path d="M-14 -154Q-40 -150 -52 -110M14 -154Q40 -150 52 -110" stroke="#8fd3f7" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="6 5" class="fontaine"/>'
+      + '</g></g>'
+      + '</g>';
+
+    /* ---------- scène 3 (T de 2 à 3) : le banc, le TikTok ---------- */
+    const H = { x: 102, y: 334, s: 1.15 };
+    const tiktok = (expr, larmes, y, titre) => '<rect x="-41" y="' + y + '" width="82" height="77" fill="url(#' + (expr === 'pleure' ? 'r-realite' : 'r-amour') + ')"/>'
+      + (expr === 'pleure' ? '' : '<g fill="#ff7aa8" opacity=".8"><path transform="translate(-27 ' + (y + 30) + ') scale(.45)" d="M0 8C-14 -2 -18 -10 -12 -16C-7 -21 -2 -18 0 -13C2 -18 7 -21 12 -16C18 -10 14 -2 0 8Z"/><path transform="translate(28 ' + (y + 44) + ') scale(.38)" d="M0 8C-14 -2 -18 -10 -12 -16C-7 -21 -2 -18 0 -13C2 -18 7 -21 12 -16C18 -10 14 -2 0 8Z"/><path transform="translate(24 ' + (y + 24) + ') scale(.28)" d="M0 8C-14 -2 -18 -10 -12 -16C-7 -21 -2 -18 0 -13C2 -18 7 -21 12 -16C18 -10 14 -2 0 8Z"/></g>')
+      + '<path d="M-32 ' + (y + 77) + 'Q-26 ' + (y + 62) + ' 0 ' + (y + 61) + 'Q26 ' + (y + 62) + ' 32 ' + (y + 77) + 'Z" fill="' + BOULE + '"/>'
+      + '<g transform="translate(0 ' + (y + 46) + ') scale(.66)">' + teteC(expr, larmes) + '</g>'
+      + '<text x="0" y="' + (y + 13) + '" text-anchor="middle" font-family="Figtree, Arial, sans-serif" font-weight="900" font-size="9.2" fill="#fff" stroke="#16161c" stroke-width="2.2" paint-order="stroke" stroke-linejoin="round">' + titre + '</text>';
+    const BANC = '<g id="r-banc">'
+      + '<rect width="360" height="640" fill="url(#r-ciel)"/>' + nuages()
+      // en haut : la rambarde et deux chanteurs
+      + '<g transform="translate(70 168) scale(.9)">' + deguise('licorne', 1) + '</g><g transform="translate(292 168) scale(.9)">' + deguise('dino', 2) + '</g>'
+      + '<path d="M-10 132H370" stroke="#8e84a3" stroke-width="3.4"/>' + Array.from({ length: 17 }, (_, i) => '<path d="M' + (i * 24 - 4) + ' 132V176" stroke="#8e84a3" stroke-width="2.4"/>').join('')
+      // le mur du tunnel
+      + '<rect y="172" width="360" height="304" fill="url(#r-beton)"/><rect y="170" width="360" height="10" fill="#a99fbb"/>'
+      + '<path d="M60 180V476M150 180V476M240 180V476M330 180V476M0 330H360" stroke="#c0b6cc" stroke-width="1.6"/>'
+      // la baleine, couchée derrière eux (tête à droite, l'œil en croix)
+      + '<g transform="translate(206 420) scale(-1.06 1.06)">' + BALEINE + '</g>'
+      // le sol
+      + '<rect y="472" width="360" height="168" fill="url(#r-sol)"/><rect y="468" width="360" height="7" fill="#b7aec5"/>'
+      // les flaques de larmes
+      + '<ellipse id="r-fl1" cx="42" cy="514" rx="34" ry="7" fill="#9fd8f6" opacity=".85"/><ellipse id="r-fl2" cx="170" cy="516" rx="30" ry="6.5" fill="#9fd8f6" opacity=".85"/>'
+      // le petit banc
+      + '<rect x="36" y="451" width="9" height="46" fill="#7c5a3a"/><rect x="158" y="451" width="9" height="46" fill="#7c5a3a"/>'
+      + '<rect x="26" y="440" width="152" height="12" rx="3" fill="#a77d54"/><rect x="26" y="440" width="152" height="3.4" rx="1.6" fill="#c39a6c"/>'
+      // elle, assise sur le banc
+      + '<g transform="translate(' + H.x + ' 0)">'
+      + '<rect x="-15" y="458" width="18" height="50" rx="7" fill="#3d4f73"/><rect x="3" y="458" width="18" height="50" rx="7" fill="#3d4f73"/>'
+      + '<ellipse cx="-6" cy="512" rx="12" ry="5.4" fill="#f4f1ea" stroke="#c9c2b6" stroke-width="1"/><ellipse cx="13" cy="512" rx="12" ry="5.4" fill="#f4f1ea" stroke="#c9c2b6" stroke-width="1"/>'
+      + '<ellipse cx="-12" cy="455" rx="18" ry="11" fill="#3d4f73"/><ellipse cx="18" cy="455" rx="18" ry="11" fill="#3d4f73"/>'
+      + '<rect x="-7" y="356" width="14" height="16" rx="4" fill="#e9bf9c"/>'
+      + '<path d="M-36 380Q0 362 36 380L42 448Q0 456 -42 448Z" fill="' + BOULE + '"/>'
+      + pompons([[-38, 388], [-40, 404], [-41, 420], [-42, 436], [38, 388], [40, 404], [41, 420], [42, 436], [-32, 450], [-16, 453], [0, 454], [16, 453], [32, 450]], 4.4)
+      + '<path d="M0 368V450" stroke="#bfae94" stroke-width="1.6"/><path d="M-13 368Q0 380 13 368L11 362Q0 372 -11 362Z" fill="#e6dac6"/>'
+      + '<path d="M-34 386Q-48 414 -34 444M34 386Q48 414 34 444" stroke="' + BOULE + '" stroke-width="15" stroke-linecap="round" fill="none"/>'
+      + '<circle cx="-30" cy="450" r="6.2" fill="#f3d0b2"/><circle cx="30" cy="450" r="6.2" fill="#f3d0b2"/>'
+      + '</g>'
+      + '<g transform="translate(' + H.x + ' ' + H.y + ') scale(' + H.s + ')"><g id="r-b-rit">' + teteC('rit', true) + '</g><g id="r-b-pleure">' + teteC('pleure', true) + '</g></g>'
+      // les fontaines de larmes
+      + '<g id="r-font"><path id="r-font1" d="M' + (H.x - 10) + ' ' + (H.y + 2) + 'Q' + (H.x - 64) + ' ' + (H.y - 66) + ' 42 512" stroke="#8fd3f7" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="10 7"/>'
+      + '<path id="r-font2" d="M' + (H.x + 10) + ' ' + (H.y + 2) + 'Q' + (H.x + 66) + ' ' + (H.y - 66) + ' 170 514" stroke="#8fd3f7" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="10 7"/></g>'
+      // lui, avec son TikTok
+      + corpsE('fier', 'r-b-e')
+      + '<g id="r-tel"><rect x="-46" y="-82" width="92" height="164" rx="14" fill="#17171d"/>'
+      + '<g clip-path="url(#r-ecran)">' + tiktok('sourit', false, -77, 'l’effet amoureux') + tiktok('pleure', true, 0, 'la réalité')
+      + '<path d="M-41 0H41" stroke="#fff" stroke-width="1.6"/>'
+      + '<g transform="translate(32 34)" fill="#fff"><path d="M0 4C-6 0 -8 -3 -5 -6C-3 -8 -1 -7 0 -5C1 -7 3 -8 5 -6C8 -3 6 0 0 4Z"/><text y="12" text-anchor="middle" font-family="Figtree, Arial, sans-serif" font-weight="800" font-size="5">1,2 M</text></g>'
+      + '<text x="-36" y="70" font-family="Figtree, Arial, sans-serif" font-weight="800" font-size="5.6" fill="#fff">@le.secretaire</text>'
+      + '<rect x="-41" y="74.6" width="82" height="2.4" fill="rgba(255,255,255,.35)"/><rect x="-41" y="74.6" width="64" height="2.4" fill="#fff"/></g>'
+      + '<rect x="-10" y="-77" width="20" height="5" rx="2.5" fill="#17171d"/>'
+      // sa main qui tient le téléphone par le bord
+      + '<ellipse cx="50" cy="16" rx="8.4" ry="11" fill="#f2caa7"/><path d="M48 4Q41 1 39 7" stroke="#f2caa7" stroke-width="5.4" stroke-linecap="round" fill="none"/>'
+      + '<path d="M45 14H53M45 19H53" stroke="#d6a585" stroke-width="1" stroke-linecap="round"/></g>'
+      + '</g>';
+
+    /* ---------- le tout début : le ciel du rêve, vide ---------- */
+    const DEBUT = '<g id="r-debut"><rect width="360" height="640" fill="url(#r-ciel)"/>' + nuages() + '</g>';
+
+    svg.innerHTML = DEFS + ESC + TUN + BANC + DEBUT;
+    const $s = (id) => svg.querySelector('#' + id);
+
+    /* ---------- poser chaque scène ---------- */
+    const esc = { g: $s('r-esc'), c: $s('r-e-c'), e: $s('r-e-e'), m: $s('r-masque'), smack: $s('r-smack'), coeur: $s('r-coeur'), bulle: $s('r-bulle-e'),
+      bras: $s('r-bras-c'), brasO: $s('r-bras-c-o'), main: $s('r-main-c') };
+    function poserEsc(p) {
+      // ils descendent (0 → .15), elle baisse son masque (.28 → .42), s'avance, le masque remonte (.5 → .56), le bisou (.6 → .74), sa phrase (.8 → 1)
+      const d = 1 - doux(seg(p, 0, .16));
+      const avance = doux(seg(p, .44, .6)), recule = doux(seg(p, .74, .84));
+      const pench = avance * (1 - recule * .7);
+      tr(esc.c, 112 - d * 30 + pench * 26, 300 - d * 26 + pench * 3, pench * 4);
+      tr(esc.e, 252 - d * 30 - doux(seg(p, .54, .62)) * 14 * (1 - recule * .7), 290 - d * 26);
+      const baisse = doux(seg(p, .26, .42)) * (1 - doux(seg(p, .5, .56)));
+      tr(esc.m, -1.6 * baisse, 15 * baisse, -8 * baisse);
+      // sa main monte au masque, le tire vers le bas, puis le lâche
+      const leve = doux(seg(p, .16, .26)) * (1 - doux(seg(p, .5, .6)));
+      const hx = lerp(8, 15 - 1.6 * baisse, leve), hy = lerp(160, 31 + 15 * baisse, leve);
+      const bras = 'M-6 58Q' + r1(lerp(-4, 18, leve)) + ' ' + r1(lerp(110, 98, leve)) + ' ' + r1(hx) + ' ' + r1(hy + 6);
+      esc.bras.setAttribute('d', bras); esc.brasO.setAttribute('d', bras);
+      tr(esc.main, hx, hy, -20 * leve);
+      vu(esc.main, leve > .2);
+      const bisou = seg(p, .6, .64) * (1 - seg(p, .74, .78));
+      const cx = 112 + pench * 26 + 27.6 * 1.75, cy = 300 + pench * 3 + 10 * 1.75;
+      op(esc.smack, bisou); tr(esc.smack, cx + 4, cy - 2, 0, .6 + .4 * bisou);
+      const c1 = seg(p, .62, .68), c2 = seg(p, .7, .8);
+      op(esc.coeur, c1 * (1 - seg(p, .88, .94) * .6));
+      tr(esc.coeur, cx + 4, cy - 52 + c2 * 18, c2 * 24, (.2 + .9 * doux(c1)) * (1 - c2 * .45));
+      esc.coeur.querySelector('path').setAttribute('fill', c2 > .3 ? '#c9a3b4' : '#ff7aa8');
+      const b = seg(p, .8, .86);
+      op(esc.bulle, b); tr(esc.bulle, 150 + (1 - b) * 40, 118 + (1 - b) * 30, 0, .6 + .4 * doux(b));
+    }
+
+    const tun = {
+      g: $s('r-tun'), cable: $s('r-cable'), bal: $s('r-baleine-g'), pou: $s('r-poussiere'), e: $s('r-t-e'), c: $s('r-t-c'), cg: $s('r-t-cg'),
+      v1p: $s('r-v1p'), v1b: $s('r-v1b'), v2p: $s('r-v2p'), v2b: $s('r-v2b'),
+      f: [$s('r-f1'), $s('r-f2'), $s('r-f3')], fu: [$s('r-fu1'), $s('r-fu2')],
+      ch: CHANTEURS.map((c, i) => $s('r-ch' + i)), n: CHANTEURS.map((c, i) => [0, 1, 2].map((j) => $s('r-n' + i + '-' + j))),
+    };
+    const FEUX = [[98, 428, .8], [134, 424, .6], [258, 424, .62]];
+    const FUMEES = [[108, 400], [258, 398]];
+    function poserTun(p) {
+      // les véhicules prennent feu (.04 → .34)
+      const feu = doux(seg(p, .04, .3)), brule = doux(seg(p, .12, .36));
+      op(tun.v1b, brule); op(tun.v2b, brule); op(tun.v1p, 1 - brule); op(tun.v2p, 1 - brule);
+      tun.f.forEach((f, i) => { const v = FEUX[i]; const fl = 1 + .08 * Math.sin(p * 90 + i * 2); tr(f, v[0], v[1], 0, v[2] * feu * fl); op(f, feu); });
+      tun.fu.forEach((f, i) => { const v = FUMEES[i]; const s = (p * 2.2 + i * .37) % 1; tr(f, v[0] + s * 10, v[1] - s * 46, 0, .55 + s * .5); op(f, seg(p, .1, .22) * (s < .2 ? s / .2 : 1 - (s - .2) / .8)); });
+      // les chanteurs (.2 → 1) : les notes sortent de leur bouche et montent
+      const chante = seg(p, .18, .26);
+      tun.ch.forEach((g, i) => { tr(g, 0, -Math.abs(Math.sin(p * 40 + i)) * 3 * chante); });
+      tun.n.forEach((ns, i) => {
+        const c = CHANTEURS[i];
+        ns.forEach((n, j) => {
+          const u = ((p - .2) * 7 + j / 3 + i * .17) % 1;
+          const vis = p > .2 ? chante : 0;
+          tr(n, c[1] + (j - 1) * 10 * c[3] + Math.sin(u * 6 + i) * 6 * c[3], c[2] - 55 * c[3] - u * 70 * c[3], 0, c[3] * (.7 + .5 * u));
+          op(n, vis * (u < .15 ? u / .15 : 1 - (u - .15) / .85));
+        });
+      });
+      // la baleine descend (.44 → .8)
+      const des = doux(seg(p, .44, .8)), oscil = Math.sin(seg(p, .44, .8) * 18) * 3 * (1 - des);
+      const yb = lerp(-420, 269, des);
+      tr(tun.bal, 182 + oscil, yb);
+      tun.cable.setAttribute('d', 'M182 50L' + r1(182 + oscil) + ' ' + r1(yb - 14));
+      const pou = seg(p, .79, .92);
+      op(tun.pou, pou > 0 && pou < 1 ? Math.sin(pou * Math.PI) * .9 : 0); tr(tun.pou, 182, 404, 0, .6 + pou * .7);
+      // eux deux sortent de la porte (0 → .3) ; elle s'effondre (.8 → .9) ; lui continue vers la baleine (.8 → 1)
+      const s = doux(seg(p, 0, .3));
+      const xc = lerp(60, 140, s), yc = lerp(468, 584, s), sc = lerp(.44, .74, s);
+      const xe0 = lerp(70, 194, s), ye0 = lerp(462, 576, s), se0 = lerp(.46, .78, s);
+      const ap = doux(seg(p, .8, 1));
+      const xe = lerp(xe0, 222, ap), ye = lerp(ye0, 470, ap), se = lerp(se0, .56, ap);
+      const enMarche = (p > 0 && p < .3) || (p > .8);
+      tr(tun.e, xe, ye, 0, se);
+      marche(tun.e, p * 46, p < .3 ? cl(p / .02) * cl((.3 - p) / .03) : seg(p, .8, .83), true);
+      const tombe = p >= .86;
+      vu(tun.c, !tombe); vu(tun.cg, tombe);
+      tr(tun.c, xc, yc - (p > .8 ? seg(p, .8, .86) * 20 : 0), 0, sc);
+      marche(tun.c, p * 46 + 1.4, p < .3 ? cl(p / .02) * cl((.3 - p) / .03) : 0, true);
+      tr(tun.cg, xc, yc, 0, sc);
+      const fo = tun.cg.querySelector('.fontaine'); if (fo) fo.setAttribute('stroke-dashoffset', String(r1(-p * 600)));
+      vu(tun.e, enMarche || p >= .3);
+      vu(tun.c, !tombe);
+      // au tout début, ils sont encore dans la porte
+      op(tun.e, seg(p, 0, .04)); op(tun.c, seg(p, 0, .06));
+    }
+
+    const banc = {
+      g: $s('r-banc'), rit: $s('r-b-rit'), pleure: $s('r-b-pleure'), font: $s('r-font'), f1: $s('r-font1'), f2: $s('r-font2'),
+      fl1: $s('r-fl1'), fl2: $s('r-fl2'), e: $s('r-b-e'), tel: $s('r-tel'),
+    };
+    const eB = { mg: banc.e.querySelector('.mg'), md: banc.e.querySelector('.md'), bg: banc.e.querySelector('.bg'), bd: banc.e.querySelector('.bd'), pouce: banc.e.querySelector('.pouce') };
+    function poserBanc(p) {
+      vu(banc.rit, p >= .9); vu(banc.pleure, p < .9);
+      // les fontaines de larmes (.06 → .62), les flaques grandissent
+      const f = seg(p, .06, .12) * (1 - seg(p, .56, .64));
+      op(banc.font, f * .9);
+      banc.f1.setAttribute('stroke-dashoffset', String(r1(-p * 900)));
+      banc.f2.setAttribute('stroke-dashoffset', String(r1(-p * 900)));
+      const fl = doux(seg(p, .1, .62));
+      banc.fl1.setAttribute('rx', r1(34 * fl)); banc.fl1.setAttribute('ry', r1(7 * fl));
+      banc.fl2.setAttribute('rx', r1(30 * fl)); banc.fl2.setAttribute('ry', r1(6.5 * fl));
+      // lui revient de la droite (.4 → .72), sort son téléphone (.74 → .86) et lève le pouce
+      const v = doux(seg(p, .4, .72));
+      const xe = lerp(480, 262, v);
+      tr(banc.e, xe, 566, 0, 1.12);
+      const tient = seg(p, .74, .86), te = doux(tient);
+      if (tient < .05) {
+        marche(banc.e, xe / 14, p < .72 ? 1 : 0, true);
+        vu(eB.mg, true); vu(eB.md, true); vu(eB.pouce, false);
+      } else {
+        marche(banc.e, 0, 0, false);
+        eB.bg.setAttribute('d', 'M-21 -146L-25 -132');
+        eB.bd.setAttribute('d', 'M21 -146Q' + r1(lerp(24, 42, te)) + ' ' + r1(lerp(-110, -118, te)) + ' ' + r1(lerp(24, 31, te)) + ' ' + r1(lerp(-92, -108, te)));
+        vu(eB.mg, false); vu(eB.md, false); vu(eB.pouce, te > .5);
+      }
+      tr(banc.tel, lerp(xe + 8, xe - 76, te), lerp(476, 402, te), (1 - te) * 34, .3 + .7 * te);
+      op(banc.tel, seg(p, .74, .78));
+    }
+
+    const debut = $s('r-debut');
+    function poser(T) {
+      T = Math.max(0, Math.min(3, T));
+      const i = T >= 3 ? 2 : Math.floor(T), p = T - i;
+      vu(esc.g, i === 0); vu(tun.g, i === 1); vu(banc.g, i === 2); vu(debut, false);
+      if (i === 0) poserEsc(p); else if (i === 1) poserTun(p); else poserBanc(p);
+      return T;
+    }
+    function montrerDebut() { vu(esc.g, false); vu(tun.g, false); vu(banc.g, false); vu(debut, true); }
+    return { poser, montrerDebut };
+  }
+  /* </reve> */
+  const sR = $('#s-reve');
+  let rv = null;                         // les dessins du rêve, faits au premier passage
+  const R = { T: 3, glisse: null, v: 0, anim: 0, fini: false, repos: 0 };
+  const ICONES = {
+    pause: '<svg viewBox="0 0 22 16"><path d="M4 1h5v14H4zM13 1h5v14h-5z"/></svg>',
+    rew: '<svg viewBox="0 0 26 16"><path d="M12 1L2 8l10 7zM24 1L14 8l10 7z"/></svg>',
+    av: '<svg viewBox="0 0 26 16"><path d="M2 1l10 7-10 7zM14 1l10 7-10 7z"/></svg>',
+    stop: '<svg viewBox="0 0 22 16"><path d="M4 1h14v14H4z"/></svg>',
+    lect: '<svg viewBox="0 0 22 16"><path d="M5 1l13 7-13 7z"/></svg>',
+  };
+  const OSD = { pause: 'PAUSE', rew: 'REMBOBINAGE', av: 'AVANCE', stop: 'DÉBUT', lect: 'LECTURE' };
+  let osdEtat = '';
+  function osd(e) { if (e === osdEtat) return; osdEtat = e; $('#r-osd-g').innerHTML = ICONES[e] + OSD[e]; }
+  const scene = (t) => (t >= 3 ? 2 : Math.floor(t));
+  function bande(oui) {
+    const b = $('#r-bande');
+    if (!oui || reduce) { b.style.opacity = '0'; return; }
+    b.style.opacity = '.55';
+    b.style.top = (52 + Math.random() * 36) + '%';
+    b.style.backgroundPosition = Math.floor(Math.random() * 160) + 'px 0';
+  }
+  function bruit() {
+    // la bande de neige d'une cassette qu'on rembobine
+    try {
+      const c = document.createElement('canvas'); c.width = 160; c.height = 24;
+      const x = c.getContext('2d'), d = x.createImageData(160, 24);
+      for (let i = 0; i < d.data.length; i += 4) { const v = Math.random() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = Math.random() < .5 ? 190 : 50; }
+      x.putImageData(d, 0, 0);
+      $('#r-bande').style.backgroundImage = 'url(' + c.toDataURL() + ')';
+    } catch (e) {}
+  }
+  function coupe() {
+    if (reduce) return;
+    sR.classList.remove('coupe'); void sR.offsetWidth; sR.classList.add('coupe');
+    buzz(8);
+  }
+  function placer(t) {
+    const avant = R.T;
+    R.T = rv.poser(t);
+    $('#r-fait').style.width = (R.T / 3 * 100) + '%';
+    $('#r-tete').style.left = (R.T / 3 * 100) + '%';
+    const s = Math.round(R.T / 3 * 527);
+    $('#r-osd-d').textContent = '0:' + deux(Math.floor(s / 60)) + ':' + deux(s % 60);
+    if (scene(avant) !== scene(R.T)) coupe();
+    if (Math.abs(R.T - avant) > 1e-4) {
+      osd(R.T < avant ? 'rew' : 'av');
+      bande(true);
+      if (!reduce) sR.classList.add('bouge');
+      clearTimeout(R.repos);
+      R.repos = setTimeout(() => { sR.classList.remove('bouge'); bande(false); if (!R.fini) osd('pause'); }, 240);
+    }
+    if (R.T <= 0.002 && !R.fini) finRembobinage();
+  }
+  // elle fait glisser son doigt : une largeur d'écran, une scène ; vers la gauche, on remonte le temps
+  sR.addEventListener('pointerdown', (e) => {
+    if (R.fini || !rv || e.target.closest('button')) return;
+    cancelAnimationFrame(R.anim);
+    R.glisse = { id: e.pointerId, x: e.clientX, T: R.T, lx: e.clientX, lt: e.timeStamp };
+    R.v = 0;
+    try { sR.setPointerCapture(e.pointerId); } catch (er) {}
+  });
+  sR.addEventListener('pointermove', (e) => {
+    const g = R.glisse;
+    if (!g || e.pointerId !== g.id || R.fini) return;
+    const w = (sR.clientWidth || 360) * 0.8;
+    const dt = Math.max(8, e.timeStamp - g.lt);
+    R.v = 0.6 * R.v + 0.4 * ((e.clientX - g.lx) / w) / dt;
+    g.lx = e.clientX; g.lt = e.timeStamp;
+    if (Math.abs(e.clientX - g.x) > 10) sR.classList.add('a-bouge');
+    placer(g.T + (e.clientX - g.x) / w);
+  });
+  function lacher(e) {
+    const g = R.glisse;
+    if (!g || (e && e.pointerId !== g.id)) return;
+    R.glisse = null;
+    if (R.fini) return;
+    // un geste rapide continue sur sa lancée
+    let v = Math.max(-0.08, Math.min(0.08, R.v * 16));
+    if (Math.abs(v) < 0.004) return;
+    const pas = () => { v *= 0.9; if (Math.abs(v) < 0.0015 || R.fini) return; placer(R.T + v); R.anim = requestAnimationFrame(pas); };
+    R.anim = requestAnimationFrame(pas);
+  }
+  sR.addEventListener('pointerup', lacher);
+  sR.addEventListener('pointercancel', lacher);
+  // le bouton ◀◀ : rembobine une scène, tout seul
+  $('#r-rew').addEventListener('click', () => {
+    if (R.fini || !rv) return;
+    sR.classList.add('a-bouge');
+    cancelAnimationFrame(R.anim);
+    const i = scene(R.T), cible = R.T - i > 0.02 ? i : Math.max(0, i - 1);
+    const depart = R.T, t0 = performance.now(), d = reduce ? 300 : Math.max(400, (depart - cible) * 2600);
+    const pas = (t) => {
+      if (R.glisse || R.fini) return;
+      const u = Math.min(1, (t - t0) / d);
+      placer(depart + (cible - depart) * u);
+      if (u < 1) R.anim = requestAnimationFrame(pas);
+    };
+    R.anim = requestAnimationFrame(pas);
+  });
+  function finRembobinage() {
+    R.fini = true; R.glisse = null;
+    cancelAnimationFrame(R.anim);
+    clearTimeout(R.repos); sR.classList.remove('bouge'); bande(false);
+    osd('stop'); $('#r-osd-d').textContent = '0:00:00';
+    buzz([20, 50, 20]);
+    coupe();
+    setTimeout(() => {
+      rv.montrerDebut();
+      $('#r-bas').hidden = true; $('#r-titre').hidden = true;
+      const f = $('#r-fin'); f.hidden = false; f.classList.remove('appear'); void f.offsetWidth; f.classList.add('appear');
+    }, 220);
+  }
+  $('#r-play').addEventListener('click', async () => {
+    const b = $('#r-play');
+    if (b.disabled) return;
+    b.disabled = true;
+    osd('lect'); buzz(10);
+    sR.classList.add('lecture');
+    $('#r-fin').style.transition = 'opacity .5s'; $('#r-fin').style.opacity = '0';
+    await wait(900);
+    conversation();
+  });
+  function reve(t) {
+    if (!rv) { rv = creerReve($('#r-scene')); bruit(); }
+    $('#b-deja').hidden = maintenant().n < 2;
+    montrer('s-reve');
+    R.fini = false; R.T = 3;
+    sR.classList.remove('lecture', 'a-bouge', 'coupe', 'bouge');
+    $('#r-bas').hidden = false; $('#r-titre').hidden = false;
+    const f = $('#r-fin'); f.hidden = true; f.style.opacity = ''; $('#r-play').disabled = false;
+    osd('pause');
+    placer(t === undefined || isNaN(t) ? 3 : t);
+    if (t !== undefined && !isNaN(t)) sR.classList.add('a-bouge');
+  }
+
+  /* ---------- 2. le message, dans le décor du rêve ---------- */
   const fil = $('#fil'), choix = $('#choix');
   function ajouter(de, texte) {
     const b = document.createElement('div');
@@ -732,7 +1499,6 @@ a.f-btn{text-align:center;text-decoration:none}
   // si le téléphone a perdu sa mémoire (autre navigateur, données effacées), elle peut sauter l'embauche
   $('#b-deja').addEventListener('click', () => { memo.embauche = true; sauver(); vestiaire(false); });
   async function conversation() {
-    $('#b-deja').hidden = maintenant().n < 2;
     montrer('s-message');
     fil.querySelectorAll('.msg').forEach((m) => m.remove());
     await wait(700);
@@ -744,12 +1510,12 @@ a.f-btn{text-align:center;text-decoration:none}
     await ecrit('Tu seras payée double.', 1300);
     await proposer(['Donc en vrai, trop bien.']);
     await wait(600);
-    await ecrit('Je t’envoie le contrat.', 1100);
+    await ecrit('Je t’attends à l’entrée du personnel.', 1200);
     await wait(500);
     const b = document.createElement('button');
-    b.type = 'button'; b.className = 'suite appear'; b.textContent = 'Lire le contrat';
+    b.type = 'button'; b.className = 'suite appear'; b.textContent = 'J’y vais';
     choix.appendChild(b);
-    b.addEventListener('click', () => { montrer('s-contrat'); }, { once: true });
+    b.addEventListener('click', () => { fnac(); }, { once: true });
   }
 
   /* ---------- la pointeuse ---------- */
@@ -779,14 +1545,65 @@ a.f-btn{text-align:center;text-decoration:none}
     await wait(1300);
   }
 
-  /* ---------- 2. le contrat ---------- */
+  /* ---------- 3. la Fnac du rêve, coupée en deux ---------- */
+  const FNAC = (() => {
+    const tete = (x, y, s, c) => '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')" fill="' + c + '"><circle cx="0" cy="-26" r="10"/><path d="M-17 4Q-16 -12 0 -14Q16 -12 17 4Z"/></g>';
+    const pinte = (x, y, r) => '<g transform="translate(' + x + ' ' + y + ') rotate(' + r + ')"><rect x="-4.6" y="-12" width="9.2" height="14" rx="1.6" fill="#f2b33d"/><rect x="-5" y="-15" width="10" height="4.4" rx="2" fill="#fff8e6"/></g>';
+    const ampoules = Array.from({ length: 12 }, (_, i) => { const x = 46 + i * 25, y = 62 + 7 * Math.sin((i / 11) * Math.PI); return '<circle cx="' + x + '" cy="' + y.toFixed(1) + '" r="3" fill="' + ['#ffd27a', '#ff9ec8', '#9fe0ff'][i % 3] + '"/>'; }).join('');
+    const rayons = Array.from({ length: 30 }, (_, i) => { const r = Math.floor(i / 10), c = i % 10; return '<rect x="' + (54 + c * 15.4 + (r % 2) * 3) + '" y="' + (250 + r * 19) + '" width="' + (5 + (i * 5) % 6) + '" height="13" rx="1" fill="' + ['#e58f8f', '#8fb4e5', '#f2cf3b', '#9bd1a5', '#c3a3e6', '#f0a86c'][i % 6] + '" opacity=".8"/>'; }).join('');
+    return '<defs><linearGradient id="fn-vitre" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe7b0"/><stop offset="1" stop-color="#ffc56e"/></linearGradient>'
+      + '<linearGradient id="fn-mag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#40538a"/><stop offset="1" stop-color="#2a3866"/></linearGradient>'
+      + '<radialGradient id="fn-halo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe3a6" stop-opacity=".9"/><stop offset="1" stop-color="#ffe3a6" stop-opacity="0"/></radialGradient></defs>'
+      + '<rect x="0" y="312" width="360" height="18" fill="#c3b8d3"/><rect x="0" y="312" width="360" height="3" fill="#ddd4e8"/>'
+      // en haut : le bar (un peu de travers : on l'a coupé)
+      + '<g transform="translate(5 -4) rotate(-.6 180 120)">'
+      + '<rect x="34" y="52" width="292" height="122" fill="#5a4166"/><rect x="28" y="44" width="304" height="11" rx="2" fill="#3e2c48"/>'
+      + '<path d="M34 60Q180 76 326 60" stroke="#2c2036" stroke-width="1.3" fill="none"/>' + ampoules
+      + [50, 145, 240].map((x) => '<rect x="' + x + '" y="96" width="70" height="66" rx="5" fill="url(#fn-vitre)"/><path d="M' + x + ' 129H' + (x + 70) + '" stroke="#c98d3c" stroke-width="1.4" opacity=".5"/>').join('')
+      + tete(72, 162, .9, '#4a3456') + tete(100, 158, .8, '#5c4168') + pinte(86, 132, -12) + pinte(114, 128, 14)
+      + '<g transform="translate(180 162) scale(.92)" fill="#4a3456"><circle cx="0" cy="-26" r="11"/><path d="M-17 4Q-16 -12 0 -14Q16 -12 17 4Z"/><path d="M-11 -32l-6 -5 7 -1 -2 -7 7 3 2 -7 4 6 6 -4 -1 8 7 1 -5 5" /></g>' + pinte(200, 126, 18)
+      + tete(262, 162, .85, '#5c4168') + tete(292, 160, .9, '#4a3456') + pinte(276, 128, -16) + pinte(278, 126, 16)
+      + '<g transform="translate(180 88)"><text text-anchor="middle" font-family="Bangers, Impact, sans-serif" font-size="27" letter-spacing="3" fill="none" stroke="#ff6fb0" stroke-width="6" opacity=".35">BAR</text>'
+      + '<text text-anchor="middle" font-family="Bangers, Impact, sans-serif" font-size="27" letter-spacing="3" fill="none" stroke="#ffd0e6" stroke-width="1.8">BAR</text></g>'
+      + '</g>'
+      // la coupure
+      + '<path d="M34 180H344" stroke="#fff" stroke-width="2.2" stroke-dasharray="7 6" stroke-linecap="round"/>'
+      + '<g transform="translate(25 180) rotate(-8)" fill="none" stroke="#2c2050" stroke-width="2"><circle cx="-4" cy="-5" r="3.6" fill="#fff"/><circle cx="-4" cy="5" r="3.6" fill="#fff"/><path d="M-1 -3L12 4M-1 3L12 -4"/></g>'
+      // en bas : la Fnac
+      + '<rect x="34" y="188" width="292" height="124" fill="#1e2944"/>'
+      + '<rect x="40" y="194" width="280" height="23" rx="3" fill="#f2cf3b"/>'
+      + '<use href="#citron" xlink:href="#citron" x="44" y="194" width="23" height="23"/>'
+      + '<text x="190" y="210.6" text-anchor="middle" font-family="Figtree, Arial, sans-serif" font-weight="900" font-size="11" letter-spacing="1.4" fill="#1e2944">DISQUES · LIVRES · JEUX</text>'
+      + '<rect x="46" y="228" width="170" height="84" rx="3" fill="url(#fn-mag)"/>' + rayons
+      + '<path d="M50 247H212M50 266H212M50 285H212" stroke="#5a6ea3" stroke-width="1.6"/>'
+      + '<path d="M70 228L52 312M110 228L92 312" stroke="#fff" stroke-width="7" opacity=".07"/>'
+      + '<rect x="46" y="228" width="170" height="84" rx="3" fill="none" stroke="#56687d" stroke-width="3"/>'
+      // l'entrée du personnel
+      + '<rect x="243" y="219" width="54" height="10" rx="2" fill="#fffdf8"/><text x="270" y="226.8" text-anchor="middle" font-family="Figtree, Arial, sans-serif" font-weight="900" font-size="6.6" letter-spacing=".8" fill="#1e2944">PERSONNEL</text>'
+      + '<ellipse class="fn-lueur" cx="270" cy="276" rx="48" ry="46" fill="url(#fn-halo)"/>'
+      + '<rect x="236" y="232" width="68" height="80" rx="2" fill="#56687d"/>'
+      + '<rect class="fn-lueur" x="240" y="236" width="60" height="76" fill="#ffe7b0"/>'
+      + '<g class="fn-porte"><rect x="240" y="236" width="60" height="76" fill="#93a6ba"/><rect x="240" y="236" width="60" height="76" fill="none" stroke="#6f8399" stroke-width="1.4"/>'
+      + '<rect x="258" y="246" width="24" height="16" rx="2" fill="#2a3866"/><path d="M262 250L268 258" stroke="#fff" stroke-width="1.6" opacity=".35"/>'
+      + '<rect x="288" y="272" width="5" height="14" rx="2.5" fill="#56687d"/></g>'
+      + '<rect x="230" y="311" width="80" height="5" rx="1" fill="#a99fbb"/>';
+  })();
+  function fnac() {
+    const bat = $('#fn-bat');
+    if (!bat.firstChild) bat.innerHTML = FNAC;
+    bat.classList.remove('ouverte');
+    $('#b-pointer-c').disabled = false;
+    montrer('s-fnac');
+  }
   $('#b-pointer-c').addEventListener('click', async () => {
     const b = $('#b-pointer-c');
     if (b.disabled) return;
     b.disabled = true;
     await pointer($('#pointeuse-c'), 1);
-    await wait(900);
+    $('#fn-bat').classList.add('ouverte');
+    buzz(12);
     memo.embauche = true; sauver();
+    await wait(1300);
     vestiaire(true);
   });
 
@@ -962,6 +1779,7 @@ a.f-btn{text-align:center;text-decoration:none}
       const secoue = () => { secr.classList.remove('tremble'); void secr.getBoundingClientRect(); secr.classList.add('tremble'); };
       f.querySelectorAll('#o-cq .opt').forEach((b) => b.addEventListener('click', async () => {
         const id = b.dataset.c;
+        memo.casquette = id; sauver();   // gardée pour plus tard (son avatar)
         f.querySelectorAll('#o-cq .opt').forEach((x) => x.classList.toggle('choisi', x === b));
         f.querySelectorAll('.cq[data-c]').forEach((u) => { u.style.opacity = u.dataset.c === id ? '1' : '0'; });
         f.querySelector('.cq-lun').style.opacity = id === 'chad' ? '1' : '0';
@@ -1272,7 +2090,7 @@ a.f-btn{text-align:center;text-decoration:none}
     html: '<div class="f-sur">Casier n°6 · dimanche 6 décembre</div>'
       + '<h2 class="f-titre" id="f-titre">Sortie du boulot</h2>'
       + '<div class="bd" id="rk-bd"><div class="bd-cap" id="rk-cap"></div>'
-      + '<div class="vies-r" id="rk-vies" hidden><div>Cagoule 1<i><b id="rk-v1"></b></i></div><div>Cagoule 2<i><b id="rk-v2"></b></i></div></div>'
+      + '<div class="vies-r" id="rk-vies" hidden><div>Momodu69<i><b id="rk-v1"></b></i></div><div>Abdelcouteau<i><b id="rk-v2"></b></i></div></div>'
       + SCENE_RACKET + '</div>'
       + '<p class="indice" id="rk-consigne" hidden>Tape sur la BD pour frapper.</p>'
       + '<button class="suite" type="button" id="rk-aide" hidden>Appeler à l’aide</button>'
@@ -1415,7 +2233,10 @@ a.f-btn{text-align:center;text-decoration:none}
   const t0 = maintenant();
   if (t0.n < 1) montrer('s-avant');
   else if (!memo.embauche) {
-    if (params.has('contrat')) montrer('s-contrat'); else conversation();
+    // pour les essais : ?fnac (l'entrée du personnel), ?message (le message), ?t=1.5 (le rêve figé à cet instant)
+    if (params.has('fnac')) fnac();
+    else if (params.has('message')) conversation();
+    else reve(params.has('t') ? Number(params.get('t')) : undefined);
   } else vestiaire(false);
   // revenir au bon jour quand l'appli revient au premier plan (minuit passé)
   document.addEventListener('visibilitychange', () => { if (!document.hidden && !$('#s-vestiaire').hidden) etatCasiers(); });
@@ -1423,6 +2244,7 @@ a.f-btn{text-align:center;text-decoration:none}
   window.__cal = {
     etat: () => ({ jour: maintenant().n, ouverts: memo.ouverts.slice(), embauche: memo.embauche, ecran: [...document.querySelectorAll('.ecran')].filter((e) => !e.hidden).map((e) => e.id)[0] }),
     vestiaire: () => vestiaire(false),
+    reve: (t) => { if (rv && !R.fini && typeof t === 'number' && isFinite(t)) placer(t); return R.T; },
   };
 })();
 </script>
