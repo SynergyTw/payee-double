@@ -371,6 +371,9 @@ a.f-btn{text-align:center;text-decoration:none}
 @keyframes k-saute{0%,94%{transform:none}95%{transform:translate(-5px,1px) skewX(-4deg)}96.5%{transform:translate(4px,-1px)}98%{transform:translate(-1px,0)}}
 .k-cassette{display:block;width:min(94%,350px);height:auto;overflow:visible;filter:drop-shadow(0 20px 22px rgba(2,6,32,.55));animation:k-flotte 5.5s ease-in-out infinite;transform:rotate(-5deg)}
 @keyframes k-flotte{0%,100%{transform:rotate(-5deg) translateY(0)}50%{transform:rotate(-3.5deg) translateY(-7px)}}
+.k-cassette{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.k-cassette.k-secoue{animation:k-secoue .5s cubic-bezier(.3,.7,.4,1)}
+@keyframes k-secoue{0%{transform:rotate(-5deg)}20%{transform:rotate(-11deg) translateY(-5px)}40%{transform:rotate(1deg)}60%{transform:rotate(-8deg)}80%{transform:rotate(-3.5deg)}100%{transform:rotate(-5deg)}}
 #s-avant h1{margin-top:38px;font:800 36px/1.05 var(--f-titre);text-shadow:0 2px 16px rgba(2,6,32,.5)}
 #s-avant p{max-width:290px;font:500 17px/1.45 var(--f-texte);color:#dbe3fb;margin-top:10px}
 .k-compte{margin-top:28px;font:400 21px/1 VT323,'Courier Prime',monospace;letter-spacing:3px;color:#fff;
@@ -650,7 +653,7 @@ a.f-btn{text-align:center;text-decoration:none}
     <div class="k-vhs" aria-hidden="true"><i class="k-lignes"></i><i class="k-bande" id="k-bande"></i><i class="k-voile"></i></div>
     <div class="r-osd" aria-hidden="true"><span id="k-osd-g"><svg class="k-clignote" viewBox="0 0 22 16"><path d="M4 1h5v14H4zM13 1h5v14h-5z"/></svg>PAUSE</span><span>0:08:47</span></div>
     <div class="k-centre">
-      <svg class="k-cassette" viewBox="0 0 310 172" role="img" aria-label="Une cassette vidéo, étiquetée à la main : « Payée double », rêve du 26/11">
+      <svg class="k-cassette" viewBox="0 0 310 172" role="img" aria-label="Une cassette vidéo, étiquetée à la main : « Payée double », le rêve de Clemy">
         <defs>
           <linearGradient id="k-corps" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a43"/><stop offset=".5" stop-color="#232329"/><stop offset="1" stop-color="#16161a"/></linearGradient>
           <linearGradient id="k-luisant" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".15"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/></linearGradient>
@@ -678,7 +681,7 @@ a.f-btn{text-align:center;text-decoration:none}
           <rect x="42" y="24" width="226" height="2.2" fill="#2f4fa8"/>
           <path d="M52 57.5H258M52 73.5H258" stroke="#cfc6b1" stroke-width=".9"/>
           <text x="54" y="54" font-family="Caveat,cursive" font-weight="700" font-size="30" fill="#1e2944">Payée double</text>
-          <text x="56" y="71" font-family="Caveat,cursive" font-weight="600" font-size="15.5" fill="#3b4566">rêve du 26/11 · Clemy</text>
+          <text x="56" y="71" font-family="Caveat,cursive" font-weight="600" font-size="15.5" fill="#3b4566">le rêve de Clemy</text>
           <use href="#citron" xlink:href="#citron" x="222" y="27" width="34" height="34" transform="rotate(16 239 44)"/>
         </g>
         <!-- la fenêtre : toute la bande est enroulée à droite, la cassette est à la fin -->
@@ -725,7 +728,7 @@ a.f-btn{text-align:center;text-decoration:none}
       <button class="deja" id="b-deja" type="button" hidden>Déjà embauchée ? Aller aux casiers</button>
     </div>
     <div class="r-fin" id="r-fin" hidden>
-      <span class="jourfil">26 novembre · le début de ton rêve</span>
+      <span class="jourfil">Le début de ton rêve</span>
       <div class="r-tape"><svg class="av" viewBox="0 0 100 100" aria-hidden="true"><use href="#av-enzo" xlink:href="#av-enzo"/></svg><div class="msg lui tape"><i></i><i></i><i></i></div></div>
       <p>On le remet dans l’ordre.<b>Une case par jour, jusqu’à la fin, le 24.</b></p>
       <button class="r-play" id="r-play" type="button"><i><svg viewBox="0 0 18 20" aria-hidden="true"><path d="M1 1l16 9-16 9z"/></svg></i>LECTURE</button>
@@ -740,7 +743,7 @@ a.f-btn{text-align:center;text-decoration:none}
       <div><b>Le secrétaire</b><span>en ligne, dans ton rêve</span></div>
     </header>
     <div class="fil" id="fil" aria-live="polite">
-      <div class="jourfil">26 novembre · dans ton rêve</div>
+      <div class="jourfil">Dans ton rêve</div>
     </div>
     <div class="choix" id="choix"></div>
   </section>
@@ -820,6 +823,155 @@ a.f-btn{text-align:center;text-decoration:none}
   const buzz = (p) => { try { if (geste && navigator.vibrate) navigator.vibrate(p); } catch (e) {} };
   let geste = false;
   document.addEventListener('pointerdown', () => { geste = true; }, true);
+
+  /* ---------- le son : fabriqué dans la page, sans aucun fichier ---------- */
+  // Rien ne sonne avant son premier toucher (règle des téléphones) ; sur iPhone, le bouton silencieux coupe tout.
+  // Chaque son se dessine dans un contexte audio donné : le vrai, ou un contexte hors ligne pour les essais
+  // (__cal.sons() mesure chaque son, __cal.sonsWav() les met bout à bout dans un fichier à écouter).
+  function bruitDe(a) {
+    if (a.__bruit) return a.__bruit;
+    const n = Math.floor(a.sampleRate), b = a.createBuffer(1, n, a.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+    a.__bruit = b;
+    return b;
+  }
+  // une enveloppe : monte en « at » secondes jusqu'à « v », puis s'éteint en « d » secondes
+  function env(g, t, v, at, d) { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + at); g.gain.exponentialRampToValueAtTime(0.0001, t + at + d); }
+  function ton(a, o, t, f, d, type, v, f2, at) {
+    const s = a.createOscillator(), g = a.createGain(), m = at || 0.006;
+    s.type = type; s.frequency.setValueAtTime(f, t);
+    if (f2) s.frequency.exponentialRampToValueAtTime(f2, t + m + d);
+    env(g, t, v, m, d);
+    s.connect(g); g.connect(o); s.start(t); s.stop(t + m + d + 0.05);
+  }
+  function souffle(a, o, t, d, type, f, q, v, f2, at) {
+    const s = a.createBufferSource(), fi = a.createBiquadFilter(), g = a.createGain(), m = at || 0.004;
+    s.buffer = bruitDe(a); s.loop = true;
+    fi.type = type; fi.Q.value = q; fi.frequency.setValueAtTime(f, t);
+    if (f2) fi.frequency.exponentialRampToValueAtTime(f2, t + m + d);
+    env(g, t, v, m, d);
+    s.connect(fi); fi.connect(g); g.connect(o);
+    s.start(t, Math.random() * 0.5); s.stop(t + m + d + 0.05);
+  }
+  const SONS = {
+    // le magnétoscope : une touche qu'on enfonce
+    clac(a, o, t) { souffle(a, o, t, 0.03, 'highpass', 2600, 0.8, 0.28); ton(a, o, t, 150, 0.08, 'sine', 0.32, 55); souffle(a, o, t + 0.05, 0.02, 'bandpass', 1800, 1.5, 0.12); },
+    // la neige, entre deux scènes du rêve
+    neige(a, o, t) { souffle(a, o, t, 0.16, 'bandpass', 2600, 0.6, 0.16, 1500, 0.01); },
+    // la bande arrivée au début : le moteur ralentit, clonk
+    stop(a, o, t) { ton(a, o, t, 220, 0.18, 'sawtooth', 0.05, 60); souffle(a, o, t + 0.12, 0.03, 'highpass', 2200, 0.8, 0.25); ton(a, o, t + 0.12, 120, 0.14, 'sine', 0.38, 45); },
+    // ▶ lecture : la touche, puis les têtes qui se mettent à tourner
+    lecture(a, o, t) { SONS.clac(a, o, t); ton(a, o, t + 0.06, 180, 0.5, 'triangle', 0.05, 420, 0.15); souffle(a, o, t + 0.06, 0.5, 'bandpass', 900, 1.2, 0.03, 1800, 0.15); },
+    // un message du secrétaire qui arrive
+    bulle(a, o, t) { ton(a, o, t, 620, 0.09, 'sine', 0.16, 1040); ton(a, o, t + 0.05, 1560, 0.12, 'sine', 0.05); },
+    // sa réponse qui part
+    envoi(a, o, t) { ton(a, o, t, 980, 0.1, 'sine', 0.12, 520); souffle(a, o, t, 0.08, 'bandpass', 3200, 1, 0.03, 1600); },
+    // la pointeuse : ka-tchonk, le ticket qui s'imprime, la petite cloche
+    pointe(a, o, t) {
+      ton(a, o, t, 140, 0.1, 'sine', 0.36, 60); souffle(a, o, t, 0.04, 'highpass', 2400, 0.8, 0.26);
+      const s = a.createBufferSource(), fi = a.createBiquadFilter(), am = a.createGain(), g = a.createGain(), lfo = a.createOscillator(), lg = a.createGain();
+      s.buffer = bruitDe(a); s.loop = true; fi.type = 'bandpass'; fi.frequency.value = 2900; fi.Q.value = 1.4;
+      lfo.type = 'square'; lfo.frequency.value = 38; lg.gain.value = 0.5; am.gain.value = 0.5;
+      lfo.connect(lg); lg.connect(am.gain);
+      env(g, t + 0.14, 0.12, 0.02, 0.42);
+      s.connect(fi); fi.connect(am); am.connect(g); g.connect(o);
+      s.start(t + 0.14); lfo.start(t + 0.14); s.stop(t + 0.7); lfo.stop(t + 0.7);
+      ton(a, o, t + 0.62, 2093, 0.7, 'sine', 0.07); ton(a, o, t + 0.62, 3136, 0.45, 'sine', 0.025);
+    },
+    // la porte du personnel s'ouvre : un souffle, et le carillon du magasin
+    porte(a, o, t) { souffle(a, o, t, 0.6, 'bandpass', 380, 0.9, 0.08, 1500, 0.15); ton(a, o, t + 0.25, 1318.5, 0.9, 'sine', 0.1); ton(a, o, t + 0.55, 1046.5, 1.1, 'sine', 0.1); },
+    // la porte d'un casier : le loquet, puis le métal qui sonne
+    casier(a, o, t) {
+      souffle(a, o, t, 0.015, 'highpass', 3000, 0.8, 0.2);
+      ton(a, o, t + 0.03, 95, 0.12, 'sine', 0.3, 60);
+      [[420, 0.55, 0.07], [1130, 0.35, 0.045], [1910, 0.24, 0.03], [2950, 0.15, 0.02]].forEach((p) => ton(a, o, t + 0.03, p[0], p[1], 'sine', p[2], 0, 0.002));
+    },
+    // un casier fermé qu'elle secoue
+    secoue(a, o, t) { [0, 0.09, 0.17].forEach((d, i) => { ton(a, o, t + d, 110 - i * 8, 0.07, 'sine', 0.22, 70); souffle(a, o, t + d, 0.03, 'bandpass', 1600, 2, 0.08); ton(a, o, t + d, 760, 0.12, 'sine', 0.02); }); },
+    // ce qu'il y a dedans : quelques étincelles
+    tada(a, o, t) { [1046.5, 1318.5, 1568, 2093].forEach((f, i) => { ton(a, o, t + i * 0.075, f, 0.35, 'triangle', 0.085); ton(a, o, t + i * 0.075, f * 2, 0.2, 'sine', 0.02); }); },
+    // la feuille qui monte
+    feuille(a, o, t) { souffle(a, o, t, 0.22, 'bandpass', 2600, 0.7, 0.13, 900, 0.05); },
+    // le tuteur : son jouet qui couine
+    pouet(a, o, t) {
+      const s = a.createOscillator(), g = a.createGain(), lfo = a.createOscillator(), lg = a.createGain();
+      s.type = 'triangle';
+      s.frequency.setValueAtTime(900, t); s.frequency.exponentialRampToValueAtTime(1500, t + 0.06); s.frequency.exponentialRampToValueAtTime(1050, t + 0.2);
+      lfo.frequency.value = 30; lg.gain.value = 40; lfo.connect(lg); lg.connect(s.frequency);
+      env(g, t, 0.16, 0.01, 0.2);
+      s.connect(g); g.connect(o); s.start(t); lfo.start(t); s.stop(t + 0.26); lfo.stop(t + 0.26);
+    },
+  };
+  // la bande qu'on rembobine : un souffle, le moteur, et les petites voix aiguës d'une cassette qui défile
+  function creerBande(a, o) {
+    const b = {};
+    b.s = a.createBufferSource(); b.s.buffer = bruitDe(a); b.s.loop = true;
+    b.bp = a.createBiquadFilter(); b.bp.type = 'bandpass'; b.bp.Q.value = 0.9; b.bp.frequency.value = 1200;
+    b.gN = a.createGain(); b.gN.gain.value = 0;
+    b.mo = a.createOscillator(); b.mo.type = 'sawtooth'; b.mo.frequency.value = 90;
+    b.lp = a.createBiquadFilter(); b.lp.type = 'lowpass'; b.lp.frequency.value = 700;
+    b.gM = a.createGain(); b.gM.gain.value = 0;
+    b.vx = a.createOscillator(); b.vx.type = 'square'; b.vx.frequency.value = 1100;
+    b.bv = a.createBiquadFilter(); b.bv.type = 'bandpass'; b.bv.Q.value = 5; b.bv.frequency.value = 1400;
+    b.gV = a.createGain(); b.gV.gain.value = 0;
+    b.s.connect(b.bp); b.bp.connect(b.gN); b.gN.connect(o);
+    b.mo.connect(b.lp); b.lp.connect(b.gM); b.gM.connect(o);
+    b.vx.connect(b.bv); b.bv.connect(b.gV); b.gV.connect(o);
+    b.s.start(); b.mo.start(); b.vx.start();
+    b.v = 0; b.tic = 0;
+    return b;
+  }
+  function reglerBande(b, v, t) {
+    b.bp.frequency.setTargetAtTime(600 + 2400 * v, t, 0.04);
+    b.gN.gain.setTargetAtTime(0.085 * v, t, 0.05);
+    b.mo.frequency.setTargetAtTime(55 + 170 * v, t, 0.06);
+    b.gM.gain.setTargetAtTime(0.045 * v, t, 0.06);
+    b.gV.gain.setTargetAtTime(0.06 * v, t, 0.05);
+  }
+  function sauteVoix(b, t) { const f = 650 + Math.random() * 1200; b.vx.frequency.setTargetAtTime(f, t, 0.008); b.bv.frequency.setTargetAtTime(f * 1.3, t, 0.01); }
+  const SON = { ac: null, sortie: null, bande: null };
+  function sonPret() {
+    if (SON.ac) { if (SON.ac.state === 'suspended') { try { SON.ac.resume(); } catch (e) {} } return; }
+    try {
+      const A = window.AudioContext || window.webkitAudioContext;
+      if (!A) return;
+      const a = new A();
+      const c = a.createDynamicsCompressor();
+      c.threshold.value = -10; c.knee.value = 6; c.ratio.value = 4; c.attack.value = 0.003; c.release.value = 0.15;
+      const m = a.createGain(); m.gain.value = 0.9;
+      m.connect(c); c.connect(a.destination);
+      SON.ac = a; SON.sortie = m;
+      // un silence d'un échantillon : débloque le son sur les vieux iPhone
+      const s = a.createBufferSource(); s.buffer = a.createBuffer(1, 1, 22050); s.connect(a.destination); s.start(0);
+      if (a.state === 'suspended') a.resume();
+    } catch (e) { SON.ac = null; }
+  }
+  ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'].forEach((ev) => document.addEventListener(ev, sonPret, true));
+  function joue(nom, retard) {
+    const a = SON.ac;
+    if (!a || a.state !== 'running') return;
+    try { SONS[nom](a, SON.sortie, a.currentTime + 0.01 + (retard || 0)); } catch (e) {}
+  }
+  function bandeSon(v) {
+    const a = SON.ac;
+    if (!a || a.state !== 'running') return;
+    try {
+      if (!SON.bande) { if (v <= 0) return; SON.bande = creerBande(a, SON.sortie); }
+      const b = SON.bande;
+      reglerBande(b, v, a.currentTime);
+      b.v = v;
+      if (v > 0 && !b.tic) {
+        const saute = () => { if (SON.bande !== b || b.v <= 0) { b.tic = 0; return; } sauteVoix(b, a.currentTime); b.tic = setTimeout(saute, 45 + Math.random() * 40); };
+        b.tic = setTimeout(saute, 10);
+      }
+    } catch (e) {}
+  }
+  function bandeArret() {
+    const b = SON.bande;
+    if (!b) return;
+    SON.bande = null; clearTimeout(b.tic);
+    try { const t = SON.ac.currentTime; [b.gN, b.gM, b.gV].forEach((g) => g.gain.setTargetAtTime(0, t, 0.03)); [b.s, b.mo, b.vx].forEach((n) => n.stop(t + 0.3)); } catch (e) {}
+  }
 
   /* ---------- l'heure de Paris ---------- */
   function maintenant() {
@@ -1443,6 +1595,7 @@ a.f-btn{text-align:center;text-decoration:none}
     if (reduce) return;
     sR.classList.remove('coupe'); void sR.offsetWidth; sR.classList.add('coupe');
     buzz(8);
+    joue('neige');
   }
   function placer(t) {
     const avant = R.T;
@@ -1453,11 +1606,16 @@ a.f-btn{text-align:center;text-decoration:none}
     $('#r-osd-d').textContent = '0:' + deux(Math.floor(s / 60)) + ':' + deux(s % 60);
     if (scene(avant) !== scene(R.T)) coupe();
     if (Math.abs(R.T - avant) > 1e-4) {
+      if (osdEtat === 'pause') joue('clac');            // la touche du magnétoscope
       osd(R.T < avant ? 'rew' : 'av');
       bande(true);
       if (!reduce) sR.classList.add('bouge');
+      // le son de la bande : plus elle défile vite, plus ça siffle
+      const ici = performance.now(), dt = Math.max(8, ici - (R.sonT || 0));
+      R.sonT = ici;
+      bandeSon(0.35 + 0.65 * Math.min(1, Math.abs(R.T - avant) / dt * 1000 / 1.5));
       clearTimeout(R.repos);
-      R.repos = setTimeout(() => { sR.classList.remove('bouge'); bande(false); if (!R.fini) osd('pause'); }, 240);
+      R.repos = setTimeout(() => { sR.classList.remove('bouge'); bande(false); bandeSon(0); if (!R.fini) osd('pause'); }, 240);
     }
     if (R.T <= 0.002 && !R.fini) finRembobinage();
   }
@@ -1513,6 +1671,7 @@ a.f-btn{text-align:center;text-decoration:none}
     clearTimeout(R.repos); sR.classList.remove('bouge'); bande(false);
     osd('stop'); $('#r-osd-d').textContent = '0:00:00';
     buzz([20, 50, 20]);
+    bandeSon(0); joue('stop');
     coupe();
     setTimeout(() => {
       rv.montrerDebut();
@@ -1525,6 +1684,7 @@ a.f-btn{text-align:center;text-decoration:none}
     if (b.disabled) return;
     b.disabled = true;
     osd('lect'); buzz(10);
+    bandeArret(); joue('lecture');
     sR.classList.add('lecture');
     $('#r-fin').style.transition = 'opacity .5s'; $('#r-fin').style.opacity = '0';
     await wait(900);
@@ -1563,6 +1723,7 @@ a.f-btn{text-align:center;text-decoration:none}
     t.remove();
     ajouter('lui', texte);
     buzz(8);
+    joue('bulle');
   }
   function proposer(options) {
     return new Promise((res) => {
@@ -1571,7 +1732,7 @@ a.f-btn{text-align:center;text-decoration:none}
         const p = document.createElement('button');
         p.type = 'button'; p.className = 'puce'; p.textContent = o;
         p.style.animationDelay = (i * 0.08) + 's';
-        p.addEventListener('click', () => { choix.innerHTML = ''; ajouter('elle', o); res(o); }, { once: true });
+        p.addEventListener('click', () => { choix.innerHTML = ''; ajouter('elle', o); joue('envoi'); res(o); }, { once: true });
         choix.appendChild(p);
       });
     });
@@ -1595,7 +1756,7 @@ a.f-btn{text-align:center;text-decoration:none}
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'suite appear'; b.textContent = 'J’y vais';
     choix.appendChild(b);
-    b.addEventListener('click', () => { fnac(); }, { once: true });
+    b.addEventListener('click', () => { joue('feuille'); fnac(); }, { once: true });
   }
 
   /* ---------- la pointeuse ---------- */
@@ -1620,6 +1781,7 @@ a.f-btn{text-align:center;text-decoration:none}
     tk.innerHTML = 'CLÉMENCE<br>ENTRÉE ' + date + '<br>' + deux(t.h) + ':' + deux(t.m) + '<u>' + remarqueHeure(t) + '</u>';
     tk.classList.remove('sort', 'arrache'); void tk.offsetWidth; tk.classList.add('sort');
     buzz([15, 40, 15]);
+    joue('pointe');
     clearTimeout(tk.__t);
     if (el.id === 'pointeuse-v') tk.__t = setTimeout(() => { tk.classList.remove('sort'); tk.classList.add('arrache'); }, 4200);
     await wait(1300);
@@ -1682,6 +1844,7 @@ a.f-btn{text-align:center;text-decoration:none}
     await pointer($('#pointeuse-c'), 1);
     $('#fn-bat').classList.add('ouverte');
     buzz(12);
+    joue('porte');
     memo.embauche = true; sauver();
     await wait(1300);
     vestiaire(true);
@@ -1692,7 +1855,7 @@ a.f-btn{text-align:center;text-decoration:none}
   const REFUS = [
     (d) => 'Pas avant le ' + d + ' décembre. Pas d’heures sup.',
     (d) => 'Fermé jusqu’au ' + d + '. Le tuteur a la clé. Il l’a mangée.',
-    () => '« Mais j’aime attendre les bonnes choses. » Toi, le 27 octobre.',
+    (d) => 'Le ' + d + '. Les bonnes choses se font attendre.',
     (d) => 'Le ' + d + '. Le secrétaire dit non. Gérard aussi.',
   ];
   let nbRefus = 0;
@@ -1740,6 +1903,7 @@ a.f-btn{text-align:center;text-decoration:none}
     if (n > t.n) {
       b.classList.remove('secoue'); void b.offsetWidth; b.classList.add('secoue');
       buzz(20);
+      joue('secoue');
       bulle(REFUS[nbRefus++ % REFUS.length](n));
       return;
     }
@@ -1747,6 +1911,7 @@ a.f-btn{text-align:center;text-decoration:none}
     // un casier dont le contenu n'est pas encore en ligne : il reste fermé (et non marqué ouvert) jusqu'à la mise à jour
     if (!CASES[n]) {
       b.classList.remove('secoue'); void b.offsetWidth; b.classList.add('secoue');
+      joue('secoue');
       bulle('Ce casier se prépare. Le secrétaire arrive, reviens un peu plus tard.');
       return;
     }
@@ -1758,6 +1923,7 @@ a.f-btn{text-align:center;text-decoration:none}
     b.classList.remove('jour', 'dispo');
     b.classList.add('ouvert');
     buzz(12);
+    joue('casier'); joue('tada', 0.3);
     await wait(900);
     ouvrirFeuille(n);
     etatCasiers();
@@ -1774,6 +1940,7 @@ a.f-btn{text-align:center;text-decoration:none}
         if (!ouvert(1)) { memo.ouverts.push(1); sauver(); }
         b.querySelector('.contenu').innerHTML = CASES[1].icone;
         b.classList.remove('jour'); b.classList.add('ouvert');
+        joue('casier'); joue('tada', 0.3);
         await wait(1000);
         ouvrirFeuille(1);
         etatCasiers();
@@ -1792,6 +1959,7 @@ a.f-btn{text-align:center;text-decoration:none}
     if (!c) { bulle('Ce casier est encore vide. Le secrétaire arrive.'); return; }
     $('#f-contenu').innerHTML = c.html;
     feuille.hidden = false;
+    joue('feuille');
     document.body.style.overflow = 'hidden';
     if (c.apres) c.apres($('#f-contenu'));
     const f = $('#f-contenu .f-btn');
@@ -1811,6 +1979,7 @@ a.f-btn{text-align:center;text-decoration:none}
     const t = $('#tuteur');
     t.style.transform = 'translateY(-10px) rotate(-4deg)';
     setTimeout(() => { t.style.transform = ''; }, 260);
+    joue('pouet');
     bulle(TUTEUR[nbTuteur++ % TUTEUR.length]);
   });
 
@@ -1820,9 +1989,8 @@ a.f-btn{text-align:center;text-decoration:none}
     icone: '<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#ch-jp" xlink:href="#ch-jp"/></svg>',
     html: '<div class="f-sur">Casier n°1 · 1<sup>er</sup> décembre</div>'
       + '<div class="f-dessin">' + dessin('ch-jp', 150, 150, 'saute') + '</div>'
-      + '<p class="f-dit cite">« T’es trop fort si tu me ramènes un chien. »<span class="qui">Toi, le 2 novembre</span></p>'
       + '<h2 class="f-titre" id="f-titre">Voilà.</h2>'
-      + '<p class="f-dit">C’est ton tuteur. Il sait ce qu’il fait.</p>'
+      + '<p class="f-dit">C’est ton tuteur. Un berger américain. Il sait ce qu’il fait.</p>'
       + '<div class="f-dessin" style="margin-top:16px">' + dessin('tshirt', 132, 110, 'saute') + '</div>'
       + '<p class="f-dit">Et ton t-shirt. Mets-le, on commence demain.</p>'
       + '<button class="f-btn" type="button">Au boulot</button>',
@@ -1889,11 +2057,11 @@ a.f-btn{text-align:center;text-decoration:none}
     },
   };
 
-  /* casier n°3 : la salle de pause est un frigo (elle, le 14 novembre) */
+  /* casier n°3 : la salle de pause est un frigo */
   const CHAUD = [
     { id: 'boule', svg: 'o-boule', nom: 'LA BOULE', plus: 3, dit: 'LA BOULE. Validée par le comité.' },
-    { id: 'poches', svg: 'o-poches', nom: 'Les poches en moumoute', plus: 2, dit: 'Les poches en moumoute. Trouvées, comme demandé.', qui: '« TROUVE MOI ÇA », toi, le 14 novembre' },
-    { id: 'plaid', svg: 'o-plaid', nom: 'Le plaid à carreaux', plus: 2, dit: 'Le plaid à carreaux, « comme les trucs de vieux ». Celui avec lequel tu veux qu’on t’enterre.' },
+    { id: 'poches', svg: 'o-poches', nom: 'Les poches en moumoute', plus: 2, dit: 'Les poches en moumoute. Trouvées, comme demandé.' },
+    { id: 'plaid', svg: 'o-plaid', nom: 'Le plaid à carreaux', plus: 2, dit: 'Le plaid à carreaux, comme chez les vieux. Le meilleur.' },
     { id: 'choco', svg: 'o-choco', nom: 'Un chocolat chaud', plus: 2, dit: 'Au lait d’avoine. Sans lactose, pour vous deux.' },
   ];
   const degre = (t) => t + ' °C';
@@ -1902,7 +2070,6 @@ a.f-btn{text-align:center;text-decoration:none}
     icone: '<svg viewBox="0 0 100 90" aria-hidden="true"><use href="#o-choco" xlink:href="#o-choco"/></svg>',
     html: '<div class="f-sur">Casier n°3 · jeudi 3 décembre</div>'
       + '<h2 class="f-titre" id="f-titre">La salle de pause<br>est un frigo</h2>'
-      + '<p class="f-dit cite">« Ma salle de pause c’est un frigo. »<span class="qui">Toi, le 14 novembre</span></p>'
       + '<div class="scene frigo"><div class="thermo-bloc"><div class="degres" id="degres">' + degre(11) + '</div>'
       + '<svg class="thermo" viewBox="0 0 62 190" aria-hidden="true">'
       + '<rect x="21" y="6" width="20" height="152" rx="10" fill="#fff" stroke="#c9c2b3" stroke-width="2"/>'
@@ -1996,8 +2163,8 @@ a.f-btn{text-align:center;text-decoration:none}
           com.textContent = 'Carte vendue. Le roi des intérimaires a une concurrente.';
           await wait(1100);
           const cite = document.createElement('p');
-          cite.className = 'com cite appear';
-          cite.innerHTML = '« Tu te sers du chien. C’est moche. »<span class="qui">Toi, le 2 novembre</span>';
+          cite.className = 'com appear';
+          cite.textContent = 'Tu te sers du chien. C’est moche.';
           com.parentNode.insertBefore(cite, com.nextSibling);
           const fb = f.querySelector('.f-btn'); fb.hidden = false; fb.classList.add('appear');
           cite.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
@@ -2014,15 +2181,14 @@ a.f-btn{text-align:center;text-decoration:none}
     html: '<div class="f-sur">Casier n°5 · samedi 5 décembre</div>'
       + '<h2 class="f-titre" id="f-titre">Samedi, on bosse</h2>'
       + '<p class="f-dit">Le secrétaire n’a pas de voiture. Sa maman l’a prise.</p>'
-      + '<p class="f-dit cite">« Mais moi j’ai une voiture monsieur. Indépendante. »<span class="qui">Toi, le 27 octobre</span></p>'
       + '<div class="f-dessin"><svg class="saute" width="250" height="180" viewBox="0 0 180 130" aria-hidden="true"><use href="#mimine-face" xlink:href="#mimine-face"/></svg></div>'
       + '<p class="f-dit">Mimine est prête. Elle a toujours eu un petit côté chat.</p>'
       + '<p class="f-dit">Va chercher le secrétaire à Neyron. Il attend à l’arrêt de bus.</p>'
       + '<a class="f-btn" href="mimine.html">Prendre Mimine</a>',
   };
 
-  /* casier n°6 : le racket. « Ah oui t'es un mec qui se fait vraiment racketter quoi » (elle, le 30 octobre) :
-     cette fois, c'est lui le super-héros. Une BD qu'elle joue : elle appelle à l'aide, puis tape pour frapper. */
+  /* casier n°6 : le racket. Cette fois, c'est lui le super-héros (et il finit quand même racketté).
+     Une BD qu'elle joue : elle appelle à l'aide, puis tape pour frapper. */
   const TETE_CLEM = '<g transform="translate(-137 5)">'
     + '<ellipse cx="137" cy="113" rx="19.5" ry="22.5" fill="#f3d0b2"/>'
     + '<path d="M118 118Q121 132 137 135.5Q153 132 156 118Q152 128 137 130Q122 128 118 118Z" fill="#e9bf9c" opacity=".6"/>'
@@ -2175,7 +2341,7 @@ a.f-btn{text-align:center;text-decoration:none}
       + '<p class="indice" id="rk-consigne" hidden>Tape sur la BD pour frapper.</p>'
       + '<button class="suite" type="button" id="rk-aide" hidden>Appeler à l’aide</button>'
       + '<div class="bd-fin" id="rk-fin" hidden>'
-      + '<p class="com cite">« Ah oui t’es un mec qui se fait vraiment racketter quoi. »<span class="qui">Toi, le 30 octobre</span></p>'
+      + '<p class="com cite">« Ah oui t’es un mec qui se fait vraiment racketter quoi. »</p>'
       + '<button class="f-btn" type="button">Au boulot</button></div>',
     apres(f) {
       const bd = f.querySelector('#rk-bd'), svg = bd.querySelector('svg'), cap = f.querySelector('#rk-cap');
@@ -2338,8 +2504,19 @@ a.f-btn{text-align:center;text-decoration:none}
     }
     tic();
     $('#k-play').addEventListener('click', () => {
-      if (params.has('reste')) location.search = '?jour=1&neuf';   // l'essai enchaîne sur le 1er
-      else location.reload();
+      joue('lecture');
+      setTimeout(() => {
+        if (params.has('reste')) location.search = '?jour=1&neuf';   // l'essai enchaîne sur le 1er
+        else location.reload();
+      }, 450);
+    });
+    // avant minuit, la cassette se laisse secouer
+    $('.k-cassette').addEventListener('click', () => {
+      joue('clac');
+      const k = $('.k-cassette');
+      k.classList.remove('k-secoue'); void k.getBoundingClientRect(); k.classList.add('k-secoue');
+      setTimeout(() => k.classList.remove('k-secoue'), 520);
+      if ($('#k-play').hidden) bulle('Pas avant minuit. Le secrétaire surveille.');
     });
   }
 
@@ -2360,6 +2537,51 @@ a.f-btn{text-align:center;text-decoration:none}
     etat: () => ({ jour: maintenant().n, ouverts: memo.ouverts.slice(), embauche: memo.embauche, ecran: [...document.querySelectorAll('.ecran')].filter((e) => !e.hidden).map((e) => e.id)[0] }),
     vestiaire: () => vestiaire(false),
     reve: (t) => { if (rv && !R.fini && typeof t === 'number' && isFinite(t)) placer(t); return R.T; },
+    son: () => (SON.ac ? SON.ac.state : 'aucun'),
+    // les essais du son, hors ligne : chaque son mesuré (pic et niveau moyen, de 0 à 1)…
+    sons: async () => {
+      const r = {};
+      for (const nom of Object.keys(SONS)) {
+        const a = new OfflineAudioContext(1, 44100 * 2, 44100);
+        SONS[nom](a, a.destination, 0.02);
+        const d = (await a.startRendering()).getChannelData(0);
+        let pic = 0, s = 0;
+        for (let i = 0; i < d.length; i++) { const x = Math.abs(d[i]); if (x > pic) pic = x; s += d[i] * d[i]; }
+        r[nom] = { pic: +pic.toFixed(3), rms: +Math.sqrt(s / d.length).toFixed(4) };
+      }
+      return r;
+    },
+    // … et tous bout à bout, comme dans la page (le même réglage du volume), dans un fichier WAV à écouter
+    sonsWav: async (liste) => {
+      const L = liste || [['bande', 0.3], ['stop', 4.0], ['lecture', 5.0], ['bulle', 6.4], ['envoi', 7.4], ['bulle', 8.2], ['feuille', 9.2], ['pointe', 10.0],
+        ['porte', 11.4], ['casier', 13.2], ['tada', 13.5], ['feuille', 14.4], ['secoue', 15.4], ['pouet', 16.4], ['clac', 17.4]];
+      const fin = Math.max(...L.map((x) => x[1])) + 1.6;
+      const a = new OfflineAudioContext(1, Math.ceil(44100 * fin), 44100);
+      const c = a.createDynamicsCompressor();
+      c.threshold.value = -10; c.knee.value = 6; c.ratio.value = 4; c.attack.value = 0.003; c.release.value = 0.15;
+      const m = a.createGain(); m.gain.value = 0.9; m.connect(c); c.connect(a.destination);
+      for (const [nom, t] of L) {
+        if (nom !== 'bande') { SONS[nom](a, m, t); continue; }
+        // la bande : elle démarre, accélère, ralentit, repart, et s'arrête (avec la neige entre deux scènes)
+        const b = creerBande(a, m);
+        SONS.clac(a, m, t);
+        [[0, 0.4], [0.4, 0.75], [0.9, 1], [1.8, 0.55], [2.4, 1], [3.3, 0]].forEach(([d, v]) => reglerBande(b, v, t + d));
+        for (let x = 0; x < 3.3; x += 0.055) sauteVoix(b, t + x);
+        SONS.neige(a, m, t + 1.5);
+        [b.s, b.mo, b.vx].forEach((n) => n.stop(t + 3.6));
+      }
+      const buf = await a.startRendering();
+      const d = buf.getChannelData(0), n = d.length, ab = new ArrayBuffer(44 + n * 2), v = new DataView(ab);
+      const w = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+      w(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); w(8, 'WAVE'); w(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+      v.setUint32(24, 44100, true); v.setUint32(28, 88200, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, n * 2, true);
+      let pic = 0;
+      for (let i = 0; i < n; i++) { const x = Math.max(-1, Math.min(1, d[i])); pic = Math.max(pic, Math.abs(x)); v.setInt16(44 + i * 2, x < 0 ? x * 0x8000 : x * 0x7fff, true); }
+      const u = new Uint8Array(ab);
+      let s = '';
+      for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000));
+      return { pic: +pic.toFixed(3), duree: +fin.toFixed(1), wav: btoa(s) };
+    },
   };
 })();
 </script>
