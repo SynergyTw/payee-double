@@ -355,10 +355,36 @@ a.f-btn{text-align:center;text-decoration:none}
 .bd-case b{display:block;padding:3px 6px 4px;font:400 13px/1 Bangers,Impact,sans-serif;letter-spacing:1px;color:#111;text-align:center}
 @keyframes bd-case{from{opacity:0;transform:rotate(-8deg) scale(.5)}to{opacity:1;transform:rotate(2deg) scale(1)}}
 
-/* ---------- avant le 1er décembre ---------- */
-#s-avant{display:flex;align-items:center;justify-content:center;padding:30px 22px;background:radial-gradient(120% 70% at 50% 0%,#2b3a5f 0%,var(--ink) 60%);color:#fff;text-align:center}
-#s-avant h1{font:800 34px/1.05 var(--f-titre)}
-#s-avant p{font:500 16px/1.45 var(--f-texte);color:#c9d0e2;margin-top:12px}
+/* ---------- avant le 1er décembre : la cassette de son rêve, en pause jusqu'à minuit ---------- */
+#s-avant{display:flex;align-items:center;justify-content:center;overflow:hidden;
+  padding:calc(env(safe-area-inset-top,0px) + 56px) 22px calc(env(safe-area-inset-bottom,0px) + 30px);
+  background:radial-gradient(115% 80% at 50% 40%,#3155cc 0%,#1f3a9e 40%,#12226a 75%,#0b1440 100%);color:#fff;text-align:center}
+.k-vhs{position:absolute;z-index:2;top:0;left:0;right:0;bottom:0;pointer-events:none;overflow:hidden}
+.k-lignes{position:absolute;top:0;left:0;right:0;bottom:0;background:repeating-linear-gradient(to bottom,rgba(4,10,48,.24) 0,rgba(4,10,48,.24) 1px,transparent 1px,transparent 3px)}
+.k-bande{position:absolute;left:0;right:0;top:-8%;height:5%;opacity:0;mix-blend-mode:screen;background-repeat:repeat;will-change:transform;animation:k-bande 7s linear 1.6s infinite}
+@keyframes k-bande{0%{transform:translateY(0);opacity:0}3%{opacity:.42}36%{transform:translateY(2240%);opacity:.3}37%,100%{transform:translateY(2240%);opacity:0}}
+.k-voile{position:absolute;top:0;left:0;right:0;bottom:0;background:radial-gradient(125% 92% at 50% 45%,rgba(0,0,0,0) 56%,rgba(2,6,32,.6) 100%)}
+#s-avant .r-osd{z-index:3}
+.k-clignote{animation:k-clignote 1.4s steps(1,end) infinite}
+@keyframes k-clignote{55%{opacity:.2}}
+.k-centre{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;width:100%;max-width:400px;animation:k-saute 6.5s steps(1,end) 2.4s infinite}
+@keyframes k-saute{0%,94%{transform:none}95%{transform:translate(-5px,1px) skewX(-4deg)}96.5%{transform:translate(4px,-1px)}98%{transform:translate(-1px,0)}}
+.k-cassette{display:block;width:min(94%,350px);height:auto;overflow:visible;filter:drop-shadow(0 20px 22px rgba(2,6,32,.55));animation:k-flotte 5.5s ease-in-out infinite;transform:rotate(-5deg)}
+@keyframes k-flotte{0%,100%{transform:rotate(-5deg) translateY(0)}50%{transform:rotate(-3.5deg) translateY(-7px)}}
+#s-avant h1{margin-top:38px;font:800 36px/1.05 var(--f-titre);text-shadow:0 2px 16px rgba(2,6,32,.5)}
+#s-avant p{max-width:290px;font:500 17px/1.45 var(--f-texte);color:#dbe3fb;margin-top:10px}
+.k-compte{margin-top:28px;font:400 21px/1 VT323,'Courier Prime',monospace;letter-spacing:3px;color:#fff;
+  text-shadow:1.5px 0 rgba(255,70,130,.75),-1.5px 0 rgba(70,210,255,.75),0 0 8px rgba(255,255,255,.35)}
+.k-compte b{display:block;margin-top:4px;font-weight:400;font-size:60px;letter-spacing:4px}
+#s-avant .r-play{margin-top:30px}
+@media (max-height:660px){
+  #s-avant{padding-top:calc(env(safe-area-inset-top,0px) + 48px);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 18px)}
+  .k-cassette{width:min(78%,300px)}
+  #s-avant h1{margin-top:24px;font-size:31px}
+  #s-avant p{font-size:16px}
+  .k-compte{margin-top:16px}
+  .k-compte b{font-size:50px}
+}
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
@@ -619,11 +645,65 @@ a.f-btn{text-align:center;text-decoration:none}
 
 <main id="app">
 
-  <!-- avant le 1er décembre -->
+  <!-- avant le 1er décembre : la cassette de son rêve, en pause jusqu'à minuit -->
   <section class="ecran" id="s-avant" hidden>
-    <div>
+    <div class="k-vhs" aria-hidden="true"><i class="k-lignes"></i><i class="k-bande" id="k-bande"></i><i class="k-voile"></i></div>
+    <div class="r-osd" aria-hidden="true"><span id="k-osd-g"><svg class="k-clignote" viewBox="0 0 22 16"><path d="M4 1h5v14H4zM13 1h5v14h-5z"/></svg>PAUSE</span><span>0:08:47</span></div>
+    <div class="k-centre">
+      <svg class="k-cassette" viewBox="0 0 310 172" role="img" aria-label="Une cassette vidéo, étiquetée à la main : « Payée double », rêve du 26/11">
+        <defs>
+          <linearGradient id="k-corps" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a43"/><stop offset=".5" stop-color="#232329"/><stop offset="1" stop-color="#16161a"/></linearGradient>
+          <linearGradient id="k-luisant" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".15"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          <linearGradient id="k-vitre" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b4757"/><stop offset="1" stop-color="#25222e"/></linearGradient>
+          <linearGradient id="k-reflet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".26"/><stop offset=".42" stop-color="#fff" stop-opacity=".05"/><stop offset=".43" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          <radialGradient id="k-enroule"><stop offset="0" stop-color="#4a352c"/><stop offset=".7" stop-color="#2c1e17"/><stop offset="1" stop-color="#1c120d"/></radialGradient>
+          <clipPath id="k-fenetre"><rect x="62" y="92" width="186" height="52" rx="5"/></clipPath>
+        </defs>
+        <!-- le boîtier -->
+        <rect x="2" y="2" width="306" height="168" rx="10" fill="url(#k-corps)" stroke="#09090c" stroke-width="2.5"/>
+        <rect x="2" y="2" width="306" height="168" rx="10" fill="url(#k-luisant)"/>
+        <path d="M13 4.6H297" stroke="#fff" stroke-opacity=".16" stroke-width="1.4" stroke-linecap="round"/>
+        <rect x="9" y="9" width="292" height="154" rx="6" fill="none" stroke="#000" stroke-opacity=".3"/>
+        <!-- les vis -->
+        <g fill="#2e2e36" stroke="#0d0d10"><circle cx="17" cy="17" r="4.3"/><circle cx="293" cy="17" r="4.3"/><circle cx="17" cy="155" r="4.3"/><circle cx="293" cy="155" r="4.3"/></g>
+        <path d="M14.6 17h4.8M17 14.6v4.8M290.6 17h4.8M293 14.6v4.8M14.6 155h4.8M17 152.6v4.8M290.6 155h4.8M293 152.6v4.8" stroke="#0d0d10" stroke-width="1.3" stroke-linecap="round"/>
+        <!-- la flèche du sens de la bande, et l'onglet de protection, cassé -->
+        <path d="M21 79l11 7-11 7z" fill="#3d3d47"/>
+        <rect x="286" y="76" width="11" height="17" rx="2" fill="#0a0a0d"/>
+        <!-- l'étiquette, écrite à la main -->
+        <rect x="37" y="12" width="236" height="71" rx="4" fill="#17171c"/>
+        <g transform="rotate(-1.3 155 47)">
+          <rect x="42" y="15" width="226" height="64" rx="2" fill="#f5f0e3"/>
+          <rect x="42" y="15" width="226" height="9" fill="#c33a2f"/>
+          <rect x="42" y="24" width="226" height="2.2" fill="#2f4fa8"/>
+          <path d="M52 57.5H258M52 73.5H258" stroke="#cfc6b1" stroke-width=".9"/>
+          <text x="54" y="54" font-family="Caveat,cursive" font-weight="700" font-size="30" fill="#1e2944">Payée double</text>
+          <text x="56" y="71" font-family="Caveat,cursive" font-weight="600" font-size="15.5" fill="#3b4566">rêve du 26/11 · Clemy</text>
+          <use href="#citron" xlink:href="#citron" x="222" y="27" width="34" height="34" transform="rotate(16 239 44)"/>
+        </g>
+        <!-- la fenêtre : toute la bande est enroulée à droite, la cassette est à la fin -->
+        <rect x="59" y="89" width="192" height="58" rx="7" fill="#0a0a0d"/>
+        <g clip-path="url(#k-fenetre)">
+          <rect x="62" y="92" width="186" height="52" fill="url(#k-vitre)"/>
+          <path d="M97 128L64 144" stroke="#2a1b14" stroke-width="1.6"/>
+          <circle cx="109" cy="118" r="13.5" fill="url(#k-enroule)"/>
+          <circle cx="202" cy="118" r="34" fill="url(#k-enroule)"/>
+          <g fill="none" stroke="#fff" stroke-opacity=".07"><circle cx="202" cy="118" r="29"/><circle cx="202" cy="118" r="23.5"/><circle cx="202" cy="118" r="18"/><circle cx="109" cy="118" r="12"/></g>
+          <g fill="#ebe7dd" stroke="#a29d90"><circle cx="109" cy="118" r="10"/><circle cx="202" cy="118" r="10"/></g>
+          <g fill="#5a564d">
+            <g transform="translate(109 118)"><rect x="-1.3" y="-8.6" width="2.6" height="4.3" rx=".7"/><rect x="-1.3" y="-8.6" width="2.6" height="4.3" rx=".7" transform="rotate(60)"/><rect x="-1.3" y="-8.6" width="2.6" height="4.3" rx=".7" transform="rotate(120)"/><rect x="-1.3" y="-8.6" width="2.6" height="4.3" rx=".7" transform="rotate(180)"/><rect x="-1.3" y="-8.6" width="2.6" height="4.3" rx=".7" transform="rotate(240)"/><rect x="-1.3" y="-8.6" width="2.6" height="4.3" rx=".7" transform="rotate(300)"/></g>
+            <g transform="translate(202 118) rotate(25)"><rect x="-1.3" y="-8.6" width="2.6" height="4.3" rx=".7"/><rect x="-1.3" y="-8.6" width="2.6" height="4.3" rx=".7" transform="rotate(60)"/><rect x="-1.3" y="-8.6" width="2.6" height="4.3" rx=".7" transform="rotate(120)"/><rect x="-1.3" y="-8.6" width="2.6" height="4.3" rx=".7" transform="rotate(180)"/><rect x="-1.3" y="-8.6" width="2.6" height="4.3" rx=".7" transform="rotate(240)"/><rect x="-1.3" y="-8.6" width="2.6" height="4.3" rx=".7" transform="rotate(300)"/></g>
+          </g>
+          <circle cx="109" cy="118" r="2.8" fill="#26262b"/><circle cx="202" cy="118" r="2.8" fill="#26262b"/>
+          <rect x="62" y="92" width="186" height="52" fill="url(#k-reflet)"/>
+        </g>
+        <!-- les stries, pour la prise -->
+        <path d="M96 156v7M104 156v7M112 156v7M120 156v7M128 156v7M136 156v7M174 156v7M182 156v7M190 156v7M198 156v7M206 156v7M214 156v7" stroke="#0d0d11" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
       <h1>Pas encore.</h1>
-      <p>Le secrétaire a un truc à te proposer.<br>Reviens le 1<sup>er</sup> décembre.</p>
+      <p>Le secrétaire a retrouvé la cassette de&nbsp;ton&nbsp;rêve.</p>
+      <div class="k-compte" id="k-compte">LECTURE DANS<b id="k-reste">--:--:--</b></div>
+      <button class="r-play" id="k-play" type="button" hidden><i><svg viewBox="0 0 18 20" aria-hidden="true"><path d="M1 1l16 9-16 9z"/></svg></i>LECTURE</button>
     </div>
   </section>
 
@@ -2228,10 +2308,45 @@ a.f-btn{text-align:center;text-decoration:none}
     },
   };
 
+  /* ---------- avant le 1er décembre : la cassette, en pause jusqu'à minuit ---------- */
+  function avant() {
+    montrer('s-avant');
+    const cible = Date.UTC(2026, 10, 30, 23, 0, 0);          // le 1er décembre à 0 h, heure de Paris
+    // pour les essais : ?reste=8 (les secondes avant minuit)
+    const decale = params.has('reste') ? cible - Number(params.get('reste')) * 1000 - Date.now() : 0;
+    try {
+      // la neige de la bande qui défile
+      const c = document.createElement('canvas'); c.width = 160; c.height = 20;
+      const x = c.getContext('2d'), d = x.createImageData(160, 20);
+      for (let i = 0; i < d.data.length; i += 4) { const v = Math.random() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = Math.random() < .5 ? 170 : 40; }
+      x.putImageData(d, 0, 0);
+      $('#k-bande').style.backgroundImage = 'url(' + c.toDataURL() + ')';
+    } catch (e) {}
+    const el = $('#k-reste');
+    let dernier = '';
+    function tic() {
+      const r = Math.max(0, Math.ceil((cible - Date.now() - decale) / 1000));
+      const s = deux(Math.floor(r / 3600)) + ':' + deux(Math.floor(r / 60) % 60) + ':' + deux(r % 60);
+      if (s !== dernier) { el.textContent = s; dernier = s; }
+      if (r > 0) { setTimeout(tic, 250); return; }
+      // minuit : la cassette peut démarrer
+      $('#k-osd-g').innerHTML = '<svg viewBox="0 0 22 16"><path d="M5 1l13 7-13 7z"/></svg>LECTURE';
+      $('#s-avant h1').textContent = 'C’est l’heure.';
+      $('#k-compte').hidden = true;
+      const b = $('#k-play');
+      b.hidden = false; b.classList.add('appear');
+    }
+    tic();
+    $('#k-play').addEventListener('click', () => {
+      if (params.has('reste')) location.search = '?jour=1&neuf';   // l'essai enchaîne sur le 1er
+      else location.reload();
+    });
+  }
+
   /* ---------- le départ ---------- */
   construireCasiers();
   const t0 = maintenant();
-  if (t0.n < 1) montrer('s-avant');
+  if (t0.n < 1) avant();
   else if (!memo.embauche) {
     // pour les essais : ?fnac (l'entrée du personnel), ?message (le message), ?t=1.5 (le rêve figé à cet instant)
     if (params.has('fnac')) fnac();
