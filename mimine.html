@@ -271,10 +271,10 @@ textarea.copie{width:100%;margin-top:10px;border:2px solid var(--line,#e4dac6);b
       ev(12.4, 'gerard');
       ev(17.05, 'agglo', { nom: 'LYON' });
       ev(21.3, 'partdieu');
-      ev(37.15, 'agglo', { nom: 'NEYRON', poisson: true });
+      ev(37.15, 'agglo', { nom: 'NEYRON' });
       if (leg === 0) ev(38, 'arret');
     } else {
-      ev(37.75, 'agglo', { nom: 'NEYRON', barre: true, poisson: true });
+      ev(37.75, 'agglo', { nom: 'NEYRON', barre: true });
       ev(28.95, 'agglo', { nom: 'LYON' });
       ev(19.6, 'partdieu');
       ev(13.2, 'gerard');
@@ -555,26 +555,18 @@ textarea.copie{width:100%;margin-top:10px;border:2px solid var(--line,#e4dac6);b
     </svg>`;
 
   // les panneaux, dessinés avec la police du site
-  function panneauAgglo(g, nom, barre, poisson) {
+  function panneauAgglo(g, nom, barre) {
     g.font = '900 11px Figtree, Arial, sans-serif';
     const tw = g.measureText(nom).width;
-    const largeurP = Math.max(54, tw + (poisson ? 30 : 16));
+    const largeurP = Math.max(54, tw + 16);
     const x0 = (90 - largeurP) / 2;
     g.fillStyle = 'rgba(0,0,0,.18)'; g.fillRect(x0 + 3, 33, largeurP - 2, 5);
     g.fillStyle = '#6b6e76'; g.fillRect(x0 + 8, 22, 2.4, 14); g.fillRect(x0 + largeurP - 10, 22, 2.4, 14);
     g.fillStyle = '#fff'; arrondi(g, x0, 4, largeurP, 21, 3); g.fill();
     g.lineWidth = 2.4; g.strokeStyle = '#c33a2f'; arrondi(g, x0 + 1.6, 5.6, largeurP - 3.2, 17.8, 2); g.stroke();
     g.fillStyle = '#1a1a1e'; g.textBaseline = 'middle'; g.textAlign = 'center';
-    const cx = 45 - (poisson ? 7 : 0);
+    const cx = 45;
     g.fillText(nom, cx, 15.2);
-    if (poisson) {                      // « Neyron, on dirait un nom de poisson »
-      const px = cx + tw / 2 + 11;
-      g.fillStyle = '#e08a3c';
-      g.beginPath(); g.ellipse(px, 14.5, 6.2, 3.6, 0, 0, Math.PI * 2); g.fill();
-      g.beginPath(); g.moveTo(px - 5, 14.5); g.lineTo(px - 10, 10.8); g.lineTo(px - 10, 18.2); g.closePath(); g.fill();
-      g.fillStyle = '#fff'; g.beginPath(); g.arc(px + 3, 13.6, 1.3, 0, Math.PI * 2); g.fill();
-      g.fillStyle = '#1a1a1e'; g.beginPath(); g.arc(px + 3.3, 13.6, 0.6, 0, Math.PI * 2); g.fill();
-    }
     if (barre) {
       g.strokeStyle = '#c33a2f'; g.lineWidth = 2.6; g.lineCap = 'round';
       g.beginPath(); g.moveTo(x0 + 4, 21.5); g.lineTo(x0 + largeurP - 4, 7.5); g.stroke();
@@ -608,11 +600,11 @@ textarea.copie{width:100%;margin-top:10px;border:2px solid var(--line,#e4dac6);b
     for (let i = 0; i < 4; i++) t.push(sprite('immeuble' + i, svgToitPlat(i), 70, 96));
     await Promise.all(t);
     // les panneaux (texte avec la police du site)
-    spriteCanvas('agglo-thurins-barre', 90, 40, (g) => panneauAgglo(g, 'THURINS', true, false));
-    spriteCanvas('agglo-thurins', 90, 40, (g) => panneauAgglo(g, 'THURINS', false, false));
-    spriteCanvas('agglo-lyon', 90, 40, (g) => panneauAgglo(g, 'LYON', false, false));
-    spriteCanvas('agglo-neyron', 90, 40, (g) => panneauAgglo(g, 'NEYRON', false, true));
-    spriteCanvas('agglo-neyron-barre', 90, 40, (g) => panneauAgglo(g, 'NEYRON', true, true));
+    spriteCanvas('agglo-thurins-barre', 90, 40, (g) => panneauAgglo(g, 'THURINS', true));
+    spriteCanvas('agglo-thurins', 90, 40, (g) => panneauAgglo(g, 'THURINS', false));
+    spriteCanvas('agglo-lyon', 90, 40, (g) => panneauAgglo(g, 'LYON', false));
+    spriteCanvas('agglo-neyron', 90, 40, (g) => panneauAgglo(g, 'NEYRON', false));
+    spriteCanvas('agglo-neyron-barre', 90, 40, (g) => panneauAgglo(g, 'NEYRON', true));
     spriteCanvas('direction', 90, 40, (g) => {
       g.fillStyle = 'rgba(0,0,0,.18)'; g.fillRect(9, 33, 70, 5);
       g.fillStyle = '#6b6e76'; g.fillRect(16, 22, 2.4, 14); g.fillRect(66, 22, 2.4, 14);
