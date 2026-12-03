@@ -265,6 +265,8 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 .banc{position:absolute;left:8%;right:30%;bottom:22px;height:44px}
 .tuteur{position:absolute;right:7%;bottom:14px;width:118px;height:118px;transition:transform .5s}
 .tuteur svg{width:100%;height:100%}
+.medaille{position:absolute;left:51%;top:73%;width:70px;transform:translate(-50%,-50%) rotate(-5deg);pointer-events:none}
+.medaille svg{display:block;width:100%;height:auto}
 .queue{transform-box:fill-box;transform-origin:10% 90%;animation:queue .45s ease-in-out infinite alternate}
 @keyframes queue{from{transform:rotate(-14deg)}to{transform:rotate(16deg)}}
 .v-pied{text-align:center;font:600 13.5px/1.4 var(--f-texte);color:#5a4a33;margin-top:6px;padding:0 20px}
@@ -390,13 +392,57 @@ a.f-btn{text-align:center;text-decoration:none}
 @keyframes flocon-v{from{transform:none;opacity:1}to{transform:translate(var(--dx),var(--dy));opacity:0}}
 .casier.frigo .dedans{background:radial-gradient(90% 70% at 50% 30%,#fff 0%,#d6edff 45%,#8fbde2 100%);box-shadow:inset 0 0 14px rgba(255,255,255,.9)}
 .casier.frigo{filter:drop-shadow(0 0 10px rgba(205,235,255,.95))}
-/* la carte de fidélité */
-.vente{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;margin-top:14px;background:#fff;border:2px solid var(--line);border-radius:18px;padding:12px}
-.vente .av{width:64px;height:64px}
-.vente p{font:600 15px/1.35 var(--f-texte)}
-.vente p small{display:block;font:700 10.5px/1.4 var(--f-tape);letter-spacing:.06em;text-transform:uppercase;color:#9a917d;margin-bottom:3px}
-.vente .chien-vient{grid-column:1/-1;display:flex;justify-content:center}
-.vente .chien-vient svg{width:120px;height:120px}
+/* casier n°4 : passage en caisse (le comptoir vu de son côté, Gérard en face) */
+.caisse{position:relative;margin-top:12px;border-radius:18px;overflow:hidden;background:#e6d7bc;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.caisse svg{display:block;width:100%;height:auto}
+.caisse .cs-cotes{animation:cs-cotes .45s linear infinite;animation-play-state:paused}
+.caisse.roule .cs-cotes{animation-play-state:running}
+@keyframes cs-cotes{to{transform:translateX(14px)}}
+.caisse .cs-laser{opacity:.6;animation:cs-laser 1.7s ease-in-out infinite}
+@keyframes cs-laser{50%{opacity:.95}}
+.caisse .cs-flash{opacity:0}
+.caisse .cs-flash.bip{animation:cs-flash .42s ease-out}
+@keyframes cs-flash{0%{opacity:.85}100%{opacity:0}}
+.caisse .cs-attend{animation:cs-attend 1.3s ease-in-out infinite}
+@keyframes cs-attend{50%{transform:translateY(-3px)}}
+.caisse .cs-in{transform-box:fill-box;transform-origin:50% 100%}
+.caisse .cs-in.invite{animation:invite 1.2s ease-in-out infinite}
+.caisse .cs-in.supplie{transform:rotate(-6deg);transition:transform .45s}
+.caisse .cs-in.gonfle{animation:gonfle .9s ease-in-out 2}
+@keyframes gonfle{40%{transform:scale(1.12)}}
+.caisse .cs-coeur{opacity:0;transform-box:fill-box;transform-origin:50% 50%;animation:coeur 1.9s ease-out 3}
+.caisse .g-tete{transform-box:fill-box;transform-origin:50% 90%}
+.caisse .g-tete.non{animation:g-non .5s ease-in-out}
+@keyframes g-non{20%{transform:rotate(-7deg)}40%{transform:rotate(6deg)}60%{transform:rotate(-4deg)}80%{transform:rotate(2deg)}}
+.caisse .cs-tiroir{transition:transform .35s cubic-bezier(.2,1.5,.4,1)}
+.caisse .cs-tiroir.ouvert{transform:translateY(9px)}
+.caisse .zz text{animation:zz 2.4s ease-in-out infinite}.caisse .zz text:nth-child(2){animation-delay:1.2s}
+.caisse .k-queue-dos{transform-box:fill-box;transform-origin:0 100%;animation:fouette 1.1s ease-in-out infinite}
+.cs-bulle{position:absolute;z-index:4;right:36%;top:15%;max-width:58%;background:#fff;color:var(--ink);border:2.5px solid var(--ink);border-radius:16px;
+  padding:6px 11px;font:800 14px/1.22 var(--f-texte);text-align:center;transform-origin:100% 100%;pointer-events:none}
+.cs-bulle::after{content:'';position:absolute;right:-7px;bottom:7px;width:11px;height:11px;background:#fff;border:2.5px solid var(--ink);border-left:0;border-bottom:0;
+  transform:rotate(45deg);border-radius:0 3px 0 0}
+.cs-bulle.pop{animation:cs-pop .28s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes cs-pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+.cs-nom{margin-top:16px;padding:14px 12px 10px;border-radius:18px;background:#fff8ec;border:2px dashed #e6d2ae;text-align:center}
+.cs-carte{width:min(270px,84%);margin:2px auto 0}
+.cs-carte svg{display:block;width:100%;height:auto}
+.cs-nom .f-dit{margin-top:10px}
+.options.trois{grid-template-columns:1fr 1fr 1fr}
+.options.trois .opt{font-size:14.5px;padding:10px 4px 11px}
+.options.trois .opt svg{width:46px;height:34px}
+/* son ouverture : le laser de la caisse balaie l'écran, et une étiquette s'y colle */
+.laser-ecran{position:fixed;top:0;bottom:0;left:50%;width:100%;max-width:540px;transform:translateX(-50%);z-index:19;pointer-events:none;overflow:hidden}
+.laser-ecran .rayon{position:absolute;left:0;right:0;top:0;height:3px;background:#ff4136;will-change:transform;transform:translateY(-8px);
+  box-shadow:0 0 10px 3px rgba(255,65,54,.85),0 0 34px 10px rgba(255,65,54,.35)}
+.laser-ecran .rayon::before{content:'';position:absolute;left:0;right:0;bottom:3px;height:110px;background:linear-gradient(to top,rgba(255,65,54,.26),rgba(255,65,54,0))}
+.laser-ecran .etiquette{position:absolute;left:50%;top:44%;width:66%;max-width:270px;opacity:0;transform:translate(-50%,-50%) scale(1.9) rotate(-16deg)}
+.laser-ecran .etiquette svg{display:block;width:100%;height:auto;overflow:visible}
+.laser-ecran.colle .etiquette{animation:colle .34s cubic-bezier(.2,1.35,.4,1) forwards}
+@keyframes colle{to{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-7deg)}}
+.laser-ecran.fin .etiquette{animation:decolle .5s ease-in forwards}
+@keyframes decolle{from{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-7deg)}to{opacity:0;transform:translate(-50%,-58%) scale(.96) rotate(-7deg)}}
+.casier.scanne-o .dedans{background:radial-gradient(90% 70% at 50% 30%,#ffe1dd 0%,#ff7a6f 55%,#a3231b 100%);box-shadow:inset 0 0 14px rgba(255,120,110,.9)}
 
 /* ---------- casier n°6 : la BD du racket ---------- */
 .bd{position:relative;margin-top:14px;border:3px solid #111;border-radius:8px;overflow:hidden;background:#101a3a;box-shadow:4px 4px 0 #111;
@@ -1094,6 +1140,7 @@ a.f-btn{text-align:center;text-decoration:none}
       </svg>
       <button class="tuteur" id="tuteur" type="button" aria-label="Ton tuteur" hidden>
         <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#dessin-tuteur" xlink:href="#dessin-tuteur"/></svg>
+        <span class="medaille" id="medaille" hidden><svg viewBox="0 0 70 22" aria-hidden="true"><g fill="#b88a1c" transform="translate(0 1.2)"><circle cx="7" cy="6.5" r="5.6"/><circle cx="7" cy="15" r="5.6"/><circle cx="63" cy="6.5" r="5.6"/><circle cx="63" cy="15" r="5.6"/><rect x="7" y="3.4" width="56" height="14.6" rx="3"/></g><g fill="#e8bf47"><circle cx="7" cy="6.5" r="5.6"/><circle cx="7" cy="15" r="5.6"/><circle cx="63" cy="6.5" r="5.6"/><circle cx="63" cy="15" r="5.6"/><rect x="7" y="3.4" width="56" height="14.6" rx="3"/></g><path d="M10 6.2H58" stroke="#fff3b0" stroke-width="1.2" stroke-linecap="round" opacity=".8"/><text x="35" y="14.6" text-anchor="middle" font-family="Figtree,Arial,sans-serif" font-weight="900" font-size="9.2" letter-spacing=".3" fill="#5a4210"></text></svg></span>
       </button>
     </div>
     <p class="v-pied" id="v-pied"></p>
@@ -1370,14 +1417,39 @@ a.f-btn{text-align:center;text-decoration:none}
       SONS.ting(a, o, t + 1.05);
     },
 
-    /* casier n°4 : la formation */
-    // la veille, le casier fait bip : le lecteur d'une caisse
-    caisse(a, o, t) { [0, 0.3].forEach((d) => { ton(a, o, t + d, 2794, 0.1, 'square', 0.03, 0, 0.003); ton(a, o, t + d, 2794, 0.1, 'sine', 0.05, 0, 0.003); }); },
+    /* casier n°4 : passage en caisse */
+    // le lecteur d'une caisse : bip-bip (la veille, le casier) ; p = 1 : un seul bip (un article qui passe)
+    caisse(a, o, t, p) { const k = p === 1 ? 1.8 : 1; (p === 1 ? [0] : [0, 0.3]).forEach((d) => { ton(a, o, t + d, 2794, 0.1, 'square', 0.03 * k, 0, 0.003); ton(a, o, t + d, 2794, 0.1, 'sine', 0.05 * k, 0, 0.003); }); },
+    // l'ouverture : le laser balaie l'écran (fwiiip)
+    laser(a, o, t) { ton(a, o, t, 380, 0.98, 'sine', 0.095, 2600, 0.06); ton(a, o, t, 760, 0.98, 'triangle', 0.025, 5200, 0.06); souffle(a, o, t, 0.94, 'bandpass', 1400, 3, 0.08, 5200, 0.08); },
+    // l'étiquette qui se colle sur l'écran : flap
+    etiquette(a, o, t) { souffle(a, o, t, 0.07, 'lowpass', 2400, 0.7, 0.32, 600, 0.003); ton(a, o, t, 210, 0.08, 'sine', 0.24, 95, 0.003); },
+    // le tapis roulant : le moteur, et les côtes du caoutchouc qui passent sur le rouleau
+    tapis(a, o, t) {
+      const s = a.createBufferSource(), fi = a.createBiquadFilter(), am = a.createGain(), g = a.createGain(), lfo = a.createOscillator(), lg = a.createGain();
+      s.buffer = bruitDe(a); s.loop = true; fi.type = 'bandpass'; fi.frequency.value = 760; fi.Q.value = 1.6;
+      lfo.type = 'square'; lfo.frequency.value = 17; lg.gain.value = 0.35; am.gain.value = 0.65; lfo.connect(lg); lg.connect(am.gain);
+      g.gain.value = 0; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.16, t + 0.12); g.gain.setValueAtTime(0.16, t + 0.9); g.gain.linearRampToValueAtTime(0, t + 1.1);
+      s.connect(fi); fi.connect(am); am.connect(g); g.connect(o);
+      s.start(t, Math.random() * 0.5); lfo.start(t); s.stop(t + 1.15); lfo.stop(t + 1.15);
+      ton(a, o, t, 240, 1.0, 'sawtooth', 0.012, 262, 0.1);
+    },
+    // Gérard parle (une voix de dessin animé) : p = 1 « Juste ça. », 2 « Pas à moi. », 3 « Pas à moi non plus. »,
+    // 4 « Lui, je le prendrais bien. » (attendri)
+    gerard(a, o, t, p) {
+      const S = {
+        1: [[0, 0.17, 128, 124], [0.22, 0.28, 122, 98]],
+        2: [[0, 0.12, 132, 130], [0.15, 0.1, 128, 126], [0.29, 0.3, 126, 96]],
+        3: [[0, 0.11, 134, 132], [0.13, 0.09, 130, 128], [0.25, 0.15, 128, 124], [0.43, 0.12, 120, 118], [0.58, 0.32, 118, 90]],
+        4: [[0, 0.22, 140, 152], [0.36, 0.1, 148, 146], [0.49, 0.1, 144, 142], [0.62, 0.14, 142, 138], [0.8, 0.42, 140, 112]],
+      }[p] || [[0, 0.2, 128, 110]];
+      voix(a, o, t, S, 0.13, 760, p === 4 ? { vibFin: 0.03 } : undefined);
+    },
     // Gérard refuse : « hm-hm » (non), bouche fermée
     hmhm(a, o, t) { voix(a, o, t, [[0, 0.17, 134, 128], [0.25, 0.27, 120, 94]], 0.13, 760); },
     // Gérard souffle : pff
     pff(a, o, t) { souffle(a, o, t, 0.02, 'highpass', 1800, 0.7, 0.3); souffle(a, o, t + 0.01, 0.34, 'bandpass', 1500, 0.9, 0.18, 650, 0.02); },
-    // le tuteur arrive : « wouf, wouf »
+    // le tuteur : « wouf, wouf »
     wouf(a, o, t) {
       [0, 0.26].forEach((d, i) => {
         const t0 = t + d, s = a.createOscillator(), f = a.createBiquadFilter(), g = a.createGain();
@@ -1762,6 +1834,16 @@ a.f-btn{text-align:center;text-decoration:none}
   if (params.has('neuf')) memo = { ouverts: [], embauche: false };
   const sauver = () => { try { localStorage.setItem(CLE, JSON.stringify(memo)); } catch (e) {} };
   const ouvert = (n) => memo.ouverts.indexOf(n) >= 0;
+  // le nom qu'elle a donné au tuteur le 4 (sur sa carte de fidélité) ; sans nom, c'est « le tuteur »
+  const NOMS_CHIEN = ['Pépite', 'Moumoute', 'Giga Chad'];
+  const nomChien = () => (NOMS_CHIEN.indexOf(memo.chien) >= 0 ? memo.chien : '');
+  const leTuteur = (maj) => nomChien() || (maj ? 'Le tuteur' : 'le tuteur');
+  // sa médaille au vestiaire, à son nom
+  function majTuteur() {
+    const n = nomChien(), m = document.getElementById('medaille'), t = document.getElementById('tuteur');
+    if (m) { m.hidden = !n; const x = m.querySelector('text'); if (x) x.textContent = n.toUpperCase(); }
+    if (t) t.setAttribute('aria-label', n ? 'Ton tuteur, ' + n : 'Ton tuteur');
+  }
 
   /* ---------- les écrans ---------- */
   function montrer(id) {
@@ -2654,7 +2736,7 @@ a.f-btn{text-align:center;text-decoration:none}
   const CASES = {};                    // le contenu de chaque case (rempli plus bas)
   const REFUS = [
     (d) => 'Pas avant le ' + d + ' décembre. Pas d’heures sup.',
-    (d) => 'Fermé jusqu’au ' + d + '. Le tuteur a la clé. Il l’a mangée.',
+    (d) => 'Fermé jusqu’au ' + d + '. ' + leTuteur(true) + ' a la clé. Il l’a mangée.',
     (d) => 'Le ' + d + '. Les bonnes choses se font attendre.',
     (d) => 'Le ' + d + '. Le secrétaire dit non. Gérard aussi.',
   ];
@@ -2706,6 +2788,7 @@ a.f-btn{text-align:center;text-decoration:none}
       : (t.n >= 24 ? 'Tout est ouvert' : 'Demain' + FIN + ': <b>n°' + (t.n + 1) + '</b>');
     $('#v-pied').textContent = t.n < 24 ? (reste.length ? '' : 'Ton prochain casier s’ouvre demain, à minuit.') : '';
     $('#tuteur').hidden = !ouvert(1);
+    majTuteur();
   }
   async function toucherCasier(n, b) {
     const t = maintenant();
@@ -2803,14 +2886,23 @@ a.f-btn{text-align:center;text-decoration:none}
   feuille.addEventListener('click', (e) => { if (e.target === feuille) fermerFeuille(); });
 
   /* ---------- le tuteur ---------- */
-  const TUTEUR = ['Il sait ce qu’il fait.', 'Ton tuteur te rappelle' + FIN + ': pause à 15 h.', 'Il a mangé un badge. Pas le sien.', 'Il a été embauché avant toi. Il te le fait sentir.', 'Il attend sa prime. Une croquette.'];
+  // ses répliques, au vestiaire (avec son nom, une fois qu'elle lui en a donné un)
+  const TUTEUR = [
+    (n) => (n ? n + ' sait' : 'Il sait') + ' ce qu’il fait.',
+    (n) => (n || 'Ton tuteur') + ' te rappelle' + FIN + ': pause à 15 h.',
+    (n) => (n || 'Il') + ' a mangé un badge. Pas le sien.',
+    (n) => (n || 'Il') + ' a été embauché avant toi. Il te le fait sentir.',
+    (n) => (n || 'Il') + ' attend sa prime. Une croquette.',
+  ];
+  const TUTEUR_CARTE = (n) => n + ' montre sa carte de fidélité à tout le monde.';
   let nbTuteur = 0;
   $('#tuteur').addEventListener('click', () => {
     const t = $('#tuteur');
     t.style.transform = 'translateY(-10px) rotate(-4deg)';
     setTimeout(() => { t.style.transform = ''; }, 260);
     joue('pouet');
-    bulle(TUTEUR[nbTuteur++ % TUTEUR.length]);
+    const n = nomChien(), lignes = n ? TUTEUR.concat([TUTEUR_CARTE]) : TUTEUR;
+    bulle(lignes[nbTuteur++ % lignes.length](n));
   });
 
   /* ---------- les cases ---------- */
@@ -3339,76 +3431,595 @@ a.f-btn{text-align:center;text-decoration:none}
     },
   };
 
-  /* casier n°4 : la formation (le roi des intérimaires, premier vendeur de cartes de fidélité du magasin) */
-  const VENTE = [
-    [['5 % sur tout le magasin', 'Je ne crois pas aux pourcentages.'],
-      ['Des avant-premières', 'Je ne sors plus après 19 heures.'],
-      ['La première année est offerte', 'Et la deuxième, je la paie' + FIN + '? Non.']],
-    [['Le secrétaire en vend plein', 'Le secrétaire se vante. Toutes les cinq minutes.'],
-      ['Elle tient dans le portefeuille', 'Mon portefeuille est plein. De tickets de caisse.'],
-      ['Elle est jaune, comme un citron', 'Je n’aime pas les citrons. Ni le jaune.']],
-  ];
+  /* casier n°4 : passage en caisse. Gérard vient juste pour un CD ; le comité monte sur le tapis (Skouat qui dort, Kiki,
+     avec ou sans LA BOULE selon le 3, puis le tuteur, tout seul) et elle passe tout devant le laser. Puis la carte de
+     fidélité : Gérard refuse, jusqu'à ce qu'elle se serve du chien. La carte est « pour le chien » : elle lui choisit un
+     nom (memo.chien), qu'il garde ensuite (sa médaille au vestiaire, ses répliques, les cases suivantes). */
+  // l'ouverture : le laser de la caisse balaie tout l'écran, bip, et une étiquette s'y colle (« payée double »)
+  const CS_BARRES = (() => {
+    const w = [2, 1, 1, 3, 1, 2, 2, 1, 1, 1, 3, 2, 1, 1, 2, 1, 3, 1, 1, 2];
+    let x = 24, s = '', i = 0;
+    while (x < 174) {
+      const l = w[i % w.length] * 1.5;
+      if (i % 2 === 0) s += '<rect x="' + x.toFixed(1) + '" y="76" width="' + l.toFixed(1) + '" height="' + (i % 9 === 0 ? 30 : 27) + '"/>';
+      x += l; i++;
+    }
+    return s;
+  })();
+  const CS_ETIQUETTE = '<svg viewBox="0 0 200 124" aria-hidden="true">'
+    + '<path d="M18 12H190Q200 12 200 22V118Q200 128 190 128H18Q8 128 8 118V22Q8 12 18 12Z" fill="#000" opacity=".22"/>'
+    + '<path d="M14 4H186Q196 4 196 14V110Q196 120 186 120H14Q4 120 4 110V14Q4 4 14 4Z" fill="#f2cf3b" stroke="#c9a51e" stroke-width="3"/>'
+    + '<path d="M14 9H186Q191 9 191 14" stroke="#fff6c8" stroke-width="2" fill="none" stroke-linecap="round" opacity=".8"/>'
+    + '<use href="#citron" xlink:href="#citron" x="6" y="8" width="56" height="56"/>'
+    + '<text x="66" y="22" font-family="Figtree,Arial,sans-serif" font-weight="800" font-size="10.5" letter-spacing="2" fill="#7a6514">CLÉMENCE</text>'
+    + '<text x="65" y="44" font-family="Fraunces,Georgia,serif" font-weight="800" font-size="22" fill="#1e2944">PAYÉE</text>'
+    + '<text x="65" y="66" font-family="Fraunces,Georgia,serif" font-weight="800" font-size="22" fill="#1e2944">DOUBLE</text>'
+    + '<g transform="rotate(8 168 38)"><circle cx="168" cy="38" r="21" fill="#c33a2f"/><circle cx="168" cy="38" r="17.5" fill="none" stroke="#fff" stroke-width="1.2" stroke-dasharray="2 2.4" opacity=".7"/>'
+    + '<text x="168" y="47" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="25" fill="#fff">×2</text></g>'
+    + '<g fill="#1e2944">' + CS_BARRES + '</g>'
+    + '<text x="100" y="115" text-anchor="middle" font-family="Courier Prime,Courier New,monospace" font-size="9" letter-spacing="2.2" fill="#1e2944">3 141592 653589</text>'
+    + '</svg>';
+  async function ouvertureCaisse(b) {
+    b.classList.add('scanne-o');
+    joue('laser'); buzz([6, 30, 6]);
+    let el = null;
+    if (!reduce) {
+      el = document.createElement('div');
+      el.className = 'laser-ecran'; el.setAttribute('aria-hidden', 'true');
+      el.innerHTML = '<i class="rayon"></i><div class="etiquette">' + CS_ETIQUETTE + '</div>';
+      document.body.appendChild(el);
+      // le rayon descend tout l'écran en une seconde (la vraie hauteur de l'écran : l'unité vh n'est pas sûre partout)
+      const r = el.querySelector('.rayon'), H = el.getBoundingClientRect().height || innerHeight, t0 = performance.now();
+      const pas = (now) => {
+        const u = Math.min(1, (now - t0) / 1000), v = u < 0.5 ? 2 * u * u : 1 - Math.pow(2 - 2 * u, 2) / 2;
+        r.style.transform = 'translateY(' + (-8 + (H + 16) * v).toFixed(1) + 'px)';
+        if (u < 1 && el.isConnected) requestAnimationFrame(pas);
+      };
+      requestAnimationFrame(pas);
+    }
+    await wait(1050);
+    joue('caisse', 0, 1); joue('etiquette', 0.05); buzz(16);
+    if (el) el.classList.add('colle');
+    await wait(1300);
+    if (el) { el.classList.add('fin'); setTimeout(() => el.remove(), 800); }
+    setTimeout(() => b.classList.remove('scanne-o'), 2200);
+  }
+  // la carte de fidélité (300 × 190), au nom du chien s'il en a un ; sa photo prend un détail de son nom
+  function decoCarte(nom) {
+    if (nom === 'Giga Chad') return '<use href="#lunettes-chad" xlink:href="#lunettes-chad" x="205" y="68" width="76" height="76"/>';
+    if (nom === 'Moumoute') return '<g fill="' + BOULE_B + '" stroke="' + BOULE_T + '" stroke-width="1.2">' + [[219, 136], [230, 140], [243, 142], [256, 141], [268, 137]].map((q) => '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="6.6"/>').join('') + '</g>';
+    if (nom === 'Pépite') return '<g transform="translate(267 80) rotate(12)"><path d="M0 -3C-3 -8 -10 -6 -9 0C-8 5 0 9 0 9C0 9 8 5 9 0C10 -6 3 -8 0 -3Z" fill="#e8748a" stroke="#fff" stroke-width="1.6"/></g>';
+    return '';
+  }
+  function carteFid(nom) {
+    return '<rect width="300" height="190" rx="18" fill="#1e2944"/>'
+      + '<path d="M18 0H282Q300 0 300 18V50H0V18Q0 0 18 0Z" fill="#f2cf3b"/>'
+      + '<text x="22" y="33" font-family="Figtree,Arial,sans-serif" font-weight="900" font-size="17" letter-spacing="1.6" fill="#1e2944">CARTE FIDÉLITÉ</text>'
+      + '<use href="#citron" xlink:href="#citron" x="244" y="3" width="44" height="44"/>'
+      + '<text x="22" y="80" font-family="Courier Prime,Courier New,monospace" font-weight="700" font-size="14" letter-spacing="1.5" fill="#aab6d3">N° 000 001</text>'
+      + '<text x="22" y="114" font-family="Figtree,Arial,sans-serif" font-weight="800" font-size="10" letter-spacing="2.4" fill="#8f9bb9">TITULAIRE</text>'
+      + '<text class="cf-nom" x="22" y="150" font-family="Figtree,Arial,sans-serif" font-weight="900" font-size="' + (nom && nom.length > 7 ? 26 : 30) + '" fill="#fffdf8">' + (nom ? nom.toUpperCase() : '') + '</text>'
+      + (nom ? '' : '<path class="cf-vide" d="M22 150H178" stroke="#56628a" stroke-width="2" stroke-dasharray="4 5"/>')
+      + '<rect x="204" y="62" width="78" height="88" rx="8" fill="#dfe8f2"/>'
+      + '<use href="#ch-jp" xlink:href="#ch-jp" x="205" y="68" width="76" height="76"/>'
+      + '<g class="cf-deco">' + decoCarte(nom) + '</g>'
+      + '<text x="22" y="176" font-family="Figtree,Arial,sans-serif" font-weight="700" font-size="8.4" letter-spacing=".8" fill="#7a87ab">AVANTAGE' + FIN + ': UNE CROQUETTE PAR ACHAT</text>';
+  }
+  // Gérard (d'après son portrait) : sa tête, le visage en 0,0 : 'neutre', 'non', 'pff', 'doux' (devant le chien), 'cede'
+  function teteG(expr) {
+    const ferme = expr === 'pff' || expr === 'cede';
+    const yeux = ferme ? '<path d="M-10.4 -1.2Q-8 .8 -5.6 -1.2M5.6 -1.2Q8 .8 10.4 -1.2" stroke="#3b2d24" stroke-width="1.4" fill="none" stroke-linecap="round"/>'
+      : expr === 'doux' ? '<circle cx="-8" cy="-1.4" r="2.5" fill="#3b2d24"/><circle cx="8" cy="-1.4" r="2.5" fill="#3b2d24"/><circle cx="-7.1" cy="-2.4" r=".9" fill="#fff"/><circle cx="8.9" cy="-2.4" r=".9" fill="#fff"/>'
+      : '<circle cx="-8" cy="-1.4" r="1.8" fill="#3b2d24"/><circle cx="8" cy="-1.4" r="1.8" fill="#3b2d24"/>';
+    const sourcils = expr === 'non' ? 'M-14.5 -8.6Q-9 -8.2 -3.4 -5.2M3.4 -5.2Q9 -8.2 14.5 -8.6'
+      : expr === 'doux' ? 'M-14.5 -12.4Q-9 -14.4 -3.4 -11.6M3.4 -11.6Q9 -14.4 14.5 -12.4'
+      : expr === 'cede' ? 'M-14.5 -9.2Q-9 -11.6 -3.4 -10.4M3.4 -10.4Q9 -11.6 14.5 -9.2'
+      : 'M-14.5 -10.6Q-9 -11.2 -3.4 -7.6M3.4 -7.6Q9 -11.2 14.5 -10.6';
+    const bouche = expr === 'pff' ? '<ellipse cx="0" cy="15.4" rx="2.4" ry="2.1" fill="#7a3f33"/><path d="M5 15.6q5 -1.6 9 .4M5 18q5 .6 8 3" stroke="#b9c7d6" stroke-width="1.3" fill="none" stroke-linecap="round"/>'
+      : expr === 'doux' ? '<path d="M-4.6 14.4Q0 17.4 4.6 14.4" fill="none" stroke="#7a3f33" stroke-width="1.6" stroke-linecap="round"/>'
+      : expr === 'cede' ? '<path d="M-5 15.4Q-2.5 13.6 0 15.4Q2.5 17.2 5 15.4" fill="none" stroke="#7a3f33" stroke-width="1.6" stroke-linecap="round"/>'
+      : '<path d="M-5 15.6Q0 12.4 5 15.6" fill="none" stroke="#7a3f33" stroke-width="1.7" stroke-linecap="round"/>';
+    const rose = expr === 'doux' ? '<ellipse cx="-12.6" cy="5.4" rx="4.4" ry="2.6" fill="#ef7f7f" opacity=".5"/><ellipse cx="12.6" cy="5.4" rx="4.4" ry="2.6" fill="#ef7f7f" opacity=".5"/>' : '';
+    return '<ellipse cx="-19.5" cy="1" rx="3.6" ry="5.2" fill="#e8b994"/><ellipse cx="19.5" cy="1" rx="3.6" ry="5.2" fill="#e8b994"/>'
+      + '<ellipse cx="0" cy="0" rx="19.5" ry="22.5" fill="#f2caa7"/>' + rose
+      + '<path d="M-19.2 1Q-18.5 21 0 23.5Q18.5 21 19.2 1Q17 12 11 14.5Q0 18 -11 14.5Q-17 12 -19.2 1Z" fill="#bdb8ae" opacity=".95"/>'
+      + '<path d="M-10.5 9.4Q-5 4.4 0 7.6Q5 4.4 10.5 9.4Q6 13 0 10.8Q-6 13 -10.5 9.4Z" fill="#a9a49b"/>'
+      + bouche
+      + '<path d="M0 -.5Q3 4.5 -.5 6" fill="none" stroke="#d29b78" stroke-width="1.4" stroke-linecap="round"/>'
+      + yeux
+      + '<circle cx="-8" cy="-1.4" r="6" fill="#fff" fill-opacity=".18" stroke="#4a4038" stroke-width="1.5"/><circle cx="8" cy="-1.4" r="6" fill="#fff" fill-opacity=".18" stroke="#4a4038" stroke-width="1.5"/>'
+      + '<path d="M-2 -1.8Q0 -3.4 2 -1.8M-14 -2H-19.2M14 -2H19.2" fill="none" stroke="#4a4038" stroke-width="1.5"/>'
+      + '<path d="' + sourcils + '" fill="none" stroke="#a9a49b" stroke-width="3.2" stroke-linecap="round"/>'
+      + '<path d="M-20.4 0Q-22 -10 -18 -15Q-17 -9 -14.5 -6.5ZM20.4 0Q22 -10 18 -15Q17 -9 14.5 -6.5Z" fill="#bdb8ae"/>'
+      + '<g transform="rotate(-8 0 -22)"><ellipse cx="0" cy="-19" rx="23.5" ry="7" fill="#2c2c36"/><path d="M-23 -19Q-21 -32 0 -33.5Q21 -32 23 -19Z" fill="#2c2c36"/>'
+      + '<path d="M0 -33.2L1.4 -38.4" stroke="#2c2c36" stroke-width="2.6" stroke-linecap="round"/><path d="M-14 -27Q-6 -31.4 4 -30.8" stroke="#45454f" stroke-width="2" fill="none" stroke-linecap="round"/></g>';
+  }
+  // son corps (dans le repère de sa tête) : la veste marron, la chemise, la poche où finit le CD
+  const GERARD_CORPS = '<path d="M-46 76L-44 46Q-42 33 0 29Q42 33 44 46L46 76Z" fill="#a8855a"/>'
+    + '<path d="M-44 46Q-47 60 -46 76M44 46Q47 60 46 76" stroke="#94734b" stroke-width="2" fill="none"/>'
+    + '<path d="M-8 14L-8 30L0 52L8 30L8 14Z" fill="#f4f1e8"/>'
+    + '<path d="M-8 14L-8 28Q0 33 8 28L8 14Z" fill="#e3b18c"/>'
+    + '<path d="M-7.5 28.5L-2.5 36L0 31.5ZM7.5 28.5L2.5 36L0 31.5Z" fill="#e2ddcf"/>'
+    + '<path d="M-7.5 29L0 52M7.5 29L0 52" stroke="#8d6d45" stroke-width="1.8"/>'
+    + '<circle cx="0" cy="49" r="1.4" fill="#5e4a30"/><circle cx="0" cy="61" r="1.4" fill="#5e4a30"/>'
+    + '<path d="M-31 45H-17" stroke="#8d6d45" stroke-width="1.6" stroke-linecap="round"/>';
+  // ses bras, et ses mains posées sur le rebord du comptoir (dans la scène)
+  const GERARD_MAINS = '<g stroke-linecap="round" fill="none"><path d="M218 146Q211 172 240 184" stroke="#94734b" stroke-width="16"/><path d="M218 146Q211 172 240 184" stroke="#a8855a" stroke-width="13"/>'
+    + '<path d="M318 146Q325 172 296 184" stroke="#94734b" stroke-width="16"/><path d="M318 146Q325 172 296 184" stroke="#a8855a" stroke-width="13"/></g>'
+    + [244, 292].map((x, i) => '<g transform="translate(' + x + ' 188)' + (i ? ' scale(-1 1)' : '') + '">'
+      + '<path d="M-9 -4Q-9 -9 -3 -9H5Q10 -9 10 -4V3Q10 6.5 6.5 6.5H-5.5Q-9 6.5 -9 3Z" fill="#f2caa7"/>'
+      + '<path d="M-3 1.2V6M1 1.2V6M5 1.2V6" stroke="#d9a888" stroke-width=".9" stroke-linecap="round"/><path d="M-9 -7.4H10" stroke="#f4f1e8" stroke-width="2.4" stroke-linecap="round"/></g>').join('');
+  // les articles du tapis, dessinés autour du milieu de leur base
+  const CS_CD = '<g transform="translate(-20 -37)">'
+    + '<rect x="2.5" y="3" width="40" height="36" rx="2" fill="#000" opacity=".2"/>'
+    + '<rect width="40" height="36" rx="2" fill="#d36f35"/><rect width="40" height="17" rx="2" fill="#e8964a"/><rect y="12" width="40" height="5" fill="#e8964a"/>'
+    + '<circle cx="34" cy="7" r="4" fill="#ffd27a" opacity=".8"/>'
+    + '<path d="M13 36Q14 24 23 23Q32 24 33 36Z" fill="#3a2a22"/><circle cx="23" cy="17" r="6.2" fill="#3a2a22"/>'
+    + '<path d="M14.2 13.4Q23 5 31.8 13.4Z" fill="#241913"/><path d="M11.6 13.6H34.4" stroke="#241913" stroke-width="2.4" stroke-linecap="round"/>'
+    + '<rect x="5" y="27" width="16" height="6.4" rx="1" fill="#f2cf3b"/>'
+    + '<text x="13" y="32" text-anchor="middle" font-family="Figtree,Arial,sans-serif" font-weight="900" font-size="4.4" fill="#1e2944">BEST OF</text>'
+    + '<text x="7" y="7.6" font-family="Figtree,Arial,sans-serif" font-weight="900" font-size="5" fill="#fffdf8" letter-spacing=".2">C. MAÉ</text>'
+    + '<rect width="5" height="36" fill="#fff" opacity=".32"/><path d="M5 0V36" stroke="#fff" stroke-width=".7" opacity=".6"/>'
+    + '<path d="M8 2.2H26" stroke="#fff" stroke-width="1.3" opacity=".45" stroke-linecap="round"/></g>';
+  const CS_SKOUAT = '<use href="#skouat-dort" xlink:href="#skouat-dort" x="-36" y="-56" width="72" height="58"/>'
+    + '<g class="zz" fill="#5d6b80" font-family="Fraunces,Georgia,serif" font-style="italic" font-weight="600"><text x="16" y="-50" font-size="11">z</text><text x="25" y="-60" font-size="8">z</text></g>';
+  const csKikiBoule = () => '<g transform="translate(0 -10) scale(.82)">'
+    + '<path d="M30 6Q48 3 58 12L54 19Q45 12 31 14Z" fill="#f1e9db" stroke="#ddd0bb" stroke-width="1.4"/>'
+    + '<path d="M-46 15Q-50 -2 -32 -8Q-21 -20 0 -16Q22 -22 33 -9Q51 -4 46 15Z" fill="#f1e9db" stroke="#ddd0bb" stroke-width="1.6"/>'
+    + '<g fill="#f8f3ea" stroke="#e1d6c4" stroke-width="1">' + [[-34, 4], [-24, -6], [-12, -12], [2, -13], [16, -11], [28, -4], [37, 6], [-28, 10], [-14, 3], [0, 1], [14, 4], [26, 10], [-4, 11], [8, 12]]
+      .map((q) => '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="3.6"/>').join('') + '</g></g>'
+    + '<g transform="translate(-2 -22) scale(1.3)">' + KIKI_DORT + '</g>';
+  const csKikiDort = () => '<g transform="translate(0 -14) scale(1.4)">' + KIKI_DORT + '</g>';
+  const CS_KIKI_DOS = '<g transform="translate(0 -3)">'
+    + '<path class="k-queue-dos" d="M10 -6Q26 -12 24 -32Q23 -42 29 -46" stroke="#16151b" stroke-width="5.4" fill="none" stroke-linecap="round"/>'
+    + '<ellipse cx="0" cy="-16" rx="17" ry="15" fill="#16151b"/><circle cx="0" cy="-38" r="11" fill="#16151b"/>'
+    + '<path d="M-9.4 -43L-11.6 -56L-2.4 -47ZM9.4 -43L11.6 -56L2.4 -47Z" fill="#16151b"/>'
+    + '<path d="M-12 -4Q-14 2 -8 3H-2Q-4 -2 -3 -5ZM12 -4Q14 2 8 3H2Q4 -2 3 -5Z" fill="#16151b"/><path d="M-5 -36Q0 -34 5 -36" stroke="#34323f" stroke-width="1.6" fill="none" stroke-linecap="round"/></g>';
+  // le tuteur assis (et, par-dessus, ce qui lui arrive : ses yeux de chien battu, la carte dans la gueule, ce que lui
+  // donne son nom), dans le repère de son dessin (120 × 120)
+  const CS_CHIEN = '<use href="#dessin-tuteur" xlink:href="#dessin-tuteur" x="-46" y="-88" width="92" height="92"/>'
+    + '<g transform="translate(-46 -88) scale(.7667)">'
+    + '<g class="cs-touffes" style="display:none" fill="' + BOULE_B + '" stroke="' + BOULE_T + '" stroke-width="1">' + [[44, 69], [50, 75], [57, 78], [65, 78], [72, 75], [78, 69]].map((q) => '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="5.6"/>').join('') + '</g>'
+    + '<g class="cs-yeux" style="display:none">'
+    + '<ellipse cx="47" cy="29.6" rx="4.2" ry="2.2" fill="#b86a35" transform="rotate(-22 47 29.6)"/><ellipse cx="75" cy="29.6" rx="4.2" ry="2.2" fill="#b86a35" transform="rotate(22 75 29.6)"/>'
+    + '<circle cx="50.5" cy="38.4" r="5.6" fill="#6fb3d9"/><circle cx="50.5" cy="38.8" r="3.9" fill="#1f2a36"/><circle cx="52.3" cy="36.6" r="1.8" fill="#fff"/><circle cx="48.9" cy="40.4" r=".9" fill="#fff"/>'
+    + '<circle cx="71.5" cy="38.4" r="5.6" fill="#5a3418"/><circle cx="71.5" cy="38.8" r="3.9" fill="#21130a"/><circle cx="73.3" cy="36.6" r="1.8" fill="#fff"/><circle cx="69.9" cy="40.4" r=".9" fill="#fff"/></g>'
+    + '<g class="cs-lunettes" style="display:none"><use href="#lunettes-chad" xlink:href="#lunettes-chad" x="11" y="-7" width="100" height="100"/></g>'
+    + '<g class="cs-gueule" style="display:none"><g transform="translate(47 57) rotate(-8) scale(.09)">' + carteFid('') + '</g></g>'
+    + '<g class="cs-coeurs"></g>'
+    + '</g>';
+  // la caisse, de son côté : Gérard en face, le tapis à gauche, le laser au milieu, l'aire d'emballage à droite
+  const CS = { BASE: 232, ATTENTE: 112, LASER: 212, EMB: 304, CHIEN: 314, CARTE: [150, 229] };
+  function sceneCaisse() {
+    // les rayons du magasin, au fond (des disques et des livres)
+    const teintes = ['#c94f3f', '#2f5d8a', '#e2b33c', '#4f7a4a', '#7d4f8a', '#d9d1c1', '#1e2944', '#d07a3a', '#5c8fa8', '#a83a5a', '#efe6d4'];
+    let rayons = '', k = 7;
+    [66, 108, 150].forEach((y) => {
+      for (let x = -3; x < 360;) {
+        k = (k * 37 + 11) % 101;
+        const w = 4 + (k % 4), h = 24 + (k % 10);
+        rayons += '<rect x="' + x.toFixed(1) + '" y="' + (y - h) + '" width="' + w + '" height="' + h + '" fill="' + teintes[k % teintes.length] + '"/>';
+        x += w + (k % 6 === 0 ? 4 : 0.7);
+      }
+      rayons += '<rect x="0" y="' + y + '" width="360" height="4" fill="#cbb894"/><rect x="0" y="' + (y + 4) + '" width="360" height="2" fill="#b39d76"/>';
+    });
+    const cotes = Array.from({ length: 16 }, (_, i) => 'M' + (i * 14 - 14) + ' 199V239').join('');
+    const pieces = [[150, 258], [160, 259], [171, 258], [182, 259.4], [196, 258], [209, 259], [222, 258.4], [235, 259]]
+      .map((q, i) => '<ellipse cx="' + q[0] + '" cy="' + q[1] + '" rx="5" ry="2.2" fill="' + (i % 3 ? '#d9b24a' : '#c9cfd6') + '"/>').join('');
+    return '<svg viewBox="0 0 360 300" aria-hidden="true">'
+      + '<defs><linearGradient id="cs-mur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5ecda"/><stop offset="1" stop-color="#e6d7bc"/></linearGradient>'
+      + '<linearGradient id="cs-inox" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef2f5"/><stop offset="1" stop-color="#bdc6cf"/></linearGradient>'
+      + '<linearGradient id="cs-face" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#93a0ad"/><stop offset="1" stop-color="#6f7c8a"/></linearGradient>'
+      + '<linearGradient id="cs-vitre" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2c3947"/><stop offset="1" stop-color="#11171f"/></linearGradient>'
+      + '<radialGradient id="cs-lueur"><stop offset="0" stop-color="#fff3b0" stop-opacity=".95"/><stop offset="1" stop-color="#fff3b0" stop-opacity="0"/></radialGradient>'
+      + '<clipPath id="cs-clip-tapis"><rect x="0" y="198" width="182" height="42"/></clipPath></defs>'
+      // le magasin, au fond
+      + '<rect width="360" height="300" fill="url(#cs-mur)"/>' + rayons
+      + '<rect width="360" height="190" fill="#f5ecda" opacity=".5"/>'
+      + '<rect x="16" y="6" width="250" height="20" rx="3" fill="#1e2944"/>'
+      + '<text x="141" y="20.2" text-anchor="middle" font-family="Figtree,Arial,sans-serif" font-weight="800" font-size="10" letter-spacing="2.4" fill="#fffdf8">DISQUES · LIVRES · JEUX</text>'
+      // la lampe de la caisse n°4, allumée
+      + '<rect x="337" y="0" width="5" height="128" fill="#9aa6b2"/><circle cx="339.5" cy="36" r="30" fill="url(#cs-lueur)"/>'
+      + '<rect x="320" y="18" width="39" height="36" rx="7" fill="#2c3a5c"/><circle cx="339.5" cy="36" r="13.5" fill="#f2cf3b"/>'
+      + '<text x="339.5" y="43" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="800" font-size="20" fill="#1e2944">4</text>'
+      // Gérard, derrière le comptoir
+      + '<g id="cs-g" transform="translate(268 98) scale(1.25)">' + GERARD_CORPS + '<g class="g-tete">' + teteG('neutre') + '</g></g>'
+      // l'écran de la caisse, tourné vers elle
+      + '<rect x="65" y="160" width="10" height="30" fill="#55606c"/>'
+      + '<rect x="12" y="104" width="118" height="60" rx="7" fill="#3b4652"/><rect x="18" y="110" width="106" height="46" rx="3" fill="#0f1a14"/>'
+      + '<text x="22" y="120" font-family="VT323,Courier Prime,monospace" font-size="9" letter-spacing=".6" fill="#5fae76">CAISSE 4 · CLÉMENCE</text>'
+      + '<text id="cs-l1" x="22" y="137" font-family="VT323,Courier Prime,monospace" font-size="14" fill="#8dffa6">BONJOUR</text>'
+      + '<text id="cs-l2" x="120" y="152" text-anchor="end" font-family="VT323,Courier Prime,monospace" font-size="14" fill="#8dffa6"></text>'
+      // la vitre verticale du scanner
+      + '<rect x="190" y="152" width="48" height="40" rx="4" fill="#59636e"/><rect x="194" y="156" width="40" height="34" rx="2" fill="url(#cs-vitre)"/>'
+      + '<path class="cs-laser" d="M199 160L229 186M229 160L199 186M197 173H231" stroke="#ff3b30" stroke-width="1.2"/>'
+      // le rebord du comptoir, et Gérard qui s'y appuie
+      + '<rect y="186" width="360" height="9" fill="#4d5b6b"/><path d="M0 186.7H360" stroke="#73838f" stroke-width="1.3"/>'
+      + GERARD_MAINS
+      // le dessus du comptoir, le tapis (ses côtes défilent quand il avance), le scanner, l'aire d'emballage
+      + '<rect y="195" width="360" height="49" fill="url(#cs-inox)"/>'
+      + '<rect x="0" y="198" width="182" height="42" fill="#2a2c32"/>'
+      + '<g clip-path="url(#cs-clip-tapis)"><path class="cs-cotes" d="' + cotes + '" stroke="#3b3e47" stroke-width="2.2"/></g>'
+      + '<path d="M0 199.4H182" stroke="#4d515b" stroke-width="1.2"/><path d="M0 239H182" stroke="#17181c" stroke-width="1.6"/>'
+      + '<ellipse cx="182" cy="219" rx="5" ry="21" fill="#8b96a2"/><ellipse cx="181.2" cy="219" rx="2" ry="19" fill="#c8d0d8"/>'
+      + '<rect x="188" y="200" width="54" height="40" rx="4" fill="#59636e"/><rect x="192" y="203" width="46" height="34" rx="2" fill="url(#cs-vitre)"/>'
+      + '<path class="cs-laser" d="M196 207L234 233M234 207L196 233M194 220H236" stroke="#ff3b30" stroke-width="1.3"/>'
+      + '<rect class="cs-flash" x="192" y="203" width="46" height="34" rx="2" fill="#ff5a4e"/>'
+      + '<path d="M194 205.5H214" stroke="#fff" stroke-width="1" opacity=".22" stroke-linecap="round"/>'
+      + '<rect x="246" y="200" width="114" height="40" rx="3" fill="#d6dde3"/><path d="M250 208H356M250 216H356M250 224H356M250 232H356" stroke="#c3ccd4" stroke-width="1"/>'
+      // la face avant, et le tiroir-caisse (il s'ouvre quand la carte est vendue)
+      + '<rect y="244" width="360" height="56" fill="url(#cs-face)"/><path d="M0 245H360" stroke="#aab6c2" stroke-width="1.6"/>'
+      + '<rect x="130" y="251" width="124" height="14" fill="#2b323b"/>' + pieces
+      + '<g class="cs-tiroir"><rect x="128" y="254" width="128" height="38" rx="4" fill="#5d6977"/><rect x="134" y="258" width="116" height="30" rx="3" fill="#6b7886"/>'
+      + '<rect x="172" y="268" width="40" height="7" rx="3.5" fill="#3f4955"/><circle cx="234" cy="271.5" r="3" fill="#c9a23a"/></g>'
+      // les articles (posés par le code)
+      + '<g id="cs-art"></g>'
+      + '</svg>';
+  }
+  // les trois noms qu'elle peut lui donner, ce qu'on en dit, et leur petit dessin
+  const CS_NOMS = [['Pépite', 'Pépite. Fondant, coulant.'], ['Moumoute', 'Moumoute. Assorti aux poches.'], ['Giga Chad', 'Giga Chad. Sans voiture.']];
+  const CS_ICONES = {
+    'Pépite': '<svg viewBox="0 0 60 44" aria-hidden="true"><path d="M14 30Q10 20 20 14Q26 6 36 10Q48 10 50 22Q54 32 44 36Q34 42 24 38Q14 38 14 30Z" fill="#e2b33c" stroke="#b88a1c" stroke-width="2"/>'
+      + '<path d="M22 18Q27 13 33 14" stroke="#fff3b0" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M38 28L44 24M30 32L33 27" stroke="#c99a26" stroke-width="1.6" stroke-linecap="round"/><circle cx="44" cy="15" r="1.6" fill="#fffbe0"/></svg>',
+    'Moumoute': '<svg viewBox="0 0 60 44" aria-hidden="true"><g fill="' + BOULE_B + '" stroke="' + BOULE_T + '" stroke-width="1.4">'
+      + [[20, 26, 9], [31, 19, 10], [42, 26, 9], [25, 32, 8], [37, 32, 8]].map((q) => '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="' + q[2] + '"/>').join('') + '</g></svg>',
+    'Giga Chad': '<svg viewBox="28 33 44 22" aria-hidden="true"><use href="#lunettes-chad" xlink:href="#lunettes-chad" x="0" y="0" width="100" height="100"/></svg>',
+  };
   CASES[4] = {
-    // la veille, le casier s'agite : son indice
+    // dans le casier : sa carte de fidélité, au nom du chien
+    get icone() { return '<svg viewBox="0 0 300 190" aria-hidden="true">' + carteFid(nomChien()) + '</svg>'; },
+    // la veille, le casier fait bip ; quand elle l'ouvre, le laser balaie l'écran
     teaser: { cls: 'bip', son: [['caisse']], dit: 'Demain. Ça fait bip.', annonce: 'Le casier n°4 fait bip.' },
-    icone: '<svg viewBox="0 0 100 70" aria-hidden="true"><use href="#o-carte" xlink:href="#o-carte"/></svg>',
+    ouverture: (b) => ouvertureCaisse(b),
     html: '<div class="f-sur">Casier n°4 · vendredi 4 décembre</div>'
-      + '<h2 class="f-titre" id="f-titre">Formation express</h2>'
-      + '<p class="f-dit">Par le roi des intérimaires, premier vendeur de cartes de fidélité du magasin. Il te le rappelle toutes les cinq minutes.</p>'
-      + '<div class="vente"><svg class="av" viewBox="0 0 100 100" aria-hidden="true"><use href="#av-gerard" xlink:href="#av-gerard"/></svg>'
-      + '<p id="v-gerard"><small>Le client · Gérard</small>« Je viens juste pour un CD de Christophe Maé. »</p>'
-      + '<div class="chien-vient" id="v-chien" hidden><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#dessin-tuteur" xlink:href="#dessin-tuteur"/></svg></div></div>'
-      + '<p class="indice" id="v-consigne">Vends-lui une carte de fidélité.</p>'
-      + '<div class="options" id="v-args"></div>'
-      + '<p class="com" id="v-com"></p>'
+      + '<h2 class="f-titre" id="f-titre">Passage en caisse</h2>'
+      + '<p class="f-dit">Gérard vient juste pour un CD.</p>'
+      + '<div class="caisse" id="cs"></div>'
+      + '<p class="indice" id="cs-indice" hidden></p>'
+      + '<p class="com" id="cs-com"></p>'
+      + '<div class="cs-nom" id="cs-nom" hidden>'
+      + '<div class="cs-carte"><svg viewBox="-4 -2 308 202" aria-hidden="true" id="cs-cf"><rect x="3" y="7" width="300" height="190" rx="18" fill="#1e2944" opacity=".22"/>' + carteFid('') + '</svg></div>'
+      + '<p class="f-dit">Au nom du chien. Il s’appelle comment' + FIN + '?</p>'
+      + '<div class="options trois" id="cs-noms">' + CS_NOMS.map((n) => '<button class="opt" type="button" data-nom="' + n[0] + '">' + CS_ICONES[n[0]] + n[0] + '</button>').join('') + '</div>'
+      + '<p class="com" id="cs-nom-com"></p></div>'
       + '<button class="f-btn" type="button" hidden>Au boulot</button>',
     apres(f) {
-      const args = f.querySelector('#v-args'), g = f.querySelector('#v-gerard');
-      const dire = (t) => { g.innerHTML = '<small>Gérard</small>« ' + t + ' »'; g.classList.remove('appear'); void g.offsetWidth; g.classList.add('appear'); };
-      const tour = (i) => {
-        args.innerHTML = '';
-        if (i < VENTE.length) {
-          VENTE[i].forEach((v) => {
-            const b = document.createElement('button');
-            b.type = 'button'; b.className = 'opt large'; b.textContent = '« ' + v[0] + ' »';
-            b.addEventListener('click', async () => {
-              args.querySelectorAll('.opt').forEach((x) => { x.disabled = true; });
-              b.classList.add('choisi'); dire(v[1]); buzz(8);
-              joue('envoi'); joue(i === 0 ? 'hmhm' : 'pff', 0.25);
-              await wait(1700);
-              tour(i + 1);
-            });
-            args.appendChild(b);
-          });
+      const zone = f.querySelector('#cs');
+      zone.innerHTML = sceneCaisse() + '<div class="cs-bulle" id="cs-bulle" hidden></div>';
+      const svg = zone.querySelector('svg'), arts = svg.querySelector('#cs-art'), bul = zone.querySelector('#cs-bulle');
+      const com = f.querySelector('#cs-com'), indice = f.querySelector('#cs-indice'), panneau = f.querySelector('#cs-nom'), fb = f.querySelector('.f-btn');
+      const l1 = svg.querySelector('#cs-l1'), l2 = svg.querySelector('#cs-l2'), tete = svg.querySelector('#cs-g .g-tete');
+      // la case continue tant que sa feuille est ouverte
+      const vit = () => zone.isConnected && !feuille.hidden;
+      let etat = 'occupe', courant = null, carte = null, chien = null, dansEmb = null, refus = 0, tient = null;
+      const poserEtat = (e) => { etat = e; zone.dataset.etat = e; };
+      poserEtat('occupe');
+      const ecran = (a, b) => { l1.textContent = a; l2.textContent = b || ''; };
+      const visageG = (e) => { tete.innerHTML = teteG(e); };
+      let bulT = 0;
+      const dire = (t, ms) => {
+        clearTimeout(bulT);
+        bul.textContent = t; bul.hidden = false;
+        bul.classList.remove('pop'); void bul.offsetWidth; bul.classList.add('pop');
+        bulT = setTimeout(() => { bul.hidden = true; }, ms || 2300);
+      };
+      const secoueTete = () => { tete.classList.remove('non'); void tete.getBoundingClientRect(); tete.classList.add('non'); };
+      const montrer = (t) => { indice.textContent = t; indice.hidden = false; };
+      // une animation de u = 0 à 1 (tout de suite au bout si les animations sont réduites)
+      const anime = (ms, fn) => new Promise((res) => {
+        if (reduce) { fn(1); res(); return; }
+        const t0 = performance.now();
+        const pas = (now) => { const u = Math.min(1, (now - t0) / ms); fn(u); if (u < 1) requestAnimationFrame(pas); else res(); };
+        requestAnimationFrame(pas);
+      });
+      const lisse = (u) => u * u * (3 - 2 * u), sort = (u) => 1 - Math.pow(1 - u, 3);
+      // un article : où il est (x, y : le milieu de sa base), sa taille, son dessin
+      const poser = (it) => {
+        it.g.setAttribute('transform', 'translate(' + r1(it.x) + ' ' + r1(it.y) + ')' + (it.s !== 1 ? ' scale(' + it.s.toFixed(3) + ')' : ''));
+        it.g.style.opacity = it.o < 1 ? it.o.toFixed(2) : '';
+        if (it === courant || it === carte) zone.dataset.cible = r1(it.x) + ',' + r1(it.y - it.h / 2);
+      };
+      const creer = (dessin, w, h) => {
+        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        g.innerHTML = '<g class="cs-in">' + dessin + '</g>';
+        arts.appendChild(g);
+        const it = { g, in: g.firstChild, x: -80, y: CS.BASE, s: 1, o: 1, w, h };
+        poser(it);
+        return it;
+      };
+      const vers = (it, c, ms, fn) => {
+        const d = { x: it.x, y: it.y, s: it.s, o: it.o };
+        return anime(ms, (u) => { const v = (fn || lisse)(u); Object.keys(c).forEach((k) => { it[k] = d[k] + (c[k] - d[k]) * v; }); poser(it); });
+      };
+      const pousser = (it) => { if (it) vers(it, { x: 440 }, 650, (u) => u * u).then(() => it.g.remove()); };
+      // le tapis avance : l'article arrive (le tuteur, lui, arrive en sautillant)
+      async function arrive(it, saut) {
+        zone.classList.add('roule'); joue('tapis');
+        const x0 = it.x;
+        await anime(1150, (u) => {
+          it.x = x0 + (CS.ATTENTE - x0) * sort(u);
+          it.y = CS.BASE - (saut ? Math.abs(Math.sin(u * Math.PI * 2.5)) * 14 * (1 - u) : 0);
+          poser(it);
+        });
+        zone.classList.remove('roule');
+      }
+      // devant le laser : bip, l'éclair rouge, et l'écran de la caisse
+      function scanner(it) {
+        if (it.scanne) return;
+        it.scanne = true;
+        const fl = svg.querySelector('.cs-flash');
+        fl.classList.remove('bip'); void fl.getBoundingClientRect(); fl.classList.add('bip');
+        joue('caisse', 0, 1); buzz(14);
+        it.bip();
+      }
+      // elle le fait passer devant le laser ; la promesse est tenue quand c'est fait
+      function passage(it, bip) {
+        return new Promise((res) => {
+          it.scanne = false; it.bip = bip; it.fin = res;
+          courant = it; it.in.classList.add('cs-attend'); poser(it);
+          poserEtat('scan');
+        });
+      }
+      async function relache(it) {
+        it.in.classList.remove('cs-attend');
+        if (!it.scanne) {
+          await vers(it, { x: CS.ATTENTE, y: CS.BASE }, 320, sort);
+          it.in.classList.add('cs-attend');
+          montrer('Fais-le glisser jusqu’au laser.');
           return;
         }
-        f.querySelector('#v-consigne').textContent = 'Il te reste un argument.';
-        const b = document.createElement('button');
-        b.type = 'button'; b.className = 'opt large';
-        b.innerHTML = '<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#ch-jp" xlink:href="#ch-jp"/></svg>Le tuteur';
-        b.addEventListener('click', async () => {
-          args.innerHTML = '';
-          f.querySelector('#v-consigne').textContent = '';
-          const c = f.querySelector('#v-chien'); c.hidden = false; c.classList.add('saute');
-          joue('envoi'); joue('wouf', 0.2);
-          await wait(1300);
-          dire('… Bon. Une carte. Pour le chien.');
-          joue('soupir');
-          await wait(1400);
-          const com = f.querySelector('#v-com');
-          com.textContent = 'Carte vendue. Le roi des intérimaires a une concurrente.';
-          joue('kaching');
-          await wait(1100);
-          const cite = document.createElement('p');
-          cite.className = 'com appear';
-          cite.textContent = 'Tu te sers du chien. C’est moche.';
-          com.parentNode.insertBefore(cite, com.nextSibling);
-          const fb = f.querySelector('.f-btn'); fb.hidden = false; fb.classList.add('appear');
-          cite.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
+        courant = null; poserEtat('occupe');
+        indice.hidden = true;
+        it.fin();
+      }
+      // un simple toucher (ou les essais) : l'article passe tout seul
+      async function autoScan() {
+        const it = courant;
+        if (!it || tient !== null || etat !== 'scan') return;
+        tient = 'seul'; poserEtat('occupe');
+        it.in.classList.remove('cs-attend');
+        const x0 = it.x;
+        await anime(560, (u) => {
+          it.x = x0 + (CS.LASER + 24 - x0) * lisse(u); it.y = CS.BASE - Math.sin(u * Math.PI) * 9; poser(it);
+          if (!it.scanne && it.x >= CS.LASER) scanner(it);
         });
-        args.appendChild(b);
+        if (!it.scanne) scanner(it);
+        it.y = CS.BASE; poser(it);
+        tient = null;
+        relache(it);
+      }
+      // la carte de fidélité : à Gérard (il refuse), puis au chien
+      const dansChien = (x, y) => chien && x > CS.CHIEN - 44 && x < CS.CHIEN + 44 && y > CS.BASE - 96 && y < CS.BASE + 10;
+      async function revientCarte() { await vers(carte, { x: CS.CARTE[0], y: CS.CARTE[1] }, 320, sort); carte.in.classList.add('cs-attend'); }
+      async function offrir() {
+        poserEtat('occupe');
+        carte.in.classList.remove('cs-attend');
+        await vers(carte, { x: 268, y: 192 }, 300, sort);
+        refus++;
+        secoueTete();
+        if (refus === 1) { visageG('non'); dire('Non.'); joue('hmhm'); }
+        else if (refus === 2) { visageG('pff'); dire('Je ne crois pas aux pourcentages.', 2800); joue('pff'); }
+        else { visageG('non'); dire('Toujours non.'); joue('hmhm'); }
+        await wait(500);
+        await revientCarte();
+        if (!vit()) return;
+        visageG('neutre');
+        if (refus >= 2) {
+          montrer('Il te reste un argument' + FIN + ': ' + leTuteur() + '.');
+          chien.in.classList.add('invite');
+          if (refus === 2) joue('wouf', 0.4);
+        } else montrer('Propose-la encore.');
+        poserEtat('carte');
+      }
+      async function donnerAuChien() {
+        if (etat !== 'carte') return;
+        poserEtat('occupe');
+        indice.hidden = true;
+        chien.in.classList.remove('invite');
+        carte.in.classList.remove('cs-attend');
+        await vers(carte, { x: CS.CHIEN + 4, y: CS.BASE - 28, s: 0.7 }, 380, sort);
+        carte.g.remove(); carte = null;
+        chien.in.querySelector('.cs-gueule').style.display = '';
+        joue('pop');
+        await wait(400);
+        if (!vit()) return;
+        // ses yeux de chien battu, tournés vers Gérard
+        chien.in.classList.add('supplie');
+        chien.in.querySelector('.cs-yeux').style.display = '';
+        joue('gemit');
+        // Gérard fond
+        setTimeout(() => { if (vit() && etat === 'occupe') visageG('doux'); }, 550);
+        await wait(1300);
+        if (!vit()) return;
+        visageG('cede'); joue('soupir');
+        dire('… Bon. Une carte. Pour le chien.', 2800);
+        await wait(2000);
+        if (!vit()) return;
+        // vendue : ka-ching, le tiroir s'ouvre
+        svg.querySelector('.cs-tiroir').classList.add('ouvert');
+        joue('kaching'); buzz([12, 40, 20]);
+        ecran('CARTE FIDÉLITÉ', 'VENDUE');
+        chien.in.classList.remove('supplie'); chien.in.querySelector('.cs-yeux').style.display = 'none';
+        visageG('neutre');
+        com.textContent = 'Carte vendue. Le roi des intérimaires a une concurrente.';
+        await wait(2300);
+        if (!vit()) return;
+        const cite = document.createElement('p');
+        cite.className = 'com cite appear'; cite.textContent = 'Tu te sers du chien. C’est moche.';
+        com.parentNode.insertBefore(cite, com.nextSibling);
+        cite.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
+        await wait(1900);
+        if (!vit()) return;
+        // la carte est à son nom : il lui en faut un
+        panneau.hidden = false; panneau.classList.add('appear');
+        joue('bulle');
+        panneau.scrollIntoView({ block: 'end', behavior: reduce ? 'auto' : 'smooth' });
+        poserEtat('nom');
+      }
+      async function lacheCarte() {
+        if (carte.x > 186) {
+          if (refus >= 2 && dansChien(carte.x, carte.y - 10)) { donnerAuChien(); return; }
+          offrir(); return;
+        }
+        await revientCarte();
+      }
+      // au doigt : elle prend l'article qui attend (ou la carte), le fait glisser, le lâche
+      const pointSvg = (e) => { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); };
+      let pris = null, dx = 0, dy = 0, p0 = null, bouge = 0;
+      zone.addEventListener('pointerdown', (e) => {
+        if (tient !== null) return;
+        const p = pointSvg(e);
+        let it = null;
+        if (etat === 'scan' && courant && Math.abs(p.x - courant.x) < courant.w / 2 + 18 && p.y > courant.y - courant.h - 18 && p.y < courant.y + 16) it = courant;
+        else if (etat === 'carte' && carte && Math.abs(p.x - carte.x) < 34 && p.y > carte.y - 36 && p.y < carte.y + 16) it = carte;
+        else if (etat === 'carte' && refus >= 2 && dansChien(p.x, p.y)) { e.preventDefault(); donnerAuChien(); return; }
+        if (!it) return;
+        e.preventDefault();
+        tient = e.pointerId; pris = it; dx = it.x - p.x; dy = it.y - p.y; p0 = p; bouge = 0;
+        try { zone.setPointerCapture(e.pointerId); } catch (x) {}
+        it.in.classList.remove('cs-attend');
+      });
+      zone.addEventListener('pointermove', (e) => {
+        if (tient !== e.pointerId) return;
+        const p = pointSvg(e), it = pris;
+        bouge = Math.max(bouge, Math.hypot(p.x - p0.x, p.y - p0.y));
+        if (it === carte) { it.x = Math.max(20, Math.min(345, p.x + dx)); it.y = Math.max(130, Math.min(250, p.y + dy)); }
+        else {
+          it.x = Math.max(30, Math.min(330, p.x + dx)); it.y = Math.max(CS.BASE - 14, Math.min(CS.BASE, p.y + dy));
+          if (!it.scanne && it.x >= CS.LASER) scanner(it);
+        }
+        poser(it);
+      });
+      const lache = (e) => {
+        if (tient !== e.pointerId) return;
+        tient = null;
+        const it = pris; pris = null;
+        if (it === carte) {
+          if (bouge < 5) { if (refus >= 2) donnerAuChien(); else offrir(); }
+          else lacheCarte();
+          return;
+        }
+        if (bouge < 5) { autoScan(); return; }
+        relache(it);
       };
-      tour(0);
+      zone.addEventListener('pointerup', lache);
+      zone.addEventListener('pointercancel', lache);
+      // pour les essais (un clic sans pointeur) : l'étape suivante se fait toute seule
+      zone.addEventListener('click', (e) => {
+        if (e.detail !== 0) return;
+        if (etat === 'scan') autoScan();
+        else if (etat === 'carte') { if (refus >= 2) donnerAuChien(); else offrir(); }
+      });
+      // Kiki : dans LA BOULE s'il l'a gardée le 3 ; de dos s'il boude ; endormi sinon
+      const KIKI = memo.boule === 'kiki'
+        ? { dessin: csKikiBoule(), w: 80, h: 44, com: 'Kiki voyage en LA BOULE.', ecran: ['KIKI + LA BOULE', 'PAS À VENDRE'], son: 'mrrp' }
+        : memo.boule === 'elle'
+          ? { dessin: CS_KIKI_DOS, w: 40, h: 62, com: 'Kiki te boude encore. Il passe quand même.', ecran: ['KIKI (BOUDE)', 'PAS À VENDRE'], son: 'feule' }
+          : { dessin: csKikiDort(), w: 56, h: 32, com: 'Kiki dort sur le tapis.', ecran: ['KIKI', 'PAS À VENDRE'], son: 'mrrp' };
+      // le déroulé
+      (async () => {
+        await wait(650);
+        if (!vit()) return;
+        // 1. le CD de Gérard
+        const cd = creer(CS_CD, 40, 38);
+        await arrive(cd);
+        if (!vit()) return;
+        montrer('Fais glisser ses articles devant le laser.');
+        await passage(cd, () => ecran('CD C. MAÉ', '15,99 €'));
+        if (!vit()) return;
+        await vers(cd, { x: 244, y: 158, s: 0.5, o: 0 }, 520);
+        cd.g.remove();
+        dire('Juste ça.'); joue('gerard', 0, 1);
+        await wait(1500);
+        if (!vit()) return;
+        // 2. Skouat fait la sieste sur le tapis
+        const sk = creer(CS_SKOUAT, 64, 50);
+        com.textContent = 'Skouat fait la sieste sur le tapis.';
+        await arrive(sk);
+        if (!vit()) return;
+        joue('ronfle');
+        await passage(sk, () => { ecran('SKOUAT (SIESTE)', '0,00 €'); joue('ronfle', 0.2); });
+        if (!vit()) return;
+        await vers(sk, { x: CS.EMB, y: CS.BASE }, 480, sort);
+        dansEmb = sk;
+        secoueTete(); visageG('non'); dire('Pas à moi.'); joue('gerard', 0, 2);
+        await wait(1500);
+        if (!vit()) return;
+        // 3. Kiki
+        visageG('neutre');
+        const ki = creer(KIKI.dessin, KIKI.w, KIKI.h);
+        com.textContent = KIKI.com;
+        await arrive(ki);
+        if (!vit()) return;
+        await passage(ki, () => { ecran(KIKI.ecran[0], KIKI.ecran[1]); joue(KIKI.son, 0.1); });
+        if (!vit()) return;
+        pousser(dansEmb);
+        await vers(ki, { x: CS.EMB, y: CS.BASE }, 480, sort);
+        dansEmb = ki;
+        secoueTete(); visageG('non'); dire('Pas à moi non plus.'); joue('gerard', 0, 3);
+        await wait(1500);
+        if (!vit()) return;
+        // 4. le tuteur, monté tout seul sur le tapis
+        visageG('neutre');
+        chien = creer(CS_CHIEN, 80, 88);
+        com.textContent = leTuteur(true) + ' monte tout seul sur le tapis.';
+        joue('pattes');
+        await arrive(chien, true);
+        if (!vit()) return;
+        joue('wouf');
+        await passage(chien, () => { ecran('BERGER AMÉRICAIN', 'INESTIMABLE'); joue('wouf', 0.15); });
+        if (!vit()) return;
+        pousser(dansEmb); dansEmb = null;
+        await vers(chien, { x: CS.CHIEN, y: CS.BASE + 2 }, 520, sort);
+        visageG('doux'); dire('… Lui, je le prendrais bien.', 2600); joue('gerard', 0, 4);
+        await wait(2100);
+        if (!vit()) return;
+        // le total, puis la carte de fidélité
+        visageG('neutre');
+        ecran('TOTAL', '15,99 €'); joue('caisse', 0, 1);
+        com.textContent = '';
+        await wait(800);
+        if (!vit()) return;
+        carte = creer('<g transform="translate(-18 -23) scale(.12)">' + carteFid('') + '</g>', 36, 23);
+        carte.x = CS.CARTE[0]; carte.y = CS.CARTE[1]; carte.s = 0.3; poser(carte);
+        joue('pop');
+        await vers(carte, { s: 1 }, 300, sort);
+        carte.in.classList.add('cs-attend');
+        montrer('Propose-lui la carte de fidélité.');
+        poserEtat('carte');
+      })();
+      // son nom : il s'imprime sur la carte, et il le garde
+      panneau.querySelectorAll('#cs-noms .opt').forEach((b) => b.addEventListener('click', async () => {
+        if (etat !== 'nom') return;
+        poserEtat('fin');
+        const nom = b.dataset.nom;
+        memo.chien = nom; sauver();
+        panneau.querySelectorAll('#cs-noms .opt').forEach((x) => { x.disabled = true; x.classList.toggle('choisi', x === b); });
+        buzz(8);
+        const cf = panneau.querySelector('#cs-cf'), t = cf.querySelector('.cf-nom'), vide = cf.querySelector('.cf-vide');
+        if (vide) vide.remove();
+        t.setAttribute('font-size', nom.length > 7 ? '26' : '30');
+        for (let i = 1; i <= nom.length; i++) { t.textContent = nom.slice(0, i).toUpperCase(); joue('tic'); await wait(75); }
+        cf.querySelector('.cf-deco').innerHTML = decoCarte(nom);
+        // dans le casier n°4, et au vestiaire
+        const ic = document.querySelector('.casier[data-n="4"] .contenu');
+        if (ic) ic.innerHTML = CASES[4].icone;
+        majTuteur();
+        // il réagit à son nom
+        const ci = chien.in;
+        if (nom === 'Pépite') {
+          ci.querySelector('.cs-coeurs').innerHTML = [[38, 22, 0], [61, 8, 0.35], [84, 22, 0.7]].map((q) => '<g transform="translate(' + q[0] + ' ' + q[1] + ')"><path class="cs-coeur" style="animation-delay:' + q[2] + 's" d="M0 -2C-3 -7 -10 -5 -9 1C-8 6 0 10 0 10C0 10 8 6 9 1C10 -5 3 -7 0 -2Z" fill="#e8748a"/></g>').join('');
+          joue('wouf');
+        } else if (nom === 'Moumoute') {
+          ci.querySelector('.cs-touffes').style.display = ''; ci.classList.add('gonfle'); joue('pouet');
+        } else {
+          ci.querySelector('.cs-lunettes').style.display = ''; joue('fanfare');
+        }
+        panneau.querySelector('#cs-nom-com').textContent = (CS_NOMS.find((n) => n[0] === nom) || [nom, nom + '.'])[1];
+        await wait(1400);
+        fb.hidden = false; fb.classList.add('appear');
+        fb.scrollIntoView({ block: 'end', behavior: reduce ? 'auto' : 'smooth' });
+      }));
     },
   };
 
@@ -3859,14 +4470,14 @@ a.f-btn{text-align:center;text-decoration:none}
         if (etape === 1) com.textContent = 'Ça repart.';
         if (etape === 2) { com.textContent = 'Ça repart. En fontaine.'; joue('fontaine', 0.1); }
         if (etape < 3) { occupe = false; return; }
-        com.textContent = 'Le tuteur est trempé.';
+        com.textContent = leTuteur(true) + ' est trempé.';
         joue('fontaine', 0.1);
         indice.hidden = true;
         await wait(800);
         chien.classList.add('secoue-c'); joue('trempe');
         await wait(1000);
         // le tuteur prend les choses en main
-        com.textContent = 'Le tuteur prend les choses en main.';
+        com.textContent = leTuteur(true) + ' prend les choses en main.';
         chien.classList.remove('secoue-c'); chien.classList.add('leche');
         await wait(420);
         langue.classList.add('vu'); joue('slurp');
@@ -3911,7 +4522,7 @@ a.f-btn{text-align:center;text-decoration:none}
   const BAR_FIGURES = [
     { b: 'Le lancer de bouteille', fin: 'Le lancer de bouteille. Il voulait t’impressionner.' },
     { b: 'Le shaker', fin: 'Le shaker. Désolé pour l’écran.' },
-    { b: 'Les glaçons', fin: 'Les glaçons. Le tuteur en a attrapé un.' },
+    { b: 'Les glaçons', get fin() { return 'Les glaçons. ' + leTuteur(true) + ' en a attrapé un.'; } },
     { b: 'Le citron', fin: 'Le citron. Il pleure encore. C’est sa semaine.' },
   ];
   function sceneBar() {
@@ -4168,7 +4779,7 @@ a.f-btn{text-align:center;text-decoration:none}
       + '<text x="46" y="92" text-anchor="middle" font-family="Caveat,cursive" font-weight="700" font-size="17" fill="#2c2c34">poils tigrés</text><circle cx="46" cy="5" r="3.8" fill="#e8453c" stroke="#9c2a24" stroke-width=".8"/></g>'
       + '<text x="180" y="124" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="38" letter-spacing="2" fill="#c33a2f" stroke="#fbfaf6" stroke-width="5" paint-order="stroke">QUI ?</text>'
       + '<g class="polaroid" data-s="kiki">' + polaroid(18, 158, -3, '<use href="#av-kiki" xlink:href="#av-kiki" x="6" y="6" width="54" height="54"/>', 'Kiki') + '</g>'
-      + '<g class="polaroid" data-s="tuteur">' + polaroid(103, 158, 2, fondRond('#dfe8f2') + '<use href="#ch-jp-tete" xlink:href="#ch-jp-tete" x="5" y="5" width="56" height="56"/>', 'Le tuteur') + '</g>'
+      + '<g class="polaroid" data-s="tuteur">' + polaroid(103, 158, 2, fondRond('#dfe8f2') + '<use href="#ch-jp-tete" xlink:href="#ch-jp-tete" x="5" y="5" width="56" height="56"/>', leTuteur(true)) + '</g>'
       + '<g class="polaroid" data-s="gerard">' + polaroid(188, 158, -2, '<use href="#av-gerard" xlink:href="#av-gerard" x="6" y="6" width="54" height="54"/>', 'Gérard') + '</g>'
       + '<g class="polaroid" data-s="skouat">' + polaroid(273, 158, 3, fondRond('#f0e6d6') + '<use href="#skouat-dort" xlink:href="#skouat-dort" x="4" y="12" width="58" height="47"/>', 'Skouat') + '</g></g>'
       // 4. le verdict
@@ -4186,7 +4797,7 @@ a.f-btn{text-align:center;text-decoration:none}
   }
   const ENQ_NON = {
     kiki: 'Kiki est vexé. Lui, il fait tomber les choses. Il ne les mange pas.',
-    tuteur: 'Le tuteur te fait ses yeux de chien battu. Il était avec toi.',
+    get tuteur() { return leTuteur(true) + ' te fait ses yeux de chien battu. Il était avec toi.'; },
     gerard: 'Gérard : « Je dormais. Contraint et forcé. »',
   };
   CASES[9] = {
@@ -4436,7 +5047,7 @@ a.f-btn{text-align:center;text-decoration:none}
           placer(chien, 214, 150); joue('pattes');
           await wait(700);
           gueule.classList.remove('vu'); g.classList.remove('sans'); joue('wouf');
-          com.textContent = 'Le tuteur te la ramène. Avec un peu de bave.';
+          com.textContent = leTuteur(true) + ' te la ramène. Avec un peu de bave.';
           await wait(400);
           placer(chien, 40, 152);
           await wait(650);
@@ -4488,7 +5099,7 @@ a.f-btn{text-align:center;text-decoration:none}
   const PH_POSES = [['sourit', '😊 Sourire'], ['grimace', '😜 Grimace'], ['clin', '😉 Clin d’œil'], ['bisou', '😘 Bisou']];
   const PH_BOMBES = [
     { dit: 'Skouat s’est endormi sur ta tête.', son: 'ronfle' },
-    { dit: 'Le tuteur a léché l’objectif.', son: 'slurp' },
+    { get dit() { return leTuteur(true) + ' a léché l’objectif.'; }, son: 'slurp' },
     { dit: 'Kiki s’est assis devant. De dos.', son: 'mrrp' },
     { dit: 'Le secrétaire s’incruste. Il rougit déjà.', son: 'rougit' },
   ];
@@ -4695,7 +5306,7 @@ a.f-btn{text-align:center;text-decoration:none}
     // les essais du son, hors ligne : chaque son mesuré (pic et niveau moyen sur 3 s, de 0 à 1), chaque variante à part…
     sons: async () => {
       const r = {};
-      const VAR = { casquette: CQ.map((c) => c.id), rougit: [1, 2, 3, 4, 5], objet: ['boule', 'poches', 'plaid', 'choco'], thermo: [[11, 16], [16, 21]], etire: [1, 2, 3], boing: [1, 2, 3], appel: [1, 2], coup: BRUITS, sanglot: [0, 1, 2, 3], bip: [1, 2] };
+      const VAR = { casquette: CQ.map((c) => c.id), rougit: [1, 2, 3, 4, 5], objet: ['boule', 'poches', 'plaid', 'choco'], thermo: [[11, 16], [16, 21]], etire: [1, 2, 3], boing: [1, 2, 3], appel: [1, 2], coup: BRUITS, sanglot: [0, 1, 2, 3], bip: [1, 2], caisse: [2, 1], gerard: [1, 2, 3, 4] };
       for (const nom of Object.keys(SONS)) for (const p of VAR[nom] || [undefined]) {
         const a = new OfflineAudioContext(1, 44100 * 3, 44100);
         SONS[nom](a, a.destination, 0.02, p);
@@ -4717,15 +5328,21 @@ a.f-btn{text-align:center;text-decoration:none}
         // casier n°3 : le frigo, Kiki tiré trois fois, LA BOULE, Kiki qui coule dedans, le dégel
         ['frigo', 32.2], ['etire', 34.2, 1], ['boing', 34.8, 1], ['etire', 35.5, 2], ['boing', 36.1, 2], ['etire', 36.9, 3], ['boing', 37.6, 3],
         ['objet', 38.7, 'boule'], ['coule', 39.5], ['degel', 40.6],
-        // casier n°4 : deux refus de Gérard, le chien, le soupir, la vente
-        ['envoi', 42.0], ['hmhm', 42.25], ['envoi', 43.5], ['pff', 43.75], ['envoi', 45.0], ['wouf', 45.2], ['soupir', 46.3], ['kaching', 47.7],
+        // casier n°4 : le laser et l'étiquette ; le CD, Skouat, Kiki (qui boude), le tuteur ; la carte refusée deux fois, le chien, la vente, son nom
+        ['laser', 42.0], ['caisse', 42.8, 1], ['etiquette', 42.85], ['tapis', 44.2], ['caisse', 45.8, 1], ['gerard', 46.6, 1],
+        ['tapis', 48.0], ['ronfle', 49.0], ['caisse', 50.4, 1], ['gerard', 51.4, 2], ['tapis', 52.8], ['caisse', 54.4, 1], ['feule', 54.5], ['gerard', 55.6, 3],
+        ['pattes', 57.0], ['tapis', 57.1], ['wouf', 58.4], ['caisse', 59.4, 1], ['gerard', 60.2, 4], ['caisse', 62.0, 1], ['pop', 62.8],
+        ['hmhm', 63.8], ['pff', 65.2], ['wouf', 65.6], ['pop', 66.8], ['gemit', 67.2], ['soupir', 68.6], ['kaching', 70.6],
+        ...Array.from({ length: 9 }, (_, i) => ['tic', 73.6 + i * 0.075]), ['fanfare', 74.4],
+        // les casiers n°5 et 6, après le 4
+        ...[
         // casier n°5 : Mimine ronronne, puis démarre
         ['ronron', 49.6], ['demarre', 51.4],
         // casier n°6 : la BD (huit coups, deux dents, deux K.O.)
         ['menace', 53.4], ['pop', 54.2], ['pop', 55.0], ['pop', 55.8], ['cri', 56.5], ['appel', 57.6, 1], ['grillon', 58.35], ['appel', 60.4, 2],
         ['tombe', 61.0], ['bam', 61.52], ['fanfare', 62.1],
         ...BRUITS.flatMap((b, k) => [['elan', 63.6 + k * 0.62], ['coup', 63.75 + k * 0.62, b]]), ['dent', 64.99], ['dent', 65.61], ['ko', 67.73], ['ko', 68.35], ['gong', 68.8],
-        ['demasque', 69.45], ['cyber', 70.9], ['pop', 71.9], ['trott', 72.9], ['ziou', 73.9], ['ricane', 74.15], ['trombone', 75.4]];
+        ['demasque', 69.45], ['cyber', 70.9], ['pop', 71.9], ['trott', 72.9], ['ziou', 73.9], ['ricane', 74.15], ['trombone', 75.4]].map((x) => [x[0], x[1] + 27.6, x[2]])];
       const fin = Math.max(...L.map((x) => x[1])) + 2.6;
       const a = new OfflineAudioContext(1, Math.ceil(44100 * fin), 44100);
       const c = a.createDynamicsCompressor();
