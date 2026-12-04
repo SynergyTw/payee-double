@@ -1922,7 +1922,78 @@ a.f-btn{text-align:center;text-decoration:none}
   let memo = { ouverts: [], embauche: false };
   try { const s = JSON.parse(localStorage.getItem(CLE) || 'null'); if (s && Array.isArray(s.ouverts)) memo = s; } catch (e) {}
   if (params.has('neuf')) memo = { ouverts: [], embauche: false };
-  const sauver = () => { try { localStorage.setItem(CLE, JSON.stringify(memo)); } catch (e) {} };
+  const sauver = () => { try { localStorage.setItem(CLE, JSON.stringify(memo)); } catch (e) {} suivre(); };
+  /* ---------- le suivi : Enzo est prévenu de ce qu'elle ouvre et de ce qu'elle choisit ---------- */
+  // Chaque casier ouvert et chaque choix gardé dans sa mémoire (et, la première fois, ce qu'elle a déjà fait) partent dans
+  // le Google Sheet d'Enzo (calendrier/src/suivi-apps-script.gs), qui lui envoie un e-mail ; une visite est notée au plus
+  // une fois toutes les deux heures. Rien ne part pendant les essais (?jour, ?heure, ?neuf…, ou la page ouverte depuis
+  // l'ordinateur), ni depuis un téléphone marqué « moi » (?moi, une fois : celui d'Enzo). Avec ?essai-suivi, les
+  // messages partent quand même, marqués « essai ».
+  const SUIVI_URL = 'https://script.google.com/macros/s/AKfycbx0aUQCnW3IMDTHJnOL9MC6-uutKa3Cw41VjLo9TseQUvzabLBOsaKvqyjM8qff6Sup/exec';
+  const CLE_SUIVI = 'payee-double-suivi', CLE_MOI = 'payee-double-moi';
+  if (params.has('moi')) { try { localStorage.setItem(CLE_MOI, '1'); } catch (e) {} }
+  const suiviEssai = location.protocol === 'file:' || ['jour', 'heure', 'neuf', 't', 'reste', 'message', 'fnac'].some((p) => params.has(p));
+  let suiviMoi = false;
+  try { suiviMoi = localStorage.getItem(CLE_MOI) === '1'; } catch (e) {}
+  const suiviPart = () => !!SUIVI_URL && !suiviMoi && (!suiviEssai || params.has('essai-suivi'));
+  const SUIVI_JOURNAL = [];            // pour les essais : ce qui partirait (__cal.suivi())
+  let suiviVu = null;                  // ce qui a déjà été signalé
+  try { suiviVu = JSON.parse(localStorage.getItem(CLE_SUIVI) || 'null'); } catch (e) {}
+  const SUIVI_NOMS = {
+    embauche: ['Son embauche (casier 1)', { true: 'faite' }],
+    casquette: ['Sa casquette (casier 2)', { magasin: 'celle du magasin', bob: 'le bob de Gégé', lutin: 'le bonnet de lutin', chad: 'à l’envers, avec les lunettes teintées' }],
+    boule: ['LA BOULE (casier 3)', { kiki: 'elle la laisse à Kiki', elle: 'elle la reprend' }],
+    chien: ['Le nom du tuteur (casier 4)'],
+    culotte: ['Sa culotte (casier 7)', { lui: '« Garde-la » : il la porte en pochette', elle: '« Rends-la-moi »' }],
+    photomaton: ['Ses poses au photomaton (casier 12)'],
+    mimine: ['Son record au jeu de Mimine (casier 5)'],
+  };
+  const suiviLisible = (k, v) => {
+    const N = SUIVI_NOMS[k], t = N && N[1] && N[1][String(v)];
+    return (N ? N[0] : k) + FIN + ': ' + (t || (Array.isArray(v) ? v.join(', ') : v === true ? 'oui' : String(v)));
+  };
+  function envoyerSuivi(quoi, detail) {
+    const t = maintenant();
+    const corps = { quoi, detail, quand: deux(t.jour) + '/' + deux(t.mois) + ' à ' + deux(t.h) + ':' + deux(t.m), memo };
+    if (suiviEssai || params.has('essai-suivi')) corps.essai = true;
+    SUIVI_JOURNAL.push(corps);
+    if (!suiviPart()) return;
+    try {
+      const b = JSON.stringify(corps);
+      if (navigator.sendBeacon && navigator.sendBeacon(SUIVI_URL, new Blob([b], { type: 'text/plain;charset=utf-8' }))) return;
+      fetch(SUIVI_URL, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: b }).catch(() => {});
+    } catch (e) {}
+  }
+  // ce qu'elle a fait depuis le dernier message : les casiers ouverts, les choix qui ont changé (et son record de Mimine)
+  function suivre() {
+    try {
+      let rec = 0;
+      try { rec = parseInt(localStorage.getItem('mimine-record'), 10) || 0; } catch (e) {}
+      const e = JSON.parse(JSON.stringify(memo));
+      if (rec) e.mimine = (rec / 10).toLocaleString('fr-FR') + ' km';
+      const titre = (n) => {
+        const m = CASES[n] && String(CASES[n].html).match(/id="f-titre">([\s\S]*?)<\/h2>/);
+        return m ? FIN + ': « ' + m[1].replace(/<br>/g, ' ').replace(/<[^>]+>/g, '') + ' »' : '';
+      };
+      if (!suiviVu) {
+        const ouv = e.ouverts.slice().sort((a, b) => a - b);
+        envoyerSuivi('etat', ['Casiers ouverts' + FIN + ': ' + (ouv.length ? ouv.join(', ') : 'aucun')]
+          .concat(Object.keys(e).filter((k) => k !== 'ouverts' && e[k] !== false && e[k] != null).map((k) => suiviLisible(k, e[k]))).join('\n'));
+      } else {
+        e.ouverts.filter((n) => (suiviVu.ouverts || []).indexOf(n) < 0).forEach((n) => envoyerSuivi('casier', 'Casier ' + n + ' ouvert' + titre(n)));
+        Object.keys(e).filter((k) => k !== 'ouverts' && JSON.stringify(e[k]) !== JSON.stringify(suiviVu[k])).forEach((k) => envoyerSuivi('choix', suiviLisible(k, e[k])));
+      }
+      suiviVu = e;
+      if (suiviPart()) localStorage.setItem(CLE_SUIVI, JSON.stringify(e));
+    } catch (x) {}
+  }
+  function visiteSuivi() {
+    let der = 0;
+    try { der = Number(localStorage.getItem(CLE_SUIVI + '-visite')) || 0; } catch (e) {}
+    if (Date.now() - der < 2 * 3600 * 1000) return;
+    if (suiviPart()) { try { localStorage.setItem(CLE_SUIVI + '-visite', String(Date.now())); } catch (e) {} }
+    envoyerSuivi('visite', 'Elle ouvre le calendrier');
+  }
   const ouvert = (n) => memo.ouverts.indexOf(n) >= 0;
   // le nom qu'elle a donné au tuteur le 4 (sur sa carte de fidélité) ; sans nom, c'est « le tuteur »
   const NOMS_CHIEN = ['Pépite', 'Moumoute', 'Giga Chad'];
@@ -5625,7 +5696,12 @@ a.f-btn{text-align:center;text-decoration:none}
   // revenir au bon jour quand l'appli revient au premier plan (minuit passé)
   document.addEventListener('visibilitychange', () => { if (!document.hidden && !$('#s-vestiaire').hidden) etatCasiers(); });
 
+  // le suivi : la visite, puis ce qu'elle a fait depuis le dernier message (son record de Mimine compris)
+  setTimeout(() => { visiteSuivi(); suivre(); }, 1500);
+
   window.__cal = {
+    // pour les essais : les messages du suivi (ce qui partirait chez Enzo)
+    suivi: () => SUIVI_JOURNAL.slice(),
     etat: () => ({ jour: maintenant().n, ouverts: memo.ouverts.slice(), embauche: memo.embauche, ecran: [...document.querySelectorAll('.ecran')].filter((e) => !e.hidden).map((e) => e.id)[0] }),
     vestiaire: () => vestiaire(false),
     reve: (t) => { if (rv && !R.fini && typeof t === 'number' && isFinite(t)) placer(t); return R.T; },
