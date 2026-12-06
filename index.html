@@ -1563,7 +1563,7 @@ a.f-btn{text-align:center;text-decoration:none}
     menace(a, o, t) { cuivre(a, o, t, 147, 0.16, 0.12); cuivre(a, o, t + 0.24, 110, 0.42, 0.13); },
     // une bulle de BD qui apparaît
     pop(a, o, t) { ton(a, o, t, 280, 0.05, 'sine', 0.2, 620, 0.003); souffle(a, o, t, 0.012, 'highpass', 3000, 0.7, 0.07); },
-    // elle : « Pas LA BOULE. »
+    // elle : « Pas Mimine. »
     cri(a, o, t) { voix(a, o, t, [[0, 0.1, 560, 600], [0.14, 0.1, 640, 670], [0.28, 0.3, 730, 600]], 0.075, 2400); },
     // elle appelle à l'aide ; la première fois, ça résonne dans la rue vide
     appel(a, o, t, n) { voix(a, o, t, [[0, 0.13, 470, 500], [0.17, 0.12, 540, 560], [0.33, 0.34, 630, 500]], 0.08, 2200, { ech: n !== 2 }); },
@@ -4304,7 +4304,7 @@ a.f-btn{text-align:center;text-decoration:none}
     + '<rect x="0" y="234" width="360" height="46" fill="#2b2f3d"/><path d="M0 236H360" stroke="#474d61" stroke-width="3"/>'
     + '<path d="M40 236L30 280M120 236L114 280M200 236L198 280M280 236L284 280" stroke="#363b4c" stroke-width="2"/>'
     + '<rect width="360" height="280" fill="url(#bd-trame)"/>'
-    // Clémence, en LA BOULE, avec son sac à main
+    // Clémence, avec son sac à main
     + '<g transform="translate(92 0)">'
     + '<path d="M-21 104Q-27 140 -23 172Q-12 178 0 174Q12 178 23 172Q27 140 21 104Q0 92 -21 104Z" fill="#8d6b46"/>'
     + '<path d="M-16 112Q-20 140 -17 166M16 112Q20 140 17 166M-9 114Q-11 140 -9 170" stroke="#d3b47e" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".85"/>'
@@ -4354,7 +4354,7 @@ a.f-btn{text-align:center;text-decoration:none}
     + '<path d="M-10 -2l6 6m0-6l-6 6M4 -2l6 6m0-6l-6 6" stroke="#111" stroke-width="2" stroke-linecap="round"/><path d="M-8 9q8 -5 16 0" stroke="#5a3a20" stroke-width="3.4" fill="none" stroke-linecap="round"/>'
     + '<ellipse cy="15" rx="4.6" ry="3" fill="#7a3f33"/><path d="M8 4l12 -6" stroke="#f3e2c4" stroke-width="5.4" stroke-linecap="round"/><path d="M8 4l12 -6" stroke="#e3cba3" stroke-width="5.4" stroke-dasharray="1 2.4"/></g>'
     + '<g fill="#f2cf3b" stroke="#111" stroke-width=".8">' + [[30, 14], [56, 10], [96, 16], [122, 12]].map((p) => '<path transform="translate(' + p[0] + ' ' + p[1] + ')" d="M0-6L1.6-1.6L6 0L1.6 1.6L0 6L-1.6 1.6L-6 0L-1.6-1.6Z"/>').join('') + '</g></svg>';
-  const COUPS = ['Coup de cape', 'Carte de fidélité lancée', 'Manchette d’intérimaire', 'Coup de giga chad', 'Prise de cybergendarme', 'Revers de cordon de badge', 'Le coup du roi des intérimaires', 'Coup de LA BOULE'];
+  const COUPS = ['Coup de cape', 'Carte de fidélité lancée', 'Manchette d’intérimaire', 'Coup de giga chad', 'Prise de cybergendarme', 'Revers de cordon de badge', 'Le coup du roi des intérimaires', 'Coup de cringe'];
   const BRUITS = ['PAF', 'BIM', 'POC', 'SBLAF', 'VLAN', 'KLONG', 'BOUM', 'TCHAC'];
   CASES[6] = {
     // la veille, le casier s'agite : son indice
@@ -4405,11 +4405,10 @@ a.f-btn{text-align:center;text-decoration:none}
         bulle('Et ton téléphone.', 79, 41, '', '78%'); joue('pop');
         await wait(1600);
         effacer();
-        bulle('Et LA BOULE.', 66, 27, '', '62%'); joue('pop');
+        // les clés de sa voiture, Mimine (la vedette du 5) : ça, non
+        bulle('Et les clés de Mimine.', 66, 27, '', '62%'); joue('pop');
         await wait(1300);
-        bulle('Pas LA BOULE.', 25, 32, 'cri'); joue('cri');
-        // le 3, elle a laissé LA BOULE à Kiki : il la lui a prêtée pour ce soir
-        if (memo.boule === 'kiki') { await wait(1300); effacer(); bulle('Kiki me l’a prêtée.', 25, 32); joue('pop'); await wait(500); }
+        bulle('Pas Mimine.', 25, 32, 'cri'); joue('cri');
         await wait(700);
         aide.hidden = false; aide.classList.add('appear');
         etape = 'aide';
@@ -4582,7 +4581,7 @@ a.f-btn{text-align:center;text-decoration:none}
     await wait(1000);
     setTimeout(() => b.classList.remove('deborde'), 2600);
   }
-  // kiki : 'boule' (elle lui a laissé LA BOULE, sa veste polaire : il l'a mise au sec et dort dedans), 'boude' (elle l'a reprise), 'dort'
+  // kiki : 'boude' (elle a repris LA BOULE, le 3), ou 'dort' (LA BOULE n'apparaît plus : Enzo, 06/12)
   function sceneYeux(kiki) {
     const guir = Array.from({ length: 12 }, (_, i) => { const x = (8 + i * 31.3).toFixed(1), y = (18 + 14 * Math.sin((i / 11) * Math.PI)).toFixed(1); return '<circle cx="' + x + '" cy="' + y + '" r="9" fill="url(#yt-lueur)"/><circle cx="' + x + '" cy="' + y + '" r="3.4" fill="' + ['#ffd27a', '#ff9ec8', '#9fe0ff'][i % 3] + '"/>'; }).join('');
     const disques = Array.from({ length: 26 }, (_, i) => { const r = Math.floor(i / 13), c = i % 13; return '<rect x="' + (5 + c * 27.6 + (r % 2) * 6) + '" y="' + (218 + r * 44) + '" width="' + (7 + (i * 7) % 8) + '" height="32" rx="1.5" fill="' + ['#e58f8f', '#8fb4e5', '#f2cf3b', '#9bd1a5', '#c3a3e6', '#f0a86c'][i % 6] + '" opacity=".75"/>'; }).join('');
@@ -4602,8 +4601,8 @@ a.f-btn{text-align:center;text-decoration:none}
       // en bas, les rayons du magasin
       + '<rect y="206" width="360" height="94" fill="#3a2b45"/><path d="M0 206H360" stroke="#7a6290" stroke-width="2"/>' + disques
       + '<path d="M0 252H360" stroke="#2c2135" stroke-width="3"/>'
-      // Kiki, au sec sur le néon (un chat fuit l'eau) : blotti dans LA BOULE s'il l'a, de dos s'il boude, roulé en boule sinon
-      + (kiki === 'boule' ? '<g transform="translate(66 84) scale(.72)">' + csKikiBoule() + '</g>' : kiki === 'boude' ? '<g transform="translate(58 80) scale(.78)">' + CS_KIKI_DOS + '</g>' : '<g transform="translate(60 82) scale(.95)">' + csKikiDort() + '</g>')
+      // Kiki, au sec sur le néon (un chat fuit l'eau) : de dos s'il boude, roulé en boule sinon
+      + (kiki === 'boude' ? '<g transform="translate(58 80) scale(.78)">' + CS_KIKI_DOS + '</g>' : '<g transform="translate(60 82) scale(.95)">' + csKikiDort() + '</g>')
       // les fontaines (niveau 2) et les geysers (niveau 3), derrière lui
       + '<g class="niv" data-n="2">' + filet('M157 109Q118 24 64 300', 5.6) + filet('M203 109Q242 24 296 300', 5.6)
       + '<ellipse cx="64" cy="297" rx="34" ry="6" fill="#8fd3f7" opacity=".65"/><ellipse cx="296" cy="297" rx="34" ry="6" fill="#8fd3f7" opacity=".65"/></g>'
@@ -4693,7 +4692,7 @@ a.f-btn{text-align:center;text-decoration:none}
       + '<p class="com" id="yt-com2"></p></div>'
       + '<button class="f-btn" type="button" hidden>Au boulot</button>',
     apres(f) {
-      const kiki = memo.boule === 'kiki' ? 'boule' : memo.boule === 'elle' ? 'boude' : 'dort';
+      const kiki = memo.boule === 'elle' ? 'boude' : 'dort';
       const zone = f.querySelector('#yt');
       zone.innerHTML = sceneYeux(kiki);
       const svg = zone.querySelector('svg'), com = f.querySelector('#yt-com'), indice = f.querySelector('#yt-indice');
@@ -4790,8 +4789,7 @@ a.f-btn{text-align:center;text-decoration:none}
             pluie.classList.add('ouvert'); joue('parapluie'); gerard('pff');
             com.textContent = 'Gérard avait pris son parapluie.';
             await wait(1600); if (!vit()) return;
-            if (kiki === 'boule') { joue('mrrp'); com.textContent = 'Kiki a mis LA BOULE à l’abri. Il dort dedans.'; }
-            else if (kiki === 'boude') { joue('feule'); com.textContent = 'Kiki boude au sec, sur le néon.'; }
+            if (kiki === 'boude') { joue('feule'); com.textContent = 'Kiki boude au sec, sur le néon.'; }
             else { joue('mrrp'); com.textContent = 'Kiki dort au sec, sur le néon.'; }
           }
           poser('essuie');
@@ -4849,7 +4847,7 @@ a.f-btn{text-align:center;text-decoration:none}
         pluieEcran('fond');
         await wait(700); if (!vit()) return;
         aspire.classList.remove('vu');
-        // tout le monde retombe : Skouat sur son coussin, Kiki dans LA BOULE ; le tuteur s'ébroue, Gérard ferme son parapluie
+        // tout le monde retombe : Skouat sur son coussin ; le tuteur s'ébroue, Gérard ferme son parapluie
         nage.classList.remove('vu'); chien.classList.remove('plonge', 'secoue-c'); void chien.getBoundingClientRect(); chien.classList.add('secoue-c');
         joue('pop'); joue('trempe', 0.2);
         pluie.classList.remove('ouvert'); gerard('neutre');
@@ -5486,8 +5484,8 @@ a.f-btn{text-align:center;text-decoration:none}
         montrer(3); joue('chaud'); joue('ronron', 0.7); joue('ronfle', 1.8);
         com.textContent = 'Soirée pyjama dans la salle de pause.';
         await wait(2000);
-        // LA BOULE, le 3 : Kiki l'a gardée, ou il boude encore
-        if (memo.boule) { com.textContent = memo.boule === 'kiki' ? 'Kiki est venu avec LA BOULE. Évidemment.' : 'Kiki est venu quand même. Il boude encore un peu.'; await wait(2300); }
+        // s'il boude encore depuis le 3, il vient quand même (LA BOULE n'apparaît plus : Enzo, 06/12)
+        if (memo.boule === 'elle') { com.textContent = 'Kiki est venu quand même. Il boude encore un peu.'; await wait(2300); }
         com.innerHTML = 'Les talons bordeaux ont trouvé leur place.<span class="qui">Un lit pour Kiki · un pot à crayons</span>';
         await wait(900);
         const fb = f.querySelector('.f-btn'); fb.hidden = false; fb.classList.add('appear');
@@ -5526,12 +5524,8 @@ a.f-btn{text-align:center;text-decoration:none}
       + '<ellipse cx="0" cy="-30" rx="50" ry="42" fill="#16151b"/><circle cx="0" cy="-80" r="24" fill="#16151b"/>'
       + '<path d="M-18 -96L-22 -124L-4 -102ZM18 -96L22 -124L4 -102Z" fill="#16151b"/>'
       + '<path d="M-34 -8Q-38 10 -28 18H-12Q-16 4 -14 -6ZM34 -8Q38 10 28 18H12Q16 4 14 -6Z" fill="#16151b"/>'
-      // s'il a gardé LA BOULE (le 3), il la porte
-      + (memo.boule === 'kiki'
-        ? '<path d="M-50 -22Q-54 -64 -22 -70Q0 -76 22 -70Q54 -64 50 -22Q48 6 30 14H-30Q-48 6 -50 -22Z" fill="' + BOULE + '" stroke="' + BOULE_T + '" stroke-width="2"/>'
-          + '<g fill="' + BOULE_B + '" stroke="' + BOULE_T + '" stroke-width="1.4">' + [[-38, -46], [-20, -58], [0, -62], [20, -58], [38, -46], [-42, -20], [-24, -32], [0, -36], [24, -32], [42, -20], [-30, -2], [-10, -10], [10, -10], [30, -2]].map((q) => '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="5.2"/>').join('') + '</g>'
-          + '<path d="M-24 -68Q0 -56 24 -68" stroke="#e6dac6" stroke-width="7" fill="none" stroke-linecap="round"/>'
-        : '<path d="M0 -60l2 4.4 4.6 .4 -3.6 3 1.2 4.6 -4.2 -2.4 -4.2 2.4 1.2 -4.6 -3.6 -3 4.6 -.4z" fill="#e89aac"/>') + '</g>';
+      // (LA BOULE n'apparaît plus : Enzo, 06/12)
+      + '<path d="M0 -60l2 4.4 4.6 .4 -3.6 3 1.2 4.6 -4.2 -2.4 -4.2 2.4 1.2 -4.6 -3.6 -3 4.6 -.4z" fill="#e89aac"/></g>';
     return '<g transform="translate(170 92) scale(1.75) rotate(-12)">' + teteE('fier')
       + '<ellipse cx="-11" cy="4" rx="5" ry="3" fill="#ef7f7f" opacity=".6"/><ellipse cx="11" cy="4" rx="5" ry="3" fill="#ef7f7f" opacity=".6"/></g>'
       + '<g transform="translate(146 172) rotate(-8)"><path d="M-6 0V-30M4 0L10 -28" stroke="#f2caa7" stroke-width="8" stroke-linecap="round"/><circle cx="-1" cy="6" r="11" fill="#f2caa7"/></g>';
@@ -5615,8 +5609,8 @@ a.f-btn{text-align:center;text-decoration:none}
         }
         // la photo : le flash, et le comité qui s'en mêle
         bombe(k); flash(); joue('flash'); joue(PH_BOMBES[k].son, 0.12, PH_BOMBES[k].son === 'rougit' ? 1 : undefined); buzz(15);
-        // Kiki, de dos : il boude depuis le 3 (elle a repris LA BOULE), ou il la porte
-        com.textContent = PH_BOMBES[k].dit + (k === 2 ? (memo.boule === 'elle' ? ' Il te boude depuis jeudi.' : memo.boule === 'kiki' ? ' En LA BOULE.' : '') : '');
+        // Kiki, de dos : il boude depuis le 3 (elle a repris LA BOULE ; elle n'apparaît plus : Enzo, 06/12)
+        com.textContent = PH_BOMBES[k].dit + (k === 2 && memo.boule === 'elle' ? ' Il te boude depuis jeudi.' : '');
         prises.push(expr); developper(k, expr);
         k++;
         await wait(1700);
