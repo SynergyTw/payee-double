@@ -1942,7 +1942,7 @@ a.f-btn{text-align:center;text-decoration:none}
   const SUIVI_NOMS = {
     embauche: ['Son embauche (casier 1)', { true: 'faite' }],
     casquette: ['Sa casquette (casier 2)', { magasin: 'celle du magasin', bob: 'le bob de Gégé', lutin: 'le bonnet de lutin', chad: 'à l’envers, avec les lunettes teintées' }],
-    boule: ['LA BOULE (casier 3)', { kiki: 'elle la laisse à Kiki', elle: 'elle la reprend' }],
+    boule: ['Le plaid (casier 3)', { kiki: 'elle le laisse à Kiki', elle: 'elle le reprend' }],
     chien: ['Le nom du tuteur (casier 4)'],
     culotte: ['Sa culotte (casier 7)', { lui: '« Garde-la » : il la porte en pochette', elle: '« Rends-la-moi »' }],
     photomaton: ['Ses poses au photomaton (casier 12)'],
@@ -3281,19 +3281,16 @@ a.f-btn{text-align:center;text-decoration:none}
       // le secrétaire, avec la casquette du 2 : il se serre dans ses bras
       + '<g transform="translate(64 292) scale(.9)"><g class="grelotte" id="rd-e-pos">' + corpsE('sonne', 'rd-e')
       + '<path d="M-24 -148Q-36 -118 4 -116" stroke="#f2caa7" stroke-width="9" stroke-linecap="round" fill="none"/><circle cx="8" cy="-116" r="5.6" fill="#f2caa7"/></g></g>'
-      // LA BOULE, par terre (elle tombe quand elle la pose)
+      // son plaid, par terre (il tombe quand elle le pose ; avant le 06/12, c'était LA BOULE)
       + '<g id="rd-boule"><g transform="translate(226 262)"><g class="rd-tombe">'
-      + '<path d="M30 6Q48 3 58 12L54 19Q45 12 31 14Z" fill="#f1e9db" stroke="#ddd0bb" stroke-width="1.4"/>'
-      + '<path d="M-46 15Q-50 -2 -32 -8Q-21 -20 0 -16Q22 -22 33 -9Q51 -4 46 15Z" fill="#f1e9db" stroke="#ddd0bb" stroke-width="1.6"/>'
-      + '<g fill="#f8f3ea" stroke="#e1d6c4" stroke-width="1">' + pompons + '</g>'
-      + '<path d="M0 -15V12" stroke="#bfae94" stroke-width="1.6"/><rect x="-2.2" y="-9" width="4.4" height="8" rx="1.2" fill="#a89478"/></g></g></g>'
-      // Kiki, de dos, qui boude (si elle reprend LA BOULE)
+      + '<g transform="translate(-48 -26) scale(.96 .55)"><use href="#o-plaid" xlink:href="#o-plaid" width="100" height="90"/></g></g></g></g>'
+      // Kiki, de dos, qui boude (si elle reprend son plaid)
       + '<g id="rd-k-dos"><g transform="translate(224 280)">'
       + '<path class="k-queue-dos" d="M10 -6Q26 -12 24 -32Q23 -42 29 -46" stroke="#16151b" stroke-width="5.4" fill="none" stroke-linecap="round"/>'
       + '<ellipse cx="0" cy="-16" rx="17" ry="15" fill="#16151b"/><circle cx="0" cy="-38" r="11" fill="#16151b"/>'
       + '<path d="M-9.4 -43L-11.6 -56L-2.4 -47ZM9.4 -43L11.6 -56L2.4 -47Z" fill="#16151b"/>'
       + '<path d="M-12 -4Q-14 2 -8 3H-2Q-4 -2 -3 -5ZM12 -4Q14 2 8 3H2Q4 -2 3 -5Z" fill="#16151b"/><path d="M-5 -36Q0 -34 5 -36" stroke="#34323f" stroke-width="1.6" fill="none" stroke-linecap="round"/></g></g>'
-      // Kiki enroulé dans LA BOULE, et son petit cœur
+      // Kiki enroulé dans son plaid, et son petit cœur
       + '<g id="rd-k-dedans"><g transform="translate(224 248) scale(1.45)">' + KIKI_DORT
       + '<g transform="translate(14 -24) scale(.7)"><path class="coeur" d="M0 -2C-3 -7 -10 -5 -9 1C-8 6 0 10 0 10C0 10 8 6 9 1C10 -5 3 -7 0 -2Z" fill="#e8748a"/></g></g></g>'
       // Kiki sur le radiateur : son arrière (accroché), ses griffes, son corps qui s'étire, sa tête
@@ -3312,12 +3309,10 @@ a.f-btn{text-align:center;text-decoration:none}
       + '</svg>';
   }
   CASES[3] = {
-    // dans le casier : Kiki enroulé dans LA BOULE, s'il l'a gardée ; sinon, les poches en moumoute
+    // dans le casier : Kiki endormi sur son plaid, s'il l'a gardé ; sinon, les poches en moumoute
     get icone() {
-      if (memo.boule === 'kiki') return '<svg viewBox="-50 -32 100 54" aria-hidden="true"><g transform="translate(0 6)">'
-        + '<path d="M-46 15Q-50 -2 -32 -8Q-21 -20 0 -16Q22 -22 33 -9Q51 -4 46 15Z" fill="#f1e9db" stroke="#ddd0bb" stroke-width="1.6"/>'
-        + '<g fill="#f8f3ea" stroke="#e1d6c4" stroke-width="1"><circle cx="-34" cy="4" r="3.6"/><circle cx="-24" cy="-6" r="3.6"/><circle cx="26" cy="-4" r="3.6"/><circle cx="37" cy="6" r="3.6"/><circle cx="-20" cy="9" r="3.6"/><circle cx="22" cy="9" r="3.6"/></g>'
-        + '<g transform="translate(-2 -12) scale(1.45)">' + KIKI_DORT + '</g></g></svg>';
+      if (memo.boule === 'kiki') return '<svg viewBox="0 0 100 90" aria-hidden="true"><use href="#o-plaid" xlink:href="#o-plaid"/>'
+        + '<g transform="translate(50 36) scale(1.5)">' + KIKI_DORT + '</g></svg>';
       return '<svg viewBox="0 0 100 90" aria-hidden="true"><use href="#o-poches" xlink:href="#o-poches"/></svg>';
     },
     // la veille, le casier givre ; quand elle l'ouvre, il s'ouvre comme un frigo
@@ -3328,10 +3323,10 @@ a.f-btn{text-align:center;text-decoration:none}
       + '<p class="f-dit">Il fait 11 degrés. Le seul radiateur est pris.</p>'
       + '<div class="rad" id="rad"></div>'
       + '<p class="indice" id="rad-indice">Tire Kiki pour libérer le radiateur.</p>'
-      + '<button class="opt large rad-b" type="button" id="rad-boule" hidden><svg viewBox="0 0 100 90" aria-hidden="true"><use href="#o-boule" xlink:href="#o-boule"/></svg>Poser LA BOULE par terre</button>'
+      + '<button class="opt large rad-b" type="button" id="rad-boule" hidden><svg viewBox="0 0 100 90" aria-hidden="true"><use href="#o-plaid" xlink:href="#o-plaid"/></svg>Poser ton plaid par terre</button>'
       + '<p class="com" id="rad-com"></p>'
-      + '<div class="rad-choix" id="rad-choix" hidden><p class="f-dit">Et LA BOULE ?</p><div class="options">'
-      + '<button class="opt" type="button" data-b="kiki">Elle est à Kiki</button><button class="opt" type="button" data-b="elle">Je la reprends</button></div></div>'
+      + '<div class="rad-choix" id="rad-choix" hidden><p class="f-dit">Et ton plaid ?</p><div class="options">'
+      + '<button class="opt" type="button" data-b="kiki">Il est à Kiki</button><button class="opt" type="button" data-b="elle">Je le reprends</button></div></div>'
       + '<div class="rad-cadeau" id="rad-cadeau" hidden>'
       + '<div class="rad-poches" id="rad-poches" role="button" tabindex="0" aria-label="Mettre tes mains dans les poches en moumoute">'
       + '<svg viewBox="0 -60 100 150" width="140" height="210" aria-hidden="true"><defs><clipPath id="rd-clip-p"><rect x="0" y="-60" width="100" height="150"/></clipPath></defs>'
@@ -3471,7 +3466,7 @@ a.f-btn{text-align:center;text-decoration:none}
         if (essais === 2) { setTimeout(() => { kiki.classList.add('un'); joue('mrrp'); }, 700); setTimeout(() => kiki.classList.remove('un'), 2100); }
         if (essais === 3) {
           await wait(1400);
-          indice.textContent = 'Il reste LA BOULE.';
+          indice.textContent = 'Il reste ton plaid.';
           bBoule.hidden = false; bBoule.classList.add('appear');
           bBoule.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
         }
@@ -3497,7 +3492,7 @@ a.f-btn{text-align:center;text-decoration:none}
         bBoule.hidden = true; indice.hidden = true;
         svg.querySelector('#rd-boule').classList.add('vu');
         joue('objet', 0.4, 'boule'); buzz(10);
-        com.textContent = 'LA BOULE. Toute douce.';
+        com.textContent = 'Ton plaid. Tout doux.';
         zone.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
         await wait(1000);
         kiki.classList.add('grands'); joue('mrrp');
@@ -3519,7 +3514,7 @@ a.f-btn{text-align:center;text-decoration:none}
         kiki.style.display = 'none';
         svg.querySelector('#rd-k-dedans').classList.add('vu');
         joue('ronron', 0.05);
-        com.textContent = 'Kiki a choisi LA BOULE.';
+        com.textContent = 'Kiki a choisi le plaid.';
         await wait(1500);
         rechauffer();
       });
@@ -3546,7 +3541,7 @@ a.f-btn{text-align:center;text-decoration:none}
         choix.hidden = false; choix.classList.add('appear');
         choix.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
       }
-      // LA BOULE : à Kiki, ou elle la reprend (gardé : Kiki s'en souviendra)
+      // son plaid : à Kiki, ou elle le reprend (gardé dans memo.boule : Kiki s'en souviendra)
       choix.querySelectorAll('.opt').forEach((b) => b.addEventListener('click', async () => {
         if (etat !== 'chaud') return;
         etat = 'fin';
@@ -3559,7 +3554,7 @@ a.f-btn{text-align:center;text-decoration:none}
         if (v === 'kiki') {
           svg.querySelector('#rd-k-dedans').classList.add('merci');
           joue('ronron');
-          com.textContent = 'Kiki te remercie. Il ne la rendra jamais.';
+          com.textContent = 'Kiki te remercie. Il ne le rendra jamais.';
         } else {
           svg.querySelector('#rd-boule').classList.add('part');
           joue('envol');
@@ -3570,9 +3565,8 @@ a.f-btn{text-align:center;text-decoration:none}
           com.textContent = 'Kiki boude. Il s’en souviendra.';
         }
         await wait(2000);
-        // son cadeau : les poches en moumoute (avec les manches de LA BOULE, si elle l'a reprise)
-        cadeau.querySelector('.manches').innerHTML = [36, 64].map((x) => '<rect x="' + (x - 12) + '" y="-74" width="24" height="20" rx="6" fill="' + (v === 'elle' ? BOULE : '#d9c7ae') + '"/>'
-          + (v === 'elle' ? '<g fill="' + BOULE_B + '" stroke="' + BOULE_T + '" stroke-width=".8"><circle cx="' + (x - 7) + '" cy="-56" r="3"/><circle cx="' + x + '" cy="-55" r="3"/><circle cx="' + (x + 7) + '" cy="-56" r="3"/></g>' : '')).join('');
+        // son cadeau : les poches en moumoute
+        cadeau.querySelector('.manches').innerHTML = [36, 64].map((x) => '<rect x="' + (x - 12) + '" y="-74" width="24" height="20" rx="6" fill="#d9c7ae"/>').join('');
         cadeau.hidden = false; cadeau.classList.add('appear');
         joue('bulle');
         cadeau.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
@@ -4072,10 +4066,8 @@ a.f-btn{text-align:center;text-decoration:none}
         if (etat === 'scan') autoScan();
         else if (etat === 'carte') { if (refus >= 2) donnerAuChien(); else offrir(); }
       });
-      // Kiki : dans LA BOULE s'il l'a gardée le 3 ; de dos s'il boude ; endormi sinon
-      const KIKI = memo.boule === 'kiki'
-        ? { dessin: csKikiBoule(), w: 80, h: 44, com: 'Kiki voyage en LA BOULE.', ecran: ['KIKI + LA BOULE', 'PAS À VENDRE'], son: 'mrrp' }
-        : memo.boule === 'elle'
+      // Kiki : de dos s'il boude depuis le 3 ; endormi sinon (LA BOULE n'apparaît plus : Enzo, 06/12)
+      const KIKI = memo.boule === 'elle'
           ? { dessin: CS_KIKI_DOS, w: 40, h: 62, com: 'Kiki te boude encore. Il passe quand même.', ecran: ['KIKI (BOUDE)', 'PAS À VENDRE'], son: 'feule' }
           : { dessin: csKikiDort(), w: 56, h: 32, com: 'Kiki dort sur le tapis.', ecran: ['KIKI', 'PAS À VENDRE'], son: 'mrrp' };
       // le déroulé
