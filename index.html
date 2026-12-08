@@ -594,7 +594,7 @@ a.f-btn{text-align:center;text-decoration:none}
 @keyframes glisse-g{0%{transform:translateY(0);opacity:0}8%{opacity:1}35%{transform:translateY(calc(var(--dy) * .2))}85%{opacity:1}100%{transform:translateY(var(--dy));opacity:0}}
 
 /* ---------- casier n°8 : le bar à l'étage ---------- */
-.bar{position:relative;margin-top:14px;border-radius:18px;overflow:hidden;background:#5a4166;-webkit-user-select:none;user-select:none}
+.bar{position:relative;margin-top:14px;border-radius:18px;overflow:hidden;background:#5a4166;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .bar svg{display:block;width:100%;height:auto}
 .bar .pose{display:none}.bar .pose.vu{display:inline}
 .bar .secoue-b{animation:secoue-b .07s linear 13}
@@ -602,19 +602,20 @@ a.f-btn{text-align:center;text-decoration:none}
 .bar .vol{opacity:0}
 .bar .vol.part{animation-fill-mode:forwards;animation-timing-function:cubic-bezier(.35,.55,.55,1)}
 .bar #bar-bout.part{animation-name:vol-bout;animation-duration:1.5s}
-@keyframes vol-bout{0%{opacity:1;transform:translate(228px,52px) rotate(-20deg)}30%{opacity:1;transform:translate(238px,-74px) rotate(560deg)}62%{opacity:1;transform:translate(184px,50px) rotate(900deg)}80%{opacity:1;transform:translate(254px,4px) rotate(1120deg)}100%{opacity:0;transform:translate(340px,150px) rotate(1360deg)}}
+@keyframes vol-bout{0%{opacity:1;transform:translate(228px,52px) rotate(-20deg)}30%{opacity:1;transform:translate(238px,-74px) rotate(560deg)}62%{opacity:1;transform:translate(184px,50px) rotate(900deg)}80%{opacity:1;transform:translate(146px,14px) rotate(1120deg)}100%{opacity:0;transform:translate(118px,226px) rotate(1360deg)}}
 .bar #bar-couv.part{animation-name:vol-couv;animation-duration:.9s}
 @keyframes vol-couv{0%{opacity:1;transform:translate(232px,128px) rotate(35deg)}100%{opacity:0;transform:translate(300px,-30px) rotate(400deg)}}
 .bar #bar-g1.part{animation-name:vol-g1;animation-duration:1.1s}
 .bar #bar-g2.part{animation-name:vol-g2;animation-duration:1.1s}
 .bar #bar-g3.part{animation-name:vol-g3;animation-duration:1.2s}
 @keyframes vol-g1{0%{opacity:1;transform:translate(219px,236px)}35%{opacity:1;transform:translate(200px,168px) rotate(120deg)}60%{opacity:1;transform:translate(184px,252px) rotate(200deg)}100%{opacity:0;transform:translate(36px,170px) rotate(520deg)}}
-@keyframes vol-g2{0%{opacity:1;transform:translate(219px,236px)}35%{opacity:1;transform:translate(204px,166px) rotate(-90deg)}60%{opacity:1;transform:translate(178px,252px) rotate(-200deg)}100%{opacity:0;transform:translate(342px,196px) rotate(-480deg)}}
+@keyframes vol-g2{0%{opacity:1;transform:translate(219px,236px)}35%{opacity:1;transform:translate(204px,166px) rotate(-90deg)}60%{opacity:1;transform:translate(178px,252px) rotate(-200deg)}100%{opacity:0;transform:translate(300px,20px) rotate(-480deg)}}
 @keyframes vol-g3{0%{opacity:1;transform:translate(219px,236px)}35%{opacity:1;transform:translate(198px,164px) rotate(140deg)}58%{opacity:1;transform:translate(181px,251px) rotate(220deg)}84%{opacity:1;transform:translate(96px,150px) rotate(420deg)}100%{opacity:0;transform:translate(46px,224px) rotate(560deg) scale(.6)}}
 .bar .bosse,.bar .garni{opacity:0;transition:opacity .2s}
 .bar .bosse.vu,.bar .garni.vu{opacity:1}
 /* ce qui s'anime en boucle n'est affiché (donc animé) que quand on le voit */
-.bar .etoiles-b,.bar .larmes-b{display:none}.bar .etoiles-b.vu,.bar .larmes-b.vu{display:inline}
+.bar .etoiles-b,.bar .larmes-b,.bar .rose-g,.bar .feu-c,.bar .flamme-v,.bar .mousse,.bar .ext,.bar .jet-ext,.bar .plonge,.bar .pochette-b{display:none}
+.bar .etoiles-b.vu,.bar .larmes-b.vu,.bar .rose-g.vu,.bar .feu-c.vu,.bar .flamme-v.vu,.bar .mousse.vu,.bar .ext.vu,.bar .jet-ext.vu,.bar .plonge.vu,.bar .pochette-b.vu{display:inline}
 .bar .etoiles-b g{transform-box:fill-box;transform-origin:50% 50%;animation:tourne 1.1s linear infinite}
 .bar .garni{transform-box:fill-box;transform-origin:50% 100%}.bar .garni.vu{animation:bd-case-svg .45s cubic-bezier(.2,1.6,.4,1) both}
 @keyframes bd-case-svg{from{transform:scale(.2)}to{transform:scale(1)}}
@@ -627,29 +628,100 @@ a.f-btn{text-align:center;text-decoration:none}
 @keyframes coupe{50%{transform:translate(-3px,5px)}}
 .bar .verre.tchin{animation:tchin .4s ease-in-out}
 @keyframes tchin{30%{transform:rotate(-6deg)}70%{transform:rotate(4deg)}}
-.bar .verre{transform-box:fill-box;transform-origin:50% 100%}
-.bar-ecran{position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:none;z-index:3;transition:background .3s}
-.bar-ecran.mouille{background:rgba(246,163,184,.12)}
-/* une éclaboussure sur la vitre : une tache irrégulière, translucide, avec sa coulure */
-.bar-ecran i{position:absolute;display:block;width:var(--t);height:calc(var(--t) * .86);border-radius:58% 42% 55% 45%/48% 60% 40% 52%;
-  background:radial-gradient(circle at 34% 30%,rgba(255,235,241,.95) 0,rgba(246,150,176,.85) 22%,rgba(226,92,130,.78) 70%,rgba(200,60,104,.7) 100%);
-  box-shadow:inset -2px -3px 5px rgba(150,20,60,.25);transform:scale(0) rotate(var(--r,0deg));transform-origin:50% 30%;
-  animation:giclee .22s cubic-bezier(.2,1.6,.4,1) forwards,coule-g 1.8s .35s ease-in forwards}
-.bar-ecran i::after{content:'';position:absolute;left:42%;top:62%;width:24%;height:110%;border-radius:40% 40% 60% 60%/20% 20% 80% 80%;
-  background:linear-gradient(rgba(226,92,130,.75),rgba(240,130,160,.85))}
-.bar-ecran i::before{content:'';position:absolute;left:20%;top:16%;width:22%;height:16%;border-radius:50%;background:rgba(255,255,255,.75)}
-@keyframes giclee{to{transform:scale(1) rotate(var(--r,0deg))}}
-@keyframes coule-g{to{transform:scale(1) rotate(var(--r,0deg)) translateY(12px)}}
-.bar-ecran.essuye i{transition:opacity .25s;opacity:0}
-.bar-chiffon{position:absolute;z-index:4;top:22%;left:-50%;width:46%;height:46%;border-radius:14px;pointer-events:none;
-  background:repeating-linear-gradient(90deg,#fdfbf6 0 14px,#e8473f 14px 18px,#fdfbf6 18px 30px);box-shadow:0 6px 16px rgba(0,0,0,.3);transform:rotate(-8deg)}
-.bar-chiffon.passe{animation:chiffon .9s ease-in-out forwards}
-@keyframes chiffon{0%{left:-50%;top:30%}35%{left:30%;top:12%}65%{left:20%;top:44%}100%{left:110%;top:24%}}
+.bar .verre{transform-box:fill-box;transform-origin:50% 100%;cursor:pointer}
 .bar .onoma{font-size:30px}
-.bar .larme{fill:none;stroke:#8fd3f7;stroke-linecap:round;stroke-dasharray:10 5;animation:coule .42s linear infinite}
-.bar .verre{cursor:pointer}
+/* ses larmes (le citron), dans son repère à lui */
+.bar .larme{fill:none;stroke:#8fd3f7;stroke-linecap:round;stroke-dasharray:7 3.5;animation:coule-b .42s linear infinite}
+@keyframes coule-b{to{stroke-dashoffset:-10.5}}
+/* le rosé du shaker, qui gicle sur Gérard ; Gérard en goutte */
+.bar .jet-g{stroke-dasharray:120;stroke-dashoffset:120;opacity:0}.bar .jet-g.part{animation:jet-g .3s ease-out forwards}
+@keyframes jet-g{0%{opacity:1;stroke-dashoffset:120}70%{opacity:1;stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:0}}
+.bar .goutte-r{animation:tombe-c 1.3s ease-in infinite}
+/* la boule à facettes, ses reflets, la guirlande : tout s'emballe quand elle applaudit */
+.bar .facettes{animation:facettes-b 1.4s linear infinite}
+@keyframes facettes-b{to{transform:translateX(-13px)}}
+.bar .reflet{animation:reflet 2.6s ease-in-out infinite}
+@keyframes reflet{0%,100%{opacity:.12}50%{opacity:.85}}
+.bar.fete .facettes{animation-duration:.35s}
+.bar.fete .reflet{animation-duration:.7s}
+.bar.fete .ampoule{animation:clignote .36s steps(2,start) infinite}
+.bar .chien-b{transform-box:fill-box;transform-origin:50% 100%}
+.bar.fete .chien-b{animation:saute-c .3s ease-in-out infinite alternate}
+@keyframes saute-c{to{transform:translateY(-6px) rotate(-3deg)}}
+.bar #bar-anim{transform-box:fill-box;transform-origin:50% 100%;transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
+.bar.fete #bar-anim{transform:scale(1.05)}
+/* le flambé : la flamme de son verre jaillit, lèche sa casquette, qui prend feu */
+.bar .flamme{transform-box:fill-box;transform-origin:50% 100%;animation:flamme .2s ease-in-out infinite alternate}
+.bar .feu-c g:nth-child(2) .flamme{animation-duration:.26s;animation-delay:-.1s}
+.bar .feu-c g:nth-child(3) .flamme{animation-duration:.17s;animation-delay:-.05s}
+@keyframes flamme{from{transform:scale(.9,.95) skewX(-5deg)}to{transform:scale(1.08,1.15) skewX(5deg)}}
+.bar .flamme-v .grande{transform-box:fill-box;transform-origin:50% 100%}
+.bar .flamme-v.vu .grande{animation:jaillit .35s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes jaillit{from{transform:scale(.2)}to{transform:scale(1.3)}}
+.bar .flamme-v.leche .grande{animation:leche .38s ease-out forwards}
+@keyframes leche{from{transform:scale(1.3)}to{transform:rotate(-70deg) scale(1.8)}}
+/* l'extincteur de Gérard : il le sort, et la mousse recouvre son barman (on ne voit plus que ses yeux) */
+.bar .ext{transform-box:fill-box;transform-origin:70% 100%}
+.bar .ext.vu{animation:ext-sort .4s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes ext-sort{from{transform:translateY(40px) scale(.6);opacity:0}to{transform:none;opacity:1}}
+.bar .jet-ext{stroke-dasharray:16 9;animation:jet-ext .16s linear infinite}
+@keyframes jet-ext{to{stroke-dashoffset:-25}}
+.bar .mousse{transform-box:fill-box;transform-origin:50% 60%}
+.bar .mousse.vu{animation:mousse .5s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes mousse{from{transform:scale(.2);opacity:.3}to{transform:none;opacity:1}}
+.bar .mousse.tombe{animation:mousse-tombe .6s ease-in forwards}
+@keyframes mousse-tombe{from{transform:none;opacity:1}to{transform:translateY(100px) scale(.9,.6);opacity:0}}
+.bar .mousse .ym{transform-box:fill-box;transform-origin:50% 50%;animation:cligne 2.4s infinite}
+@keyframes cligne{0%,90%,100%{transform:none}94%{transform:scaleY(.12)}}
+/* tout le monde trinque : Gérard lève son verre d'eau */
+.bar .verre-g{transform-box:fill-box;transform-origin:50% 100%;transition:transform .3s}
+.bar .verre-g.leve{transform:translateY(-12px) rotate(-12deg)}
+/* viré : il coule derrière le comptoir (la plonge : des bulles, l'éponge), et Gérard prend sa place */
+.bar #bar-anim.coule{transform:translateY(150px);transition:transform 1.1s cubic-bezier(.5,0,.7,1)}
+.bar #bar-g{transition:transform 1s cubic-bezier(.4,0,.3,1)}.bar #bar-g.centre{transform:translateX(-62px)}
+.bar .plonge .bul{animation:bul 1.5s ease-in infinite}
+@keyframes bul{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(-44px);opacity:0}}
+.bar .plonge .eponge{transform-box:fill-box;transform-origin:50% 100%;animation:eponge 1.8s ease-in-out infinite}
+@keyframes eponge{0%,18%,100%{transform:translateY(16px)}30%,86%{transform:translateY(0)}50%{transform:translateY(-3px) rotate(-6deg)}68%{transform:translateY(-2px) rotate(5deg)}}
+/* le bouton : elle l'applaudit, doigt appuyé ; la jauge se remplit */
+.bar-ch{position:relative;display:block;width:100%;margin-top:10px;padding:12px 16px 11px;border-radius:999px;overflow:hidden;background:var(--ink);color:#fff;
+  box-shadow:0 4px 0 #0f1730;text-align:center;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.bar-ch .jauge{position:absolute;left:0;top:0;bottom:0;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#ff6fb0,#ff9d7a 55%,#f2cf3b)}
+.bar-ch b,.bar-ch small{position:relative;display:block;text-shadow:0 1px 3px rgba(30,20,50,.45);pointer-events:none}
+.bar-ch b{font:800 17px/1.15 var(--f-texte)}
+.bar-ch small{min-height:1.2em;font:600 12.5px/1.2 var(--f-texte);opacity:.85;margin-top:3px}
+/* sous la scène, rien ne doit sauter : l'indice garde sa ligne, même vide */
+.bar + .indice{min-height:1.3em}
+.bar-ch.tenu{transform:translateY(2px);box-shadow:0 2px 0 #0f1730}
+.bar-ch:disabled{opacity:.5}
+.bar-ch:not(:disabled):not(.tenu){animation:invite 1.6s ease-in-out infinite}
+.bar-choix .f-dit{margin-top:4px}
+.bar-choix .opt{font-size:15px;padding:14px 8px}
+/* son ouverture : la musique sort du casier, la lumière baisse, et une boule à facettes descend ; ses reflets défilent
+   sur tout l'écran (comme sur les murs d'une boîte, quand la boule tourne) */
+.casier.disco .dedans{background:radial-gradient(90% 70% at 50% 30%,#ffe0f0 0%,#ff6fb0 45%,#3f1a52 100%);box-shadow:inset 0 0 14px rgba(255,140,200,.9)}
+.casier.disco{filter:drop-shadow(0 0 10px rgba(255,111,176,.95))}
+.disco-ecran{position:fixed;top:0;bottom:0;left:50%;width:100%;max-width:540px;transform:translateX(-50%);z-index:19;pointer-events:none;overflow:hidden;
+  opacity:0;transition:opacity .3s}
+.disco-ecran.vu{opacity:1}
+.disco-ecran.fin{opacity:0;transition:opacity .7s}
+.disco-ecran .voile{position:absolute;top:0;left:0;right:0;bottom:0;background:radial-gradient(circle at 50% 24%,rgba(255,160,215,.22),rgba(34,10,58,.74) 30%,rgba(8,3,22,.9) 100%)}
+.disco-ecran .reflets{position:absolute;top:0;left:0;right:0;bottom:0;opacity:0;transition:opacity .4s .5s}
+.disco-ecran.vu .reflets{opacity:1}
+.disco-ecran .reflets-r{position:absolute;left:0;height:0;will-change:transform;animation:defile 4s linear infinite}
+@keyframes defile{to{transform:translateX(-50%)}}
+.disco-ecran .reflets-r i{position:absolute;top:0;border-radius:50%;background:currentColor;box-shadow:0 0 9px 2px currentColor;opacity:.9}
+.disco-ecran .boule-d{position:absolute;left:50%;top:0;width:84px;height:84px;margin-left:-42px;will-change:transform;transition:transform .95s cubic-bezier(.3,1.3,.5,1)}
+.disco-ecran .boule-d svg{display:block;width:84px;height:84px;overflow:visible}
+.disco-ecran .facettes{animation:facettes-d 1s linear infinite}
+@keyframes facettes-d{to{transform:translateX(-34px)}}
 
 /* ---------- casier n°9 : l'enquête du cybergendarme ---------- */
+/* le mot de la fin : un portrait et sa phrase, dans un cadre */
+.vente{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;margin-top:14px;background:#fff;border:2px solid var(--line);border-radius:18px;padding:12px}
+.vente .av{width:64px;height:64px}
+.vente p{font:600 15px/1.35 var(--f-texte)}
+.vente p small{display:block;font:700 10.5px/1.4 var(--f-tape);letter-spacing:.06em;text-transform:uppercase;color:#9a917d;margin-bottom:3px}
 .enq{position:relative;margin-top:14px;border-radius:18px;overflow:hidden;background:#0b1510;-webkit-user-select:none;user-select:none;touch-action:manipulation}
 .enq.loupe-on{touch-action:none;cursor:crosshair}
 .enq svg{display:block;width:100%;height:auto}
@@ -678,6 +750,54 @@ a.f-btn{text-align:center;text-decoration:none}
 .enq .zz text{animation:zz 2.4s ease-in-out infinite}.enq .zz text:nth-child(2){animation-delay:1.2s}
 @keyframes zz{0%{opacity:0;transform:translate(0,0)}30%{opacity:1}100%{opacity:0;transform:translate(10px,-20px)}}
 .enq .onoma{font-size:30px}
+/* l'interrogatoire : un suspect qui a un alibi pâlit, coché au feutre */
+.enq .polaroid.innocent{opacity:.55}
+.enq .coche{opacity:0;transition:opacity .25s}.enq .polaroid.innocent .coche{opacity:1}
+/* réveiller Skouat : il ronfle plus fort, s'étire, se fait un bonnet de nuit de la casquette, marmonne, rote une guirlande */
+.enq .zz.fort text{font-size:30px;animation-duration:1.2s}
+.enq #enq-sk{transform-box:fill-box;transform-origin:50% 100%}
+.enq #enq-sk.etire{animation:sk-etire .9s ease-in-out}
+@keyframes sk-etire{40%{transform:scale(1.14,.92)}70%{transform:scale(.97,1.03)}}
+.enq #enq-sk.sursaut{animation:sk-sursaut .35s ease-out}
+@keyframes sk-sursaut{40%{transform:translateY(-6px)}}
+.enq .bonnet-sk,.enq .guirlande,.enq .gilet,.enq .sapin-p,.enq .coeurs-sk{display:none}
+.enq .bonnet-sk.vu,.enq .guirlande.vu,.enq .gilet.vu,.enq .sapin-p.vu,.enq .coeurs-sk.vu{display:inline}
+.enq .bonnet-sk{transform-box:fill-box;transform-origin:50% 50%}
+.enq .bonnet-sk.vu{animation:bonnet-sk .65s cubic-bezier(.3,1.25,.5,1) both}
+@keyframes bonnet-sk{from{transform:translate(-150px,-130px) rotate(-220deg)}to{transform:none}}
+.enq .guirlande .tr{stroke-dasharray:240;stroke-dashoffset:240}
+.enq .guirlande.vu .tr{animation:guirlande .7s ease-out forwards}
+@keyframes guirlande{to{stroke-dashoffset:0}}
+.enq .guirlande.vu .perles{animation:perles .3s .6s both}
+@keyframes perles{from{opacity:0}to{opacity:1}}
+.enq .gilet{transform-box:fill-box;transform-origin:50% 50%}.enq .gilet.vu{animation:bd-case-svg .45s cubic-bezier(.2,1.6,.4,1) both}
+.enq .sapin-p{transform-box:fill-box;transform-origin:50% 100%}.enq .sapin-p.vu{animation:bd-case-svg .5s cubic-bezier(.2,1.6,.4,1) both}
+.enq .coeurs-sk path{opacity:0;transform-box:fill-box;transform-origin:50% 50%;animation:coeur 1.9s ease-out infinite}
+.enq .coeurs-sk g:nth-child(2) path{animation-delay:.6s}.enq .coeurs-sk g:nth-child(3) path{animation-delay:1.2s}
+.enq-bulle-sk{position:absolute;z-index:4;max-width:50%;background:#fff;color:#111;border-radius:16px;padding:6px 11px;font:italic 600 14px/1.25 var(--f-texte);
+  box-shadow:0 3px 10px rgba(0,0,0,.35);transform:translate(-50%,-100%);animation:bd-pop .28s cubic-bezier(.2,1.6,.4,1) both;white-space:nowrap}
+.enq-choix .f-dit{margin-top:4px}
+.enq-choix .opt{font-size:15px;padding:14px 8px}
+/* son ouverture : une scène de crime (le gyrophare qui balaie l'écran, deux rubans qui se déroulent en croix) */
+.casier.crime .dedans{background:radial-gradient(90% 70% at 50% 30%,#e8f0ff 0%,#5b8cff 45%,#1b2a6b 100%);box-shadow:inset 0 0 14px rgba(120,160,255,.9)}
+.casier.crime{filter:drop-shadow(0 0 10px rgba(91,140,255,.95))}
+.crime-ecran{position:fixed;top:0;bottom:0;left:50%;width:100%;max-width:540px;transform:translateX(-50%);z-index:19;pointer-events:none;overflow:hidden;
+  opacity:0;transition:opacity .25s}
+.crime-ecran.vu{opacity:1}
+.crime-ecran.fin{opacity:0;transition:opacity .7s}
+.crime-ecran .voile-c{position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(8,12,34,.5)}
+.crime-ecran .gyro{position:absolute;top:0;left:0;right:0;bottom:0;opacity:0;animation:gyro .5s linear infinite}
+.crime-ecran .gyro.b{background:radial-gradient(80% 55% at 15% 10%,rgba(70,120,255,.75),rgba(70,120,255,0) 70%)}
+.crime-ecran .gyro.r{background:radial-gradient(80% 55% at 85% 10%,rgba(255,50,60,.7),rgba(255,50,60,0) 70%);animation-delay:-.25s}
+@keyframes gyro{0%,49%{opacity:1}50%,100%{opacity:0}}
+.crime-ecran .ruban{position:absolute;left:-30%;width:160%;height:34px;overflow:hidden;white-space:nowrap;
+  background:repeating-linear-gradient(-45deg,#f2cf3b 0 18px,#e6bd1f 18px 36px);border-top:3px solid #1b1b1b;border-bottom:3px solid #1b1b1b;
+  box-shadow:0 4px 14px rgba(0,0,0,.4);transition:transform .45s cubic-bezier(.2,1.2,.4,1)}
+.crime-ecran .ruban span{display:block;font:900 15px/28px var(--f-texte);letter-spacing:.12em;color:#1b1b1b}
+.crime-ecran .r1{top:30%;transform:rotate(-14deg) scaleX(0);transform-origin:0 50%}
+.crime-ecran .r2{top:56%;transform:rotate(9deg) scaleX(0);transform-origin:100% 50%}
+.crime-ecran.r1-la .r1{transform:rotate(-14deg) scaleX(1)}
+.crime-ecran.r2-la .r2{transform:rotate(9deg) scaleX(1)}
 
 /* ---------- casier n°10 : les talons bordeaux ---------- */
 .tal{position:relative;margin-top:14px;border-radius:18px;overflow:hidden;background:#ece5f3;-webkit-user-select:none;user-select:none;touch-action:manipulation;cursor:pointer}
@@ -1499,13 +1619,17 @@ a.f-btn{text-align:center;text-decoration:none}
       ton(a, o, t, 240, 1.0, 'sawtooth', 0.012, 262, 0.1);
     },
     // Gérard parle (une voix de dessin animé) : p = 1 « Juste ça. », 2 « Pas à moi. », 3 « Pas à moi non plus. »,
-    // 4 « Lui, je le prendrais bien. » (attendri)
+    // 4 « Lui, je le prendrais bien. » (attendri) ; au bar (le 8) : 5 « Fallait pas l'encourager. »,
+    // 6 « Je garde l'extincteur. », 7 « Contraint et forcé. »
     gerard(a, o, t, p) {
       const S = {
         1: [[0, 0.17, 128, 124], [0.22, 0.28, 122, 98]],
         2: [[0, 0.12, 132, 130], [0.15, 0.1, 128, 126], [0.29, 0.3, 126, 96]],
         3: [[0, 0.11, 134, 132], [0.13, 0.09, 130, 128], [0.25, 0.15, 128, 124], [0.43, 0.12, 120, 118], [0.58, 0.32, 118, 90]],
         4: [[0, 0.22, 140, 152], [0.36, 0.1, 148, 146], [0.49, 0.1, 144, 142], [0.62, 0.14, 142, 138], [0.8, 0.42, 140, 112]],
+        5: [[0, 0.1, 132, 130], [0.13, 0.1, 128, 128], [0.27, 0.14, 136, 130], [0.46, 0.1, 126, 124], [0.59, 0.1, 124, 122], [0.72, 0.1, 122, 120], [0.86, 0.34, 120, 92]],
+        6: [[0, 0.09, 130, 128], [0.12, 0.16, 138, 132], [0.32, 0.09, 126, 124], [0.45, 0.1, 124, 122], [0.58, 0.12, 122, 120], [0.74, 0.34, 118, 92]],
+        7: [[0, 0.12, 134, 132], [0.16, 0.18, 140, 128], [0.38, 0.08, 124, 122], [0.5, 0.12, 122, 120], [0.66, 0.36, 118, 90]],
       }[p] || [[0, 0.2, 128, 110]];
       voix(a, o, t, S, 0.13, 760, p === 4 ? { vibFin: 0.03 } : undefined);
     },
@@ -1721,6 +1845,49 @@ a.f-btn{text-align:center;text-decoration:none}
     },
     // tchin : deux verres qui se touchent
     tchin(a, o, t) { [[0, 1], [0.09, 0.55]].forEach(([d, k]) => [[3136, 0.4, 0.06], [4186, 0.3, 0.03], [5274, 0.2, 0.02]].forEach(([f, du, v]) => ton(a, o, t + d, f * (d ? 0.96 : 1), du, 'sine', v * k, 0, 0.002))); },
+    // son ouverture : la musique du bar sort du casier (la grosse caisse, la basse, les charlestons ; un téléphone ne
+    // rend pas les graves, d'où le claquement de chaque coup), et la boule à facettes scintille
+    disco(a, o, t) {
+      const basse = [196, 196, 233, 175];
+      for (let i = 0; i < 4; i++) {
+        const t0 = t + i * 0.43;
+        ton(a, o, t0, 150, 0.2, 'sine', 0.34, 48, 0.002);
+        ton(a, o, t0, 340, 0.05, 'triangle', 0.2, 110, 0.002);
+        souffle(a, o, t0, 0.015, 'lowpass', 1400, 0.7, 0.14);
+        ton(a, o, t0 + 0.215, basse[i], 0.17, 'triangle', 0.11, 0, 0.01);
+        ton(a, o, t0 + 0.215, basse[i] * 2, 0.12, 'sine', 0.035, 0, 0.01);
+        souffle(a, o, t0 + 0.215, 0.035, 'highpass', 7000, 0.7, 0.08);
+        souffle(a, o, t0 + 0.32, 0.02, 'highpass', 8000, 0.7, 0.04);
+      }
+      [3136, 4186, 3520, 4699, 3951, 5274].forEach((f, i) => ton(a, o, t + 0.55 + i * 0.16, f, 0.3, 'sine', 0.028, 0, 0.003));
+    },
+    // la salle applaudit : p de 0 à 1 (plus elle garde le doigt appuyé, plus ça applaudit fort ; tout en haut, on siffle)
+    applaudit(a, o, t, p) {
+      p = Math.max(0, Math.min(1, Number(p) || 0));
+      const n = 3 + Math.round(p * 6);
+      for (let i = 0; i < n; i++) souffle(a, o, t + (i / n) * 0.24 + Math.random() * 0.03, 0.028, 'bandpass', 1100 + Math.random() * 1300, 1.3, 0.3 + p * 0.36, 0, 0.002);
+      if (p > 0.7 && Math.random() < 0.5) ton(a, o, t + 0.05, 1900, 0.22, 'sine', 0.06, 2700, 0.04);
+    },
+    // lui, qui se lance : « hop ! »
+    hop(a, o, t) { voix(a, o, t, [[0, 0.17, 310, 440]], 0.08, 1900); },
+    // le flambé : le briquet, fwooosh, et ça crépite
+    flambe(a, o, t) {
+      souffle(a, o, t, 0.012, 'highpass', 4200, 0.7, 0.2); ton(a, o, t, 2600, 0.03, 'square', 0.03, 0, 0.001);
+      souffle(a, o, t + 0.06, 0.6, 'lowpass', 300, 0.9, 0.5, 3200, 0.12);
+      souffle(a, o, t + 0.06, 0.8, 'bandpass', 700, 1, 0.16, 1500, 0.2);
+      for (let i = 0; i < 9; i++) souffle(a, o, t + 0.3 + i * 0.07 + (i % 3) * 0.015, 0.012, 'highpass', 3000 + (i % 4) * 700, 0.7, 0.1);
+    },
+    // sa casquette qui crépite
+    crepite(a, o, t) {
+      for (let i = 0; i < 14; i++) souffle(a, o, t + i * 0.085 + (i % 4) * 0.02, 0.01, 'highpass', 2800 + (i % 5) * 600, 0.7, 0.09);
+      souffle(a, o, t, 1.2, 'bandpass', 900, 0.8, 0.04, 0, 0.2);
+    },
+    // l'extincteur de Gérard : pschhhhh
+    extincteur(a, o, t) {
+      souffle(a, o, t, 0.03, 'bandpass', 1200, 1, 0.3);
+      souffle(a, o, t + 0.02, 1.3, 'highpass', 2600, 0.7, 0.2, 0, 0.05);
+      souffle(a, o, t + 0.02, 1.3, 'bandpass', 1500, 0.9, 0.12, 900, 0.08);
+    },
 
     /* casier n°9 : l'enquête du cybergendarme */
     // l'écran de surveillance s'allume : le déclic, le bourdonnement, la neige
@@ -1782,6 +1949,27 @@ a.f-btn{text-align:center;text-decoration:none}
       s.connect(fi); fi.connect(am); am.connect(g); g.connect(o);
       s.start(t); lfo.start(t); s.stop(t + 0.45); lfo.stop(t + 0.45);
       souffle(a, o, t, 0.2, 'bandpass', 600, 1, 0.07);
+    },
+    // son ouverture : la sirène du cybergendarme (pin-pon, deux fois)
+    sirene(a, o, t) {
+      for (let i = 0; i < 4; i++) {
+        const t0 = t + i * 0.38, s = a.createOscillator(), fi = a.createBiquadFilter(), g = a.createGain();
+        s.type = 'square'; s.frequency.setValueAtTime(i % 2 ? 660 : 880, t0);
+        // (un son carré et continu : son volume reste bas, sinon il perce le haut-parleur d'un téléphone)
+        fi.type = 'lowpass'; fi.frequency.value = 2000; fi.Q.value = 0.7;
+        g.gain.value = 0; g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(0.055, t0 + 0.02); g.gain.setValueAtTime(0.055, t0 + 0.34); g.gain.linearRampToValueAtTime(0, t0 + 0.37);
+        s.connect(fi); fi.connect(g); g.connect(o); s.start(t0); s.stop(t0 + 0.4);
+      }
+    },
+    // le ruban de la scène de crime qui se déroule : zzzip
+    scotch(a, o, t) { souffle(a, o, t, 0.32, 'bandpass', 2200, 2.2, 0.22, 5200, 0.01); for (let i = 0; i < 8; i++) souffle(a, o, t + i * 0.035, 0.012, 'highpass', 3500, 0.7, 0.08); },
+    // Skouat marmonne en dormant : « … gazon… »
+    marmonne(a, o, t) { voix(a, o, t, [[0, 0.16, 230, 220], [0.24, 0.42, 240, 170]], 0.06, 700); },
+    // il rote une guirlande : burp, puis les grelots
+    guirlande(a, o, t) {
+      SONS.rot(a, o, t);
+      [0.3, 0.38, 0.47, 0.55, 0.66].forEach((d, i) => ton(a, o, t + d, [2637, 3136, 3520, 2960, 3951][i], 0.18, 'sine', 0.05, 0, 0.003));
+      souffle(a, o, t + 0.28, 0.4, 'highpass', 5000, 0.7, 0.05);
     },
 
     /* casier n°10 : les talons bordeaux */
@@ -1945,6 +2133,8 @@ a.f-btn{text-align:center;text-decoration:none}
     boule: ['Le plaid (casier 3)', { kiki: 'elle le laisse à Kiki', elle: 'elle le reprend' }],
     chien: ['Le nom du tuteur (casier 4)'],
     culotte: ['Sa culotte (casier 7)', { lui: '« Garde-la » : il la porte en pochette', elle: '« Rends-la-moi »' }],
+    bar: ['Le barman (casier 8)', { reste: '« Il reste » : il garde sa place', vire: '« Viré » : il part à la plonge' }],
+    skouat: ['La peine de Skouat (casier 9)', { sapin: '« Il garde le sapin »', libre: '« Relâché : trop mignon »' }],
     photomaton: ['Ses poses au photomaton (casier 12)'],
     mimine: ['Son record au jeu de Mimine (casier 5)'],
   };
@@ -4897,7 +5087,10 @@ a.f-btn{text-align:center;text-decoration:none}
   };
 
   /* casier n°8 : le bar à l'étage. Ce soir, c'est elle qu'on sert : son barman (avec la casquette qu'elle lui a choisie
-     le 2) veut l'impressionner, et chaque figure rate plus fort que la précédente. Puis il lui sert son verre. */
+     le 2) veut l'impressionner. Elle l'encourage (doigt appuyé : la salle applaudit), et chaque figure rate plus fort que
+     la précédente, jusqu'au flambé : sa casquette prend feu, Gérard sort l'extincteur. Sous la mousse, il ne voit plus
+     rien, et il lui sert enfin son verre, parfait. Puis elle décide s'il garde sa place (memo.bar : 'reste' ou 'vire'),
+     ce qui reviendra à la soirée du personnel, au même bar, le 10. */
   const BOUT = '<rect x="-5.5" y="-14" width="11" height="28" rx="3.5" fill="#f3a7b9" stroke="#d97f97" stroke-width=".8"/>'
     + '<rect x="-2.2" y="-24" width="4.4" height="11" rx="1.6" fill="#f3a7b9" stroke="#d97f97" stroke-width=".8"/><rect x="-5.5" y="-3" width="11" height="8" fill="#fff6ee" opacity=".92"/>';
   // ses bras, pose par pose (gauche, droit, main gauche, main droite, le bras gauche passe devant lui)
@@ -4909,29 +5102,131 @@ a.f-btn{text-align:center;text-decoration:none}
     glacons: ['M-24 -146Q-38 -132 -40 -112', 'M24 -146Q40 -126 26 -104', [-40, -110], [26, -103]],
     citron: ['M-24 -146Q-34 -126 -17 -125', 'M24 -146Q32 -130 13 -128', [-17, -124], [13, -127], 1],
     sert: ['M-24 -146Q-38 -132 -40 -112', 'M24 -146Q34 -132 16 -128', [-40, -110], [16, -128]],
+    flambe: ['M-24 -146Q-38 -132 -40 -112', 'M24 -148Q48 -176 36 -206', [-40, -110], [36, -208]],
+    oeil: ['M-24 -146Q-38 -132 -40 -112', 'M24 -148Q44 -172 15 -190', [-40, -110], [14, -192]],
+    tamponne: ['M-24 -146Q-38 -132 -40 -112', 'M24 -148Q44 -172 15 -190', [-40, -110], [14, -192]],
   };
+  // ce qu'on dit après chaque figure (au citron, sa culotte du 7 revient : il la garde en pochette, ou il pleure dans sa manche)
   const BAR_FIGURES = [
-    { b: 'Le lancer de bouteille', fin: 'Le lancer de bouteille. Il voulait t’impressionner.' },
-    { b: 'Le shaker', fin: 'Le shaker. Désolé pour l’écran.' },
-    { b: 'Les glaçons', get fin() { return 'Les glaçons. ' + leTuteur(true) + ' en a attrapé un.'; } },
-    // sa culotte du 7 revient : il la garde en pochette, ou il pleure dans sa manche
-    { b: 'Le citron', get fin() { return memo.culotte === 'lui' ? 'Le citron. Il ressort ta culotte. C’est sa semaine.' : memo.culotte === 'elle' ? 'Le citron. Sans ta culotte, il pleure dans sa manche.' : 'Le citron. Il pleure encore. C’est sa semaine.'; } },
+    () => 'La bouteille est redescendue. Sur lui.',
+    () => 'Le shaker. Gérard est rosé.',
+    () => 'Les glaçons. ' + leTuteur(true) + ' en a attrapé un.',
+    () => (memo.culotte === 'lui' ? 'Le citron. Il ressort ta culotte. C’est sa semaine.' : memo.culotte === 'elle' ? 'Le citron. Sans ta culotte, il pleure dans sa manche.' : 'Le citron. Il pleure encore. C’est sa semaine.'),
   ];
-  function sceneBar() {
-    const guir = Array.from({ length: 12 }, (_, i) => { const x = (8 + i * 31.3).toFixed(1), y = (16 + 12 * Math.sin((i / 11) * Math.PI)).toFixed(1); return '<circle cx="' + x + '" cy="' + y + '" r="9" fill="url(#bar-lueur)"/><circle cx="' + x + '" cy="' + y + '" r="3.4" fill="' + ['#ffd27a', '#ff9ec8', '#9fe0ff'][i % 3] + '"/>'; }).join('');
+  // le bouton, figure par figure (ce qu'il dit, et la petite ligne dessous)
+  const BAR_CH = [['👏 Applaudis-le', 'Garde le doigt appuyé'], ['👏 Encore', 'Il en redemande'], ['👏 Encore', 'Il ne s’arrête plus'],
+    ['👏 Encore', 'Plus fort'], ['👏 Le grand final', 'Garde le doigt appuyé. Longtemps.']];
+  // une boule à facettes de rayon r, centrée en 0,0 : ses facettes défilent (elle tourne) ; id : pour ses dégradés
+  function bouleFacettes(r, id) {
+    const s = r / 4, P = 4, cols = Math.ceil((2 * r) / s) + P + 1, lignes = Math.ceil((2 * r) / s);
+    const T = ['#eef2f9', '#c3cbdb', '#8e98ad', '#fbfcff', '#a9b3c7', '#d6dce8'];
+    let f = '';
+    for (let c = 0; c < cols; c++) for (let l = 0; l < lignes; l++) {
+      f += '<rect x="' + (-r + c * s).toFixed(2) + '" y="' + (-r + l * s).toFixed(2) + '" width="' + (s - 0.5).toFixed(2) + '" height="' + (s - 0.5).toFixed(2) + '" fill="' + T[((c % P) * 3 + l * 5) % 6] + '"/>';
+    }
+    return '<defs><clipPath id="' + id + '-c"><circle r="' + r + '"/></clipPath>'
+      + '<radialGradient id="' + id + '-o" cx=".36" cy=".3" r=".78"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#1a1030" stop-opacity=".6"/></radialGradient></defs>'
+      + '<circle r="' + r + '" fill="#6d7488"/>'
+      + '<g clip-path="url(#' + id + '-c)"><g class="facettes">' + f + '</g></g>'
+      + '<circle r="' + r + '" fill="url(#' + id + '-o)"/><circle r="' + r + '" fill="none" stroke="#4d5468" stroke-width="' + (r / 16).toFixed(2) + '"/>';
+  }
+  // sa pochette du 7 (s'il a gardé sa culotte), sur son cœur
+  const BAR_POCHETTE = '<path d="M-9 -10L-6 -21L-1 -12L4 -23L9 -10Z" fill="#4b2545" stroke="#2f1530" stroke-width="1" stroke-linejoin="round"/>'
+    + '<path d="M-6 -21L-3 -10M4 -23L2 -10" stroke="#7a4570" stroke-width="1" fill="none"/>'
+    + '<g transform="translate(-1 -15.5)"><path d="M0 0Q-3.6 -3 -4.6 0Q-3.6 3 0 0ZM0 0Q3.6 -3 4.6 0Q3.6 3 0 0Z" fill="#f4a9c6" stroke="#d9809f" stroke-width=".5"/><circle r="1.1" fill="#e07fa6"/></g>'
+    + '<path d="M-11 -10H11V7Q11 11 7 11H-7Q-11 11 -11 7Z" fill="#f8f7f2" stroke="#d6d2c6" stroke-width="1.3"/><path d="M-11 -7H11" stroke="#e6e2d8" stroke-width="1.2"/>';
+  // une flamme, posée sur sa base (0,0)
+  const FLAMME = '<path d="M0 -22C6 -14 9 -8 7 -3C6 1 3 2 0 2C-3 2 -6 1 -7 -3C-9 -8 -6 -14 0 -22Z" fill="#ff7a2f"/>'
+    + '<path d="M0 -14C3.5 -9 5 -5 4 -2C3 0 1.5 1 0 1C-1.5 1 -3 0 -4 -2C-5 -5 -3.5 -9 0 -14Z" fill="#ffd24a"/>'
+    + '<path d="M0 -7C1.6 -4.5 2.2 -2.5 1.6 -1C1 0 .5 .4 0 .4C-.5 .4 -1 0 -1.6 -1C-2.2 -2.5 -1.6 -4.5 0 -7Z" fill="#fff6c8"/>';
+  // la mousse de l'extincteur sur sa tête et ses épaules (dans son repère : les pieds en 0,0) : [x, y, rayon]
+  const BAR_MOUSSE = [[0, -246, 20], [-22, -236, 18], [22, -238, 19], [-38, -212, 18], [38, -212, 18], [-34, -186, 17], [34, -186, 17],
+    [-16, -166, 17], [16, -166, 17], [0, -206, 30], [-20, -222, 17], [20, -222, 17], [0, -168, 16], [-44, -196, 12], [44, -196, 12]];
+  // Gérard, éclaboussé de rosé (dans le repère de sa tête) : ses lunettes, son chapeau, et ça goutte
+  const ROSE_G = '<circle cx="-8" cy="-1.4" r="5.2" fill="#f37ca0" opacity=".45"/><circle cx="8" cy="-1.4" r="5.2" fill="#f37ca0" opacity=".45"/>'
+    + '<path d="M-19 -24Q-13 -31 -5 -28Q1 -33 9 -27Q17 -30 20 -23Q13 -19 6 -21Q0 -17 -6 -21Q-13 -18 -19 -24Z" fill="#f6a3b8"/>'
+    + '<path d="M-14.5 -22Q-15.5 -15 -14 -10M13 -21Q14 -15 12.6 -11" stroke="#f6a3b8" stroke-width="2.4" stroke-linecap="round" fill="none"/>'
+    + '<ellipse cx="11" cy="9.5" rx="4.6" ry="3.2" fill="#f6a3b8" opacity=".9"/><ellipse cx="-12.5" cy="12.5" rx="3.2" ry="2.3" fill="#f6a3b8" opacity=".85"/>'
+    + '<ellipse class="goutte-r" cx="-14" cy="-8" rx="1.6" ry="2.2" fill="#f6a3b8"/><ellipse class="goutte-r" cx="12.6" cy="-9" rx="1.4" ry="2" fill="#f6a3b8" style="animation-delay:.6s"/>';
+  // l'extincteur, dans les mains de Gérard (dans la scène)
+  const BAR_EXT = '<path d="M268 238Q262 222 274 206" stroke="#94734b" stroke-width="14" stroke-linecap="round" fill="none"/><path d="M268 238Q262 222 274 206" stroke="#a8855a" stroke-width="11" stroke-linecap="round" fill="none"/>'
+    + '<g transform="translate(270 202) rotate(-35)">'
+    + '<rect x="-8.5" y="-28" width="17" height="42" rx="7" fill="#d8342c" stroke="#a5231c" stroke-width="1.2"/>'
+    + '<rect x="-8.5" y="-10" width="17" height="10" fill="#fffdf8"/><path d="M-5 -5H5" stroke="#d8342c" stroke-width="1.8"/>'
+    + '<path d="M-5 -22Q-4.6 -25 -1.6 -25.4" stroke="#ff9c92" stroke-width="2" fill="none" stroke-linecap="round" opacity=".85"/>'
+    + '<rect x="-3.6" y="-35" width="7.2" height="8" rx="1.6" fill="#2c2c36"/>'
+    + '<path d="M-1.5 -34L-9 -42" stroke="#2c2c36" stroke-width="3.4" stroke-linecap="round"/><path d="M3 -33L12 -38" stroke="#9aa1ab" stroke-width="2.4" stroke-linecap="round"/></g>'
+    + '<circle cx="252" cy="178" r="5.6" fill="#f2caa7" stroke="#d9a888" stroke-width=".8"/><circle cx="276" cy="206" r="6" fill="#f2caa7" stroke="#d9a888" stroke-width=".8"/>';
+  // la plonge, s'il est viré : des bulles, et l'éponge qui dépasse du comptoir
+  const BAR_PLONGE = [[128, 6, 0], [140, 4.4, 0.5], [151, 7, 1.0], [163, 5, 0.25], [174, 6.4, 0.75], [186, 4.2, 1.2], [196, 5.4, 0.4]]
+    .map((b) => '<circle class="bul" cx="' + b[0] + '" cy="236" r="' + b[1] + '" fill="#f4fbff" stroke="#7fb6d6" stroke-width="1.2" style="animation-delay:-' + b[2] + 's"/>').join('')
+    + '<g class="eponge"><rect x="148" y="222" width="26" height="14" rx="3" fill="#f2cf3b" stroke="#c9a51e" stroke-width="1"/><rect x="148" y="222" width="26" height="5" rx="2" fill="#5f9e4a"/>'
+    + '<circle cx="154" cy="231" r="1.2" fill="#d8b52b"/><circle cx="165" cy="232" r="1" fill="#d8b52b"/></g>';
+  // son ouverture : la musique sort du casier, la lumière baisse, une boule à facettes descend du haut de l'écran, et ses
+  // reflets défilent partout (la vraie taille de l'écran, en pixels : l'unité vh n'est pas sûre partout)
+  const DISCO_C = ['#ffffff', '#ff9ec8', '#9fe0ff', '#ffe28a'];
+  async function ouvertureDisco(b) {
+    b.classList.add('disco');
+    joue('disco'); buzz([14, 120, 14, 120, 14, 120, 14]);
+    let el = null;
+    if (!reduce) {
+      el = document.createElement('div');
+      el.className = 'disco-ecran'; el.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(el);
+      const r = el.getBoundingClientRect(), W = Math.round(r.width || innerWidth), H = Math.round(r.height || innerHeight), y = Math.round(H * 0.24);
+      let rangs = '';
+      for (let k = 0; k < 9; k++) {
+        const n = 5 + (k % 3);
+        let t = '';
+        for (let i = 0; i < n; i++) {
+          const x = Math.round(((i + ((k * 37) % 10) / 10) / n) * W), d = 6 + ((k * 7 + i * 5) % 7), c = DISCO_C[(k + i) % 4];
+          [0, W].forEach((o) => { t += '<i style="left:' + (x + o) + 'px;width:' + d + 'px;height:' + d + 'px;margin:' + (-d / 2) + 'px 0 0 ' + (-d / 2) + 'px;color:' + c + '"></i>'; });
+        }
+        rangs += '<div class="reflets-r" style="top:' + Math.round(H * (0.05 + k * 0.112)) + 'px;width:' + 2 * W + 'px;animation-duration:' + (3.2 + (k % 4) * 0.55).toFixed(2) + 's;animation-delay:-' + (k * 0.41).toFixed(2) + 's">' + t + '</div>';
+      }
+      el.innerHTML = '<i class="voile"></i><div class="reflets">' + rangs + '</div>'
+        + '<div class="boule-d" style="transform:translateY(-130px)"><svg viewBox="-42 -42 84 84" aria-hidden="true">'
+        + '<path d="M0 -3000V-36" stroke="#d7dbe6" stroke-width="1.4"/><rect x="-4.5" y="-39" width="9" height="6" rx="1.5" fill="#8e98ad"/>'
+        + bouleFacettes(34, 'dsc') + '</svg></div>';
+      void el.offsetWidth;
+      el.classList.add('vu');
+      el.querySelector('.boule-d').style.transform = 'translateY(' + (y - 42) + 'px)';
+    }
+    await wait(2000);
+    if (el) { el.classList.add('fin'); setTimeout(() => el.remove(), 800); }
+    setTimeout(() => b.classList.remove('disco'), 2400);
+  }
+  // kiki : 'boude' (elle a repris LA BOULE, le 3), ou 'dort' (LA BOULE n'apparaît plus : Enzo, 06/12)
+  function sceneBar(kiki) {
+    const guir = Array.from({ length: 12 }, (_, i) => { const x = (8 + i * 31.3).toFixed(1), y = (16 + 12 * Math.sin((i / 11) * Math.PI)).toFixed(1); return '<circle cx="' + x + '" cy="' + y + '" r="9" fill="url(#bar-lueur)"/><circle class="ampoule" cx="' + x + '" cy="' + y + '" r="3.4" fill="' + ['#ffd27a', '#ff9ec8', '#9fe0ff'][i % 3] + '" style="animation-delay:-' + ((i % 3) * 0.12).toFixed(2) + 's"/>'; }).join('');
+    // les reflets de la boule, sur les murs
+    const reflets = [[108, 64, 2.6, 0], [142, 92, 2, 1], [128, 34, 2.4, 2], [236, 44, 2.2, 3], [278, 66, 2.8, 0], [246, 100, 2, 1], [24, 74, 2.4, 2], [98, 150, 2.2, 3],
+      [212, 92, 2.6, 0], [168, 30, 2, 2], [334, 44, 2.4, 1], [300, 128, 2, 0]]
+      .map((p, i) => '<circle class="reflet" cx="' + p[0] + '" cy="' + p[1] + '" r="' + p[2] + '" fill="' + DISCO_C[p[3]] + '" style="animation-delay:-' + (i * 0.37).toFixed(2) + 's"/>').join('');
+    // Kiki, en haut de l'étagère : de dos s'il boude, roulé en boule sinon
+    const kikiB = kiki === 'boude' ? '<g transform="translate(324 100) scale(.62)">' + CS_KIKI_DOS + '</g>'
+      : '<g transform="translate(322 100) scale(.62)">' + csKikiDort() + '</g>';
+    const flammes = [[-13, 0.8], [1, 1.15], [14, 0.85]].map((p) => '<g transform="translate(' + p[0] + ' 0) scale(' + p[1] + ')"><g class="flamme">' + FLAMME + '</g></g>').join('');
+    const mousse = (dr, c) => '<g fill="' + c + '">' + BAR_MOUSSE.map((m) => '<circle cx="' + m[0] + '" cy="' + m[1] + '" r="' + (m[2] + dr) + '"/>').join('') + '</g>';
     const bouteilles = [[206, '#7fc98a'], [222, '#e8a33c'], [238, '#c45b8a'], [254, '#9fd0e6'], [270, '#e2c35a'], [286, '#7fc98a'], [302, '#d97a5a'], [318, '#b9a3e3'], [334, '#e8a33c']]
       .map((b, i) => '<rect x="' + b[0] + '" y="' + (i % 2 ? 126 : 122) + '" width="10" height="' + (i % 2 ? 26 : 30) + '" rx="3" fill="' + b[1] + '"/><rect x="' + (b[0] + 3) + '" y="' + (i % 2 ? 118 : 113) + '" width="4" height="10" rx="1.5" fill="' + b[1] + '"/>').join('');
     const neon = (s, w, o) => '<text font-family="Bangers, Impact, sans-serif" font-size="42" letter-spacing="3" fill="none" stroke="' + s + '" stroke-width="' + w + '"' + (o ? ' opacity="' + o + '"' : '') + '>BAR</text>';
-    const etoile = (x, y) => '<path transform="translate(' + x + ' ' + y + ')" d="M0-6L1.6-1.6L6 0L1.6 1.6L0 6L-1.6 1.6L-6 0L-1.6-1.6Z" fill="#f2cf3b" stroke="#111" stroke-width=".8"/>';
+    // une étoile (dans son repère à lui, 1,5 fois plus petit que la scène)
+    const etoile = (x, y) => '<path transform="translate(' + x + ' ' + y + ') scale(.67)" d="M0-6L1.6-1.6L6 0L1.6 1.6L0 6L-1.6 1.6L-6 0L-1.6-1.6Z" fill="#f2cf3b" stroke="#111" stroke-width="1.2"/>';
     return '<svg viewBox="0 0 360 330" aria-hidden="true">'
       + '<defs><radialGradient id="bar-lueur" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd27a" stop-opacity=".75"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>'
       + '<clipPath id="bar-clip-verre"><path d="M158.5 252H201.5L197.8 330H162.2Z"/></clipPath></defs>'
-      + '<rect width="360" height="330" fill="#5a4166"/>'
+      + '<rect width="360" height="330" fill="#5a4166"/>' + reflets
       + '<path d="M-4 12Q180 38 364 12" stroke="#2c2036" stroke-width="1.2" fill="none"/>' + guir
+      // la boule à facettes, au plafond
+      + '<path d="M64 20V37" stroke="#cfd5e2" stroke-width="1.2"/><rect x="61" y="34" width="6" height="4" rx="1" fill="#8e98ad"/>'
+      + '<g transform="translate(64 51)">' + bouleFacettes(13, 'bar-bf') + '</g>'
       + '<g transform="translate(20 122)">' + neon('#ff6fb0', 6.5, '.35') + neon('#ffd0e6', 2) + '</g>'
       + '<rect x="198" y="152" width="154" height="5" rx="2" fill="#3a2a45"/>' + bouteilles
-      // lui, derrière le comptoir (ses poses et ce qu'il tient)
+      + '<rect x="290" y="99" width="64" height="5" rx="2" fill="#3a2a45"/><path d="M298 104L304 113M346 104L340 113" stroke="#3a2a45" stroke-width="3" stroke-linecap="round"/>' + kikiB
+      // lui, derrière le comptoir (ses poses, ce qu'il tient, ce qui lui arrive)
       + '<g transform="translate(180 404) scale(1.5)"><g id="bar-anim">' + corpsE('fier', 'bar-e')
+      + '<g class="pochette-b"><g transform="translate(15.3 -127.4) scale(.763)">' + BAR_POCHETTE + '</g></g>'
       + '<g class="pose" data-p="lance"><g transform="translate(33 -238) rotate(-20)">' + BOUT + '</g></g>'
       + '<g class="pose" data-p="shaker"><g transform="translate(34 -176) rotate(35)"><path d="M-7 -12H7L5 14H-5Z" fill="#d9dee5" stroke="#97a1ae" stroke-width="1"/>'
       + '<path d="M-6 -2H6" stroke="#b5bdc8" stroke-width="1"/><path class="couv-main" d="M-6.6 -12Q0 -22 6.6 -12Z" fill="#c4cbd4" stroke="#97a1ae" stroke-width="1"/></g></g>'
@@ -4939,19 +5234,42 @@ a.f-btn{text-align:center;text-decoration:none}
       + '<g class="pose" data-p="citron"><use href="#citron" xlink:href="#citron" x="-31" y="-140" width="28" height="28"/>'
       + '<g class="couteau"><path d="M10 -130L26 -146L29 -143L14 -127Z" fill="#dfe4ea" stroke="#9aa4b2" stroke-width=".8"/><path d="M6 -126L11 -131" stroke="#6b4a2a" stroke-width="4" stroke-linecap="round"/></g></g>'
       + '<g class="pose" data-p="sert"><g transform="translate(16 -128) rotate(-143)">' + BOUT + '</g></g>'
+      // le flambé : un petit verre, levé bien haut
+      + '<g class="pose" data-p="flambe"><g transform="translate(36 -214)"><path d="M-5.4 -8H5.4L3.8 6.4H-3.8Z" fill="#fff" fill-opacity=".3" stroke="#fff" stroke-opacity=".85" stroke-width="1"/>'
+      + '<path d="M-4.6 -2.4H4.6L3.8 5.8H-3.8Z" fill="#e8a33c"/></g></g>'
+      // sa culotte du 7, ressortie de sa pochette pour s'essuyer l'œil
+      + '<g class="pose" data-p="tamponne"><g transform="translate(13 -197) rotate(-18) scale(.42)">' + CULOTTE + '</g></g>'
       + '<path id="bar-bg2" stroke="#f2caa7" stroke-width="9" stroke-linecap="round" fill="none"/><circle id="bar-mg2" r="0" fill="#f2caa7"/>'
+      // la bosse et les étoiles (la bouteille), ses larmes (le citron)
+      + '<g class="bosse"><ellipse cx="6" cy="-236" rx="6" ry="4.7" fill="#f4a29a" stroke="#d97a70" stroke-width="1"/><ellipse cx="4" cy="-238" rx="2" ry="1.3" fill="#fff" opacity=".6"/></g>'
+      + '<g class="etoiles-b"><g>' + etoile(-16, -243) + etoile(16, -247) + etoile(0, -255) + '</g></g>'
+      + '<g class="larmes-b"><path class="larme" d="M-11.3 -192Q-14.7 -182.7 -13.3 -169.3" stroke-width="2.4"/><path class="larme" d="M11.3 -192Q14.7 -182.7 13.3 -169.3" stroke-width="2.4"/></g>'
+      // le feu sur sa casquette ; la flamme de son verre ; la mousse de l'extincteur (on ne voit plus que ses yeux)
+      + '<g class="feu-c"><g transform="translate(0 -232)">' + flammes + '</g></g>'
+      + '<g class="flamme-v"><g transform="translate(36 -222)"><g class="grande"><g class="flamme">' + FLAMME + '</g></g></g></g>'
+      + '<g class="mousse">' + mousse(1.6, '#c5d3e0') + mousse(0, '#fbfdff')
+      + '<g fill="none" stroke="#d3dfea" stroke-width="1"><circle cx="-24" cy="-236" r="4"/><circle cx="26" cy="-214" r="3.4"/><circle cx="-30" cy="-190" r="3"/><circle cx="18" cy="-176" r="3.6"/><circle cx="8" cy="-244" r="2.6"/></g>'
+      + '<ellipse class="ym" cx="-8" cy="-198" rx="2.4" ry="3" fill="#1e2944"/><ellipse class="ym" cx="8" cy="-198" rx="2.4" ry="3" fill="#1e2944"/></g>'
       + '</g></g>'
-      // la bosse et les étoiles, les larmes du citron, le jet de citron, le filet de rosé
-      + '<g class="bosse"><ellipse cx="189" cy="50" rx="9" ry="7" fill="#f4a29a" stroke="#d97a70" stroke-width="1.4"/><ellipse cx="186" cy="47" rx="3" ry="2" fill="#fff" opacity=".6"/></g>'
-      + '<g class="etoiles-b"><g>' + etoile(156, 40) + etoile(204, 34) + etoile(180, 22) + '</g></g>'
-      + '<g class="larmes-b"><path class="larme" d="M163 116Q158 130 160 150" stroke-width="3.6"/><path class="larme" d="M197 116Q202 130 200 150" stroke-width="3.6"/></g>'
+      // Gérard, au bout du comptoir (il prend la place du milieu s'il reprend le bar) ; rosé, une fois éclaboussé
+      + '<g id="bar-g"><g transform="translate(304 186) scale(1.05)">' + GERARD_CORPS + '<g class="g-tete" id="bar-g-tete">' + teteG('neutre') + '</g>'
+      + '<g class="rose-g">' + ROSE_G + '</g></g></g>'
+      // l'extincteur de Gérard, et son jet
+      + '<g class="ext">' + BAR_EXT + '<path class="jet-ext" d="M238 172Q206 150 192 104" stroke="#f4fbff" stroke-width="10" stroke-linecap="round" fill="none" opacity=".95"/></g>'
+      // le rosé du shaker, qui gicle sur Gérard ; le jet de citron, dans son œil
+      + '<path class="jet-g" d="M236 132Q274 102 296 164" stroke="#f6a3b8" stroke-width="4.5" fill="none" stroke-linecap="round"/>'
       + '<path class="jet" d="M156 208Q128 150 165 116" stroke="#f2cf3b" stroke-width="3" fill="none" stroke-linecap="round"/>'
-      // le comptoir, et le tuteur accoudé au bar
-      + '<use href="#ch-jp-tete" xlink:href="#ch-jp-tete" x="2" y="156" width="86" height="86"/>'
+      // la plonge (s'il est viré), derrière le comptoir
+      + '<g class="plonge">' + BAR_PLONGE + '</g>'
+      // le tuteur, accoudé au bar ; le comptoir
+      + '<g class="chien-b"><use href="#ch-jp-tete" xlink:href="#ch-jp-tete" x="2" y="156" width="86" height="86"/></g>'
       + '<rect x="0" y="236" width="360" height="12" fill="#8a5a3f"/><rect x="0" y="236" width="360" height="3" fill="#b07a55"/>'
       + '<rect x="0" y="248" width="360" height="82" fill="#3c2933"/><path d="M60 252V330M150 252V330M240 252V330M330 252V330" stroke="#2e1f27" stroke-width="3"/>'
       + '<path d="M0 304H360" stroke="#c9a24a" stroke-width="4"/>'
       + '<g fill="#f2efe9" stroke="#c9c2b6" stroke-width="1.2"><ellipse cx="30" cy="238" rx="10" ry="6"/><ellipse cx="62" cy="238" rx="10" ry="6"/></g>'
+      // le verre d'eau de Gérard
+      + '<g class="verre-g" id="bar-verre-g"><path d="M288 213H304L302 236H290Z" fill="#fff" fill-opacity=".18" stroke="#fff" stroke-opacity=".75" stroke-width="1.4"/>'
+      + '<path d="M289.4 221H302.6L301.6 235H290.4Z" fill="#bfe6ff" opacity=".7"/></g>'
       + '<path class="filet-v" d="M182 241V300" stroke="#f3a7b9" stroke-width="3.4" stroke-linecap="round"/>'
       // son verre
       + '<g class="verre" id="bar-verre"><rect class="rose" x="156" y="262" width="50" height="70" fill="#f6a3b8" clip-path="url(#bar-clip-verre)"/>'
@@ -4969,24 +5287,43 @@ a.f-btn{text-align:center;text-decoration:none}
   CASES[8] = {
     // la veille, le casier s'agite : son indice
     teaser: { cls: 'neon', son: [['shaker']], dit: 'Demain. Quelqu’un secoue un shaker.', annonce: 'Le casier n°8 secoue un shaker.' },
-    icone: '<svg viewBox="0 0 100 90" aria-hidden="true"><path d="M32 22H68L64 84H36Z" fill="#fff" fill-opacity=".55" stroke="#9aa4b2" stroke-width="2"/><path d="M34 40H66L63.6 82H36.4Z" fill="#f6a3b8"/>'
+    // dans le casier : son verre, et la boule à facettes
+    icone: '<svg viewBox="0 0 100 90" aria-hidden="true"><path d="M15 0V9" stroke="#9aa4b2" stroke-width="1.6"/><circle cx="15" cy="16" r="7.5" fill="#c3cbdb" stroke="#6d7488" stroke-width="1.3"/>'
+      + '<path d="M8 13.5H22M8 18.5H22M12.4 9.2Q10 16 12.4 22.8M17.6 9.2Q20 16 17.6 22.8" stroke="#8e98ad" stroke-width=".9" fill="none"/><circle cx="12.6" cy="12.8" r="1.8" fill="#fff" opacity=".85"/>'
+      + '<path d="M32 22H68L64 84H36Z" fill="#fff" fill-opacity=".55" stroke="#9aa4b2" stroke-width="2"/><path d="M34 40H66L63.6 82H36.4Z" fill="#f6a3b8"/>'
       + '<path d="M57 22A10 10 0 0 1 77 22Z" fill="#f2cf3b" stroke="#c9a51e" stroke-width="1.6"/><g transform="translate(41 15) rotate(-18)"><path d="M0 0V24" stroke="#c98a4b" stroke-width="2"/><path d="M-13 2Q0 -12 13 2Z" fill="#ff7aa8" stroke="#d94f84" stroke-width="1.4"/></g></svg>',
+    // il s'ouvre comme une boîte de nuit : la musique, la boule à facettes, ses reflets
+    ouverture: (b) => ouvertureDisco(b),
     html: '<div class="f-sur">Casier n°8 · mardi 8 décembre</div>'
       + '<h2 class="f-titre" id="f-titre">Le bar à l’étage</h2>'
       + '<p class="f-dit">Dans ton rêve, il y a un bar en haut. Ce soir, c’est toi qu’on sert.</p>'
-      + '<div class="bar" id="bar">' + sceneBar() + '<div class="bar-ecran" id="bar-ecran"></div></div>'
+      + '<div class="bar" id="bar" data-etat="occupe"></div>'
       + '<p class="indice" id="bar-indice">Ton barman veut t’impressionner.</p>'
-      + '<button class="suite" type="button" id="bar-b">' + BAR_FIGURES[0].b + '</button>'
+      + '<button class="bar-ch" type="button" id="bar-ch" disabled><i class="jauge"></i><b>' + BAR_CH[0][0] + '</b><small>' + BAR_CH[0][1] + '</small></button>'
+      + '<button class="suite" type="button" id="bar-b" hidden>Juste un verre, merci.</button>'
       + '<p class="com" id="bar-com"></p>'
+      + '<div class="bar-choix" id="bar-choix" hidden><p class="f-dit">Et ton barman ?</p><div class="options">'
+      + '<button class="opt" type="button" data-c="reste">Il reste</button><button class="opt" type="button" data-c="vire">Viré</button></div>'
+      + '<p class="com" id="bar-com2"></p></div>'
       + '<button class="f-btn" type="button" hidden>Au boulot</button>',
     apres(f) {
-      const zone = f.querySelector('#bar'), svg = zone.querySelector('svg'), ecran = f.querySelector('#bar-ecran');
-      const corps = svg.querySelector('#bar-e'), tete = corps.lastElementChild, anim = svg.querySelector('#bar-anim');
+      const kiki = memo.boule === 'elle' ? 'boude' : 'dort';
+      const zone = f.querySelector('#bar');
+      zone.innerHTML = sceneBar(kiki);
+      const svg = zone.querySelector('svg'), corps = svg.querySelector('#bar-e'), tete = corps.lastElementChild, anim = svg.querySelector('#bar-anim');
+      const ch = f.querySelector('#bar-ch'), chB = ch.querySelector('b'), chS = ch.querySelector('small'), jauge = ch.querySelector('.jauge');
       const bouton = f.querySelector('#bar-b'), com = f.querySelector('#bar-com'), indice = f.querySelector('#bar-indice');
+      const choix = f.querySelector('#bar-choix'), com2 = f.querySelector('#bar-com2'), fb = f.querySelector('.f-btn');
+      const gTete = svg.querySelector('#bar-g-tete'), gPlace = svg.querySelector('#bar-g'), verre = svg.querySelector('#bar-verre'), verreG = svg.querySelector('#bar-verre-g');
+      const vit = () => zone.isConnected && !feuille.hidden;
+      // la casquette qu'elle lui a choisie le 2
       const cq = ['magasin', 'bob', 'lutin', 'chad'].indexOf(memo.casquette) >= 0 ? memo.casquette : 'magasin';
       const chapeau = '<use href="#cq-' + cq + '" xlink:href="#cq-' + cq + '" x="-38" y="-62" width="82" height="60"/>'
         + (cq === 'chad' ? '<use href="#lunettes-chad" xlink:href="#lunettes-chad" x="-50" y="-46" width="100" height="100"/>' : '');
       const visage = (e) => { tete.innerHTML = teteE(e) + chapeau; };
+      // Gérard : ronchon (et rosé) une fois éclaboussé
+      let rose = false;
+      const gerard = (e) => { gTete.innerHTML = teteG(e || (rose ? 'pff' : 'neutre')); };
       const bg2 = svg.querySelector('#bar-bg2'), mg2 = svg.querySelector('#bar-mg2');
       const poser = (p) => {
         const b = BAR_BRAS[p];
@@ -4999,105 +5336,258 @@ a.f-btn{text-align:center;text-decoration:none}
       const part = (sel) => { const e = svg.querySelector(sel); e.classList.remove('part'); void e.getBoundingClientRect(); e.classList.add('part'); };
       const vu = (sel, b) => svg.querySelector(sel).classList.toggle('vu', b);
       const onoma = (t, x, y, r) => { const e = document.createElement('span'); e.className = 'onoma'; e.textContent = t; e.style.left = x + '%'; e.style.top = y + '%'; e.style.setProperty('--r', (r || 0) + 'deg'); zone.appendChild(e); setTimeout(() => e.remove(), 1100); };
+      const bulles = [];
+      // une bulle (une ligne : pour une phrase courte, qui tient sans se couper)
+      const dire = (t, x, y, q, ligne) => {
+        const b = document.createElement('div'); b.className = 'yt-bulle'; b.textContent = t;
+        b.style.left = x + '%'; b.style.top = y + '%'; if (q) b.style.setProperty('--q', q); if (ligne) b.style.whiteSpace = 'nowrap';
+        zone.appendChild(b); bulles.push(b);
+      };
+      const effacer = () => { bulles.splice(0).forEach((b) => b.remove()); };
+      const afficher = (el) => { el.hidden = false; el.classList.add('appear'); el.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' }); };
+      // debout derrière le comptoir, fier, la casquette du 2 sur la tête ; sa culotte du 7 en pochette, s'il l'a gardée
       marche(corps, 0, 0, false);
       poser('repos'); visage('fier');
+      if (memo.culotte === 'lui') vu('.pochette-b', true);
+      // où en est la case (pour les essais) : chauffe (elle peut l'applaudir), verre, tchin, choix, fin, ou occupe ;
+      // data-k : la figure qui vient (0 à 3, puis 4 : le grand final)
+      let etat = 'occupe', k = 0;
+      const etatZ = (e) => { etat = e; zone.dataset.etat = e; zone.dataset.k = String(k); };
+      etatZ('occupe');
+      setTimeout(() => { if (!vit()) return; ch.disabled = false; etatZ('chauffe'); }, 700);
+      // elle l'applaudit : tant qu'elle garde le doigt appuyé, la salle applaudit et la jauge monte ; pleine, il se lance.
+      // Si elle lâche trop tôt, la jauge redescend doucement ; taper vite la remplit aussi (applaudir, c'est taper).
+      const DUREE = [1000, 1100, 1200, 1300, 1700];
+      let charge = 0, tient = null, raf = 0, der = 0, bat = 0;
+      const libelle = () => { const l = BAR_CH[Math.min(k, 4)]; chB.textContent = l[0]; chS.textContent = l[1]; };
+      const majJauge = () => {
+        jauge.style.transform = 'scaleX(' + charge.toFixed(3) + ')';
+        if (tient !== null) chB.textContent = charge < 0.4 ? BAR_CH[Math.min(k, 4)][0] : charge < 0.75 ? '👏 Plus fort' : '👏 Encore, encore';
+      };
+      // pendant qu'elle applaudit : la boule s'emballe, la guirlande clignote, le tuteur saute, lui se gonfle ; Gérard, non
+      const fete = (b) => { zone.classList.toggle('fete', b); gerard(b ? 'non' : ''); };
+      function tick(now) {
+        if (!vit() || etat !== 'chauffe') { raf = 0; return; }
+        const dt = Math.min(64, now - der); der = now;
+        charge = tient !== null ? Math.min(1, charge + dt / DUREE[Math.min(k, 4)]) : Math.max(0, charge - dt / 1100);
+        majJauge();
+        if (tient !== null && now - bat > 250) { bat = now; joue('applaudit', 0, charge); buzz(6); }
+        if (charge >= 1) { raf = 0; lancer(); return; }
+        if (tient === null && charge <= 0) { raf = 0; fete(false); return; }
+        raf = requestAnimationFrame(tick);
+      }
+      ch.addEventListener('pointerdown', (e) => {
+        if (etat !== 'chauffe') return;
+        e.preventDefault();
+        tient = e.pointerId;
+        try { ch.setPointerCapture(e.pointerId); } catch (x) {}
+        ch.classList.add('tenu');
+        if (!zone.classList.contains('fete')) { fete(true); visage('fier'); }
+        charge = Math.min(0.97, charge + 0.12); bat = 0;
+        if (!raf) { der = performance.now(); raf = requestAnimationFrame(tick); }
+      });
+      const lacher = (e) => {
+        if (tient === null || (e && e.pointerId !== tient)) return;
+        tient = null; ch.classList.remove('tenu');
+        if (etat === 'chauffe' && charge < 1) { libelle(); chS.textContent = 'Plus longtemps'; }
+      };
+      ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((t) => ch.addEventListener(t, lacher));
+      ch.addEventListener('contextmenu', (e) => e.preventDefault());
+      // pour les essais et le clavier : un clic sans pointeur lance la figure
+      ch.addEventListener('click', (e) => { if (e.detail === 0 && etat === 'chauffe') { charge = 1; majJauge(); lancer(); } });
       const FIG = [
         // la bouteille : il la lance, elle monte, elle retombe… sur sa tête
         async () => {
           poser('lance'); joue('lance');
-          await wait(380);
+          await wait(380); if (!vit()) return;
           poser('attrape'); visage('sonne'); part('#bar-bout');
-          await wait(930);
+          await wait(930); if (!vit()) return;
           joue('bonk'); onoma('BONK', 56, 13, -8); vu('.bosse', true); vu('.etoiles-b', true); buzz(25);
-          await wait(700);
+          await wait(700); if (!vit()) return;
           poser('repos');
-          await wait(900);
+          await wait(900); if (!vit()) return;
           vu('.etoiles-b', false);
         },
-        // le shaker : il secoue, le couvercle saute, ça gicle… sur l'écran ; il essuie avec son torchon
+        // le shaker : il secoue, le couvercle saute, et le rosé gicle… sur Gérard
         async () => {
           visage('fier'); poser('shaker'); joue('shaker');
           anim.classList.remove('secoue-b'); void anim.getBoundingClientRect(); anim.classList.add('secoue-b');
-          await wait(950);
+          await wait(950); if (!vit()) return;
           anim.classList.remove('secoue-b');
           svg.querySelector('.couv-main').style.opacity = '0'; part('#bar-couv'); joue('pop'); onoma('POP', 70, 30, 12);
-          await wait(160);
-          ecran.innerHTML = [[16, 20, 38, -12], [36, 38, 24, 20], [60, 14, 46, 6], [76, 44, 30, -18], [26, 60, 34, 14], [50, 54, 20, -6], [68, 70, 36, 10], [10, 44, 18, 30], [86, 18, 22, -24]]
-            .map((g, i) => '<i style="left:' + g[0] + '%;top:' + g[1] + '%;--t:' + g[2] + 'px;--r:' + g[3] + 'deg;animation-delay:' + (i * 0.03).toFixed(2) + 's,' + (0.4 + i * 0.03).toFixed(2) + 's"></i>').join('');
-          ecran.classList.remove('essuye'); ecran.classList.add('mouille'); joue('giclee'); visage('sonne'); buzz([10, 20, 10]);
-          await wait(1400);
-          const c = document.createElement('div'); c.className = 'bar-chiffon passe'; zone.appendChild(c); joue('chiffon');
-          await wait(450);
-          ecran.classList.add('essuye'); ecran.classList.remove('mouille');
-          await wait(600);
-          c.remove(); ecran.innerHTML = '';
-          svg.querySelector('.couv-main').style.opacity = ''; poser('repos'); visage('fier');
+          await wait(110); if (!vit()) return;
+          part('.jet-g'); joue('giclee', 0, 'gerard');
+          await wait(230); if (!vit()) return;
+          rose = true; vu('.rose-g', true); gerard('pff'); onoma('SPLASH', 80, 46, 10); buzz([10, 20, 10]);
+          joue('pff', 0.45); visage('sonne');
+          await wait(1400); if (!vit()) return;
+          svg.querySelector('.couv-main').style.opacity = ''; poser('repos');
         },
         // les glaçons : ils rebondissent sur le verre ; le troisième finit dans la gueule du tuteur
         async () => {
-          poser('glacons');
-          await wait(250);
+          visage('fier'); poser('glacons');
+          await wait(250); if (!vit()) return;
           part('#bar-g1'); joue('lance');
-          await wait(560); joue('ting');
-          part('#bar-g2');
-          await wait(560); joue('ting');
-          part('#bar-g3'); poser('repos');
-          await wait(600); joue('ting');
-          await wait(450); joue('croque'); onoma('CROC', 14, 60, -10);
+          await wait(560); if (!vit()) return;
+          joue('ting'); part('#bar-g2');
+          await wait(560); if (!vit()) return;
+          joue('ting'); part('#bar-g3'); poser('repos');
+          await wait(600); if (!vit()) return;
+          joue('ting');
+          await wait(450); if (!vit()) return;
+          joue('croque'); onoma('CROC', 14, 60, -10);
           await wait(500);
         },
-        // le citron : il le coupe avec panache, et ça gicle dans son œil
+        // le citron : il le coupe avec panache, et ça gicle dans son œil ; sa culotte du 7 revient (il la ressort de sa
+        // pochette pour s'essuyer, ou il pleure dans sa manche)
         async () => {
           visage('fier'); poser('citron');
-          svg.querySelector('.couteau').classList.remove('coupe'); void svg.querySelector('.couteau').getBoundingClientRect();
-          svg.querySelector('.couteau').classList.add('coupe'); joue('tranche');
-          await wait(620);
+          const cou = svg.querySelector('.couteau');
+          cou.classList.remove('coupe'); void cou.getBoundingClientRect(); cou.classList.add('coupe'); joue('tranche');
+          await wait(620); if (!vit()) return;
           part('.jet'); joue('pschit');
-          await wait(250);
+          await wait(250); if (!vit()) return;
           visage('pleure'); vu('.larmes-b', true); joue('ouille', 0.05); onoma('OUILLE', 26, 24, -10);
-          await wait(1200);
-          poser('repos');
+          await wait(1000); if (!vit()) return;
+          if (memo.culotte === 'lui') { vu('.pochette-b', false); poser('tamponne'); joue('essuie', 0, 'culotte'); }
+          else if (memo.culotte === 'elle') { poser('oeil'); joue('essuie', 0, 'manche'); }
+          await wait(1300); if (!vit()) return;
+          vu('.larmes-b', false); visage('sonne'); poser('repos');
+          if (memo.culotte === 'lui') vu('.pochette-b', true);
+        },
+        // le grand final : le flambé. La flamme lèche sa casquette, qui prend feu ; Gérard sort l'extincteur
+        async () => {
+          visage('fier'); poser('flambe');
+          const fl = svg.querySelector('.flamme-v');
+          await wait(420); if (!vit()) return;
+          fl.classList.remove('leche'); vu('.flamme-v', true); joue('flambe'); onoma('FWOOOSH', 62, 12, -8); buzz([20, 30, 20]);
+          await wait(420); if (!vit()) return;
+          fl.classList.add('leche');
+          await wait(380); if (!vit()) return;
+          vu('.feu-c', true); joue('crepite');
+          await wait(350); if (!vit()) return;
+          vu('.flamme-v', false); fl.classList.remove('leche'); poser('repos');
+          com.textContent = 'Le flambé.';
+          await wait(1200); if (!vit()) return;
+          visage('sonne'); joue('ouille'); joue('crepite', 0.1);
+          com.textContent = 'Le flambé. Sa casquette aussi.';
+          await wait(1300); if (!vit()) return;
+          vu('.ext', true); joue('pop'); gerard('non');
+          await wait(550); if (!vit()) return;
+          vu('.jet-ext', true); joue('extincteur'); onoma('PSCHHHHH', 58, 30, 8); buzz([30, 20, 30, 20, 30]);
+          await wait(420); if (!vit()) return;
+          vu('.feu-c', false); vu('.mousse', true);
+          await wait(900); if (!vit()) return;
+          vu('.jet-ext', false);
+          com.textContent = 'Gérard rêvait de faire ça.';
+          await wait(1400); if (!vit()) return;
+          dire('Fallait pas l’encourager.', 75, 31, '70%'); joue('gerard', 0, 5);
+          await wait(2300); if (!vit()) return;
+          effacer(); gerard();
         },
       ];
-      // la fin : il laisse tomber les figures, et il lui sert son verre
+      // la jauge pleine : il se lance (les quatre figures, puis le grand final) ; ensuite, elle commande
+      async function lancer() {
+        if (etat !== 'chauffe') return;
+        etatZ('occupe');
+        tient = null; ch.classList.remove('tenu'); ch.disabled = true;
+        charge = 1; jauge.style.transform = 'scaleX(1)';
+        chB.textContent = 'Il se lance'; chS.textContent = '';
+        joue('applaudit', 0, 1); joue('hop', 0.12);
+        indice.textContent = ''; com.textContent = ''; effacer();
+        await wait(300); if (!vit()) return;
+        fete(false);
+        await FIG[k](); if (!vit()) return;
+        if (k < 4) com.textContent = BAR_FIGURES[k]();
+        k++;
+        charge = 0; jauge.style.transform = 'scaleX(0)';
+        if (k < 5) { libelle(); ch.disabled = false; etatZ('chauffe'); return; }
+        ch.hidden = true;
+        afficher(bouton);
+        etatZ('verre');
+      }
+      // « Juste un verre, merci. » : sous la mousse, il ne voit plus rien… et il le réussit
       async function servir() {
-        com.textContent = ''; indice.hidden = true; bouton.hidden = true;
-        visage('fier'); vu('.larmes-b', false); poser('sert');
-        await wait(350);
+        if (etat !== 'verre') return;
+        etatZ('occupe');
+        // le bouton s'efface sans laisser de trou (rien ne saute pendant qu'il sert)
+        bouton.style.visibility = 'hidden'; com.textContent = ''; indice.textContent = '';
+        poser('sert');
+        await wait(350); if (!vit()) return;
         vu('.filet-v', true); svg.querySelector('.rose').classList.add('plein'); joue('verse');
-        await wait(1550);
+        await wait(1550); if (!vit()) return;
         vu('.filet-v', false); poser('repos');
-        await wait(250);
+        await wait(250); if (!vit()) return;
         vu('.garni', true); joue('tada');
-        await wait(700);
+        com.textContent = 'Il ne voit plus rien. Pas une goutte à côté.';
+        await wait(2000); if (!vit()) return;
         com.innerHTML = '<b>Le Clemy</b><span class="qui">Rosé, citron, une pincée de cringe</span>';
         indice.textContent = 'Touche ton verre pour trinquer.'; indice.hidden = false;
-        const verre = svg.querySelector('#bar-verre');
-        verre.addEventListener('click', () => {
-          verre.classList.remove('tchin'); void verre.getBoundingClientRect(); verre.classList.add('tchin');
-          joue('tchin'); joue('wouf', 0.3); onoma('TCHIN', 50, 66, -6); buzz(8);
-        });
-        await wait(1100);
-        const fb = f.querySelector('.f-btn'); fb.hidden = false; fb.classList.add('appear');
-        fb.scrollIntoView({ block: 'end', behavior: reduce ? 'auto' : 'smooth' });
+        etatZ('tchin');
+        // si elle ne trinque pas, la suite vient quand même
+        setTimeout(() => { if (vit() && etat === 'tchin') montrerChoix(); }, 6000);
       }
-      let k = 0, occupe = false;
-      bouton.addEventListener('click', async () => {
-        if (occupe) return;
-        occupe = true; bouton.disabled = true; com.textContent = '';
-        if (k >= 4) { await servir(); return; }
-        await FIG[k]();
-        com.textContent = BAR_FIGURES[k].fin;
-        k++;
-        bouton.textContent = k < 4 ? BAR_FIGURES[k].b : 'Juste un verre, merci.';
-        bouton.disabled = false; occupe = false;
+      // tchin : toute la salle trinque (Gérard lève son verre d'eau, le tuteur aboie, Kiki ronronne… ou feule)
+      verre.addEventListener('click', () => {
+        if (etat !== 'tchin' && etat !== 'choix' && etat !== 'fin') return;
+        verre.classList.remove('tchin'); void verre.getBoundingClientRect(); verre.classList.add('tchin');
+        verreG.classList.add('leve'); setTimeout(() => verreG.classList.remove('leve'), 650);
+        joue('tchin'); joue('wouf', 0.3); joue(kiki === 'boude' ? 'feule' : 'mrrp', 0.7); onoma('TCHIN', 50, 66, -6); buzz(8);
+        if (etat === 'tchin') { etatZ('occupe'); indice.textContent = ''; setTimeout(() => { if (vit()) montrerChoix(); }, 1400); }
       });
+      function montrerChoix() {
+        if (etat === 'choix' || etat === 'fin') return;
+        indice.textContent = ''; bouton.hidden = true;
+        afficher(choix);
+        etatZ('choix');
+      }
+      // son choix : il garde sa place, ou il est viré (et Gérard reprend le bar) ; il reviendra le 10
+      async function choisir(c) {
+        if (etat !== 'choix') return;
+        etatZ('occupe');
+        memo.bar = c; sauver();
+        choix.querySelectorAll('.opt').forEach((o) => { o.classList.toggle('choisi', o.dataset.c === c); o.disabled = true; });
+        if (c === 'reste') {
+          // la mousse tombe (sa casquette a survécu) ; Gérard garde l'extincteur, au cas où
+          const m = svg.querySelector('.mousse');
+          m.classList.add('tombe'); joue('giclee', 0, 'mousse');
+          await wait(620); if (!vit()) return;
+          vu('.mousse', false); m.classList.remove('tombe'); visage('fier'); joue('tada');
+          com2.textContent = 'Il reste. Il retentera le flambé.';
+          await wait(1500); if (!vit()) return;
+          gerard('non'); dire('Je garde l’extincteur.', 75, 31, '70%'); joue('gerard', 0, 6);
+          await wait(2200); if (!vit()) return;
+          effacer(); gerard();
+        } else {
+          // il coule derrière le comptoir, jusqu'à la plonge ; Gérard pose l'extincteur et prend sa place
+          joue('trombone'); anim.classList.add('coule');
+          com2.textContent = 'Viré.';
+          await wait(1300); if (!vit()) return;
+          vu('.plonge', true); joue('monte', 0, 'plonge');
+          com2.textContent = 'Viré. Il part à la plonge.';
+          await wait(1200); if (!vit()) return;
+          vu('.ext', false); gPlace.classList.add('centre');
+          await wait(1100); if (!vit()) return;
+          gerard('pff'); dire('Contraint et forcé.', 67, 44, '', true); joue('gerard', 0, 7);
+          com2.textContent = 'Viré. Il part à la plonge. Gérard reprend le bar.';
+          await wait(2200); if (!vit()) return;
+          effacer(); gerard();
+        }
+        fb.hidden = false; fb.classList.add('appear');
+        fb.scrollIntoView({ block: 'end', behavior: reduce ? 'auto' : 'smooth' });
+        etatZ('fin');
+      }
+      bouton.addEventListener('click', servir);
+      choix.querySelectorAll('.opt').forEach((o) => o.addEventListener('click', () => choisir(o.dataset.c)));
     },
   };
 
   /* casier n°9 : l'enquête du cybergendarme. Cette nuit, quelqu'un a grignoté le sapin du magasin : la vidéo de
-     surveillance (elle la fait défiler), la loupe (elle la promène sur le sapin), puis le tableau des suspects. */
-  function sceneEnquete() {
+     surveillance (elle la fait défiler), la loupe (elle la promène sur le sapin), puis l'interrogatoire (chaque suspect a
+     un alibi tiré de ses choix d'avant ; Skouat, lui, dort), le réveil de Skouat (il ronfle, s'étire, se fait un bonnet
+     de nuit de la casquette du cybergendarme, marmonne, puis rote une guirlande) et sa peine, son choix (memo.skouat : 'sapin'
+     ou 'libre'), qui reviendra. cq : la casquette qu'elle a choisie le 2. */
+  function sceneEnquete(cq) {
     const C = 'font-family="VT323,Courier Prime,monospace"';
     // les rayons de CD, vus par la caméra de nuit
     const rayon = (x0) => '<rect x="' + x0 + '" y="64" width="92" height="128" fill="#132318" stroke="#24402d" stroke-width="2"/>'
@@ -5120,6 +5610,10 @@ a.f-btn{text-align:center;text-decoration:none}
       + '<text x="33" y="72" text-anchor="middle" font-family="Caveat,cursive" font-weight="700" font-size="14" fill="#2c2c34">' + legende + '</text>'
       + '<circle cx="33" cy="4" r="3.6" fill="#e8453c" stroke="#9c2a24" stroke-width=".8"/></g>';
     const fondRond = (c) => '<circle cx="33" cy="33" r="27" fill="' + c + '"/>';
+    // la guirlande que Skouat rote : elle sort de sa bouche, file vers la droite et retombe par terre
+    const GUIRL = 'M224 187C238 194 250 168 272 170C294 172 298 198 292 212C286 226 304 236 326 228';
+    // la coche au feutre, quand un suspect a un alibi
+    const COCHE = '<path class="coche" d="M44 16L52 25L65 5" stroke="#2f9e5a" stroke-width="4.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
     return '<svg viewBox="0 0 360 260" aria-hidden="true">'
       + '<defs>'
       + '<radialGradient id="enq-vignette" cx=".5" cy=".5" r=".72"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></radialGradient>'
@@ -5170,47 +5664,107 @@ a.f-btn{text-align:center;text-decoration:none}
       + '<rect x="7" y="7" width="78" height="66" fill="#2f7d4f"/><g transform="translate(46 40) scale(2.3)">' + POILS + '</g>'
       + '<text x="46" y="92" text-anchor="middle" font-family="Caveat,cursive" font-weight="700" font-size="17" fill="#2c2c34">poils tigrés</text><circle cx="46" cy="5" r="3.8" fill="#e8453c" stroke="#9c2a24" stroke-width=".8"/></g>'
       + '<text x="180" y="124" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="38" letter-spacing="2" fill="#c33a2f" stroke="#fbfaf6" stroke-width="5" paint-order="stroke">QUI ?</text>'
-      + '<g class="polaroid" data-s="kiki">' + polaroid(18, 158, -3, '<use href="#av-kiki" xlink:href="#av-kiki" x="6" y="6" width="54" height="54"/>', 'Kiki') + '</g>'
-      + '<g class="polaroid" data-s="tuteur">' + polaroid(103, 158, 2, fondRond('#dfe8f2') + '<use href="#ch-jp-tete" xlink:href="#ch-jp-tete" x="5" y="5" width="56" height="56"/>', leTuteur(true)) + '</g>'
-      + '<g class="polaroid" data-s="gerard">' + polaroid(188, 158, -2, '<use href="#av-gerard" xlink:href="#av-gerard" x="6" y="6" width="54" height="54"/>', 'Gérard') + '</g>'
+      + '<g class="polaroid" data-s="kiki">' + polaroid(18, 158, -3, '<use href="#av-kiki" xlink:href="#av-kiki" x="6" y="6" width="54" height="54"/>' + COCHE, 'Kiki') + '</g>'
+      + '<g class="polaroid" data-s="tuteur">' + polaroid(103, 158, 2, fondRond('#dfe8f2') + '<use href="#ch-jp-tete" xlink:href="#ch-jp-tete" x="5" y="5" width="56" height="56"/>' + COCHE, leTuteur(true)) + '</g>'
+      + '<g class="polaroid" data-s="gerard">' + polaroid(188, 158, -2, '<use href="#av-gerard" xlink:href="#av-gerard" x="6" y="6" width="54" height="54"/>' + COCHE, 'Gérard') + '</g>'
       + '<g class="polaroid" data-s="skouat">' + polaroid(273, 158, 3, fondRond('#f0e6d6') + '<use href="#skouat-dort" xlink:href="#skouat-dort" x="4" y="12" width="58" height="47"/>', 'Skouat') + '</g></g>'
-      // 4. le verdict
+      // 4. le réveil de Skouat, puis le verdict, puis sa peine
       + '<g class="etape" data-e="4"><rect width="360" height="260" fill="url(#enq-spot)"/>'
       + '<ellipse cx="180" cy="232" rx="120" ry="16" fill="#c33a2f"/><ellipse cx="180" cy="230" rx="116" ry="13" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="2 5" opacity=".6"/>'
       + '<g stroke="#2f7d4f" stroke-width="2.4" stroke-linecap="round">' + [[90, 226, 8], [118, 238, -6], [250, 228, 7], [276, 236, -9], [232, 240, 5], [140, 222, -4]].map((p) => '<path d="M' + p[0] + ' ' + p[1] + 'l' + p[2] + ' -3"/>').join('') + '</g>'
-      + '<use href="#skouat-dort" xlink:href="#skouat-dort" x="96" y="92" width="168" height="135"/>'
+      // le petit sapin qu'il gardera (sa peine, s'il la choisit)
+      + '<g class="sapin-p"><path d="M74 100L96 134H86L104 166H92L112 200H36L56 166H44L62 134H52Z" fill="#2f7d4f" stroke="#1f5a37" stroke-width="1.2"/>'
+      + '<rect x="68" y="200" width="12" height="14" fill="#6b4a2a"/>' + boule(66, 150) + boule(86, 178) + boule(58, 184) + boule(80, 128)
+      + '<use href="#citron" xlink:href="#citron" x="63" y="84" width="22" height="22"/></g>'
+      // Skouat, et la casquette du cybergendarme, devenue son bonnet de nuit (entre ses oreilles ; elle bouge avec lui)
+      + '<g id="enq-sk"><use href="#skouat-dort" xlink:href="#skouat-dort" x="96" y="92" width="168" height="135"/>'
+      + '<g class="bonnet-sk"><use href="#cq-' + cq + '" xlink:href="#cq-' + cq + '" x="184" y="105" width="86" height="63" transform="rotate(-8 224 140)"/></g></g>'
+      // son gilet de sécurité (sa peine : il garde le sapin)
+      + '<g class="gilet"><path d="M150 178Q180 168 210 176L214 204Q182 212 148 204Z" fill="#ff7a1a" stroke="#c25400" stroke-width="1.5"/>'
+      + '<path d="M150 188Q180 180 212 186M149 197Q182 190 213 196" stroke="#f4f7f9" stroke-width="3" fill="none" opacity=".9"/>'
+      + '<text x="181" y="194" text-anchor="middle" font-family="Figtree,Arial,sans-serif" font-weight="900" font-size="8" fill="#5a2600" transform="rotate(-3 181 194)">SÉCURITÉ</text></g>'
       + '<g class="zz" fill="#fff8dc" font-family="Fraunces,Georgia,serif" font-style="italic" font-weight="600"><text x="226" y="96" font-size="20">z</text><text x="240" y="82" font-size="15">z</text></g>'
-      + '<path class="aiguille" d="M222 189l11 -3" stroke="#2f7d4f" stroke-width="3" stroke-linecap="round"/>'
+      // la guirlande qu'il rote
+      + '<g class="guirlande">' + ['<path class="tr" d="' + GUIRL + '" stroke="#e9b82a" stroke-width="10" fill="none" stroke-linecap="round" opacity=".55"/>',
+        '<path class="tr" d="' + GUIRL + '" stroke="#ffe680" stroke-width="4" fill="none" stroke-linecap="round"/>'].join('')
+      + '<g class="perles"><path d="' + GUIRL + '" stroke="#d8423a" stroke-width="9" stroke-dasharray=".1 24" stroke-linecap="round" fill="none"/>'
+      + '<path d="' + GUIRL + '" stroke="#4aa3df" stroke-width="8" stroke-dasharray=".1 24" stroke-dashoffset="-12" stroke-linecap="round" fill="none"/></g></g>'
+      // relâché : il fait craquer tout le monde
+      // (chaque cœur dans son groupe : l'animation du cœur remplacerait sinon sa position)
+      + '<g class="coeurs-sk" fill="#e8748a">' + [[148, 128], [176, 106], [286, 138]].map((p) => '<g transform="translate(' + p[0] + ' ' + p[1] + ') scale(1.3)"><path d="M0 -2C-3 -7 -10 -5 -9 1C-8 6 0 10 0 10C0 10 8 6 9 1C10 -5 3 -7 0 -2Z"/></g>').join('') + '</g>'
       + '<g class="rayon"><rect x="0" y="-11" width="360" height="24" fill="#7dffa6" opacity=".16"/><rect x="0" y="0" width="360" height="2.6" fill="#7dffa6"/></g>'
       + '<g class="verdict"><rect x="14" y="12" width="332" height="60" rx="8" fill="#06120a" opacity=".86" stroke="#3f6b4c"/>'
       + '<text x="180" y="35" text-anchor="middle" ' + C + ' font-size="19" fill="#7dffa6">ANALYSE TERMINÉE</text>'
-      + '<text x="180" y="59" text-anchor="middle" ' + C + ' font-size="19" fill="#d8ffe2">Présence de sapin dans l’estomac du suspect.</text></g>'
+      + '<text x="180" y="59" text-anchor="middle" ' + C + ' font-size="17" fill="#d8ffe2">Présence de sapin dans l’estomac du suspect.</text></g>'
       + '</g></svg>';
   }
-  const ENQ_NON = {
-    kiki: 'Kiki est vexé. Lui, il fait tomber les choses. Il ne les mange pas.',
-    get tuteur() { return leTuteur(true) + ' te fait ses yeux de chien battu. Il était avec toi.'; },
-    gerard: 'Gérard : « Je dormais. Contraint et forcé. »',
+  // les alibis : chaque suspect se souvient de ses choix d'avant (le plaid du 3, le nom du tuteur, le barman du 8)
+  const ENQ_ALIBI = {
+    kiki: () => (memo.boule === 'kiki' ? 'Kiki était dans le plaid. Toute la nuit.' : memo.boule === 'elle' ? 'Kiki refuse de répondre. Il boude depuis le 3.' : 'Kiki dormait. Lui, il fait tomber les choses. Il ne les mange pas.'),
+    tuteur: () => (nomChien() ? nomChien() + ' montre sa carte de fidélité. Il était en caisse.' : 'Le tuteur te fait ses yeux de chien battu. Il était avec toi.'),
+    gerard: () => (memo.bar === 'vire' ? 'Gérard : « Je tenais le bar. Contraint et forcé. »' : memo.bar === 'reste' ? 'Gérard : « J’avais l’extincteur. Toute la nuit. »' : 'Gérard : « Je dormais. Contraint et forcé. »'),
   };
+  // le réveil de Skouat, toucher par toucher (au cinquième, la guirlande)
+  const ENQ_REVEIL = ['Il ronfle plus fort.', 'Il s’étire. Il dort toujours.', 'Il prend la casquette du cybergendarme. Comme bonnet de nuit.', 'Il parle en dormant.'];
+  // son ouverture : une scène de crime. Le gyrophare balaie l'écran, et deux rubans se déroulent en croix
+  async function ouvertureEnquete(b) {
+    b.classList.add('crime');
+    joue('sirene'); buzz([10, 80, 10, 80, 10]);
+    let el = null;
+    if (!reduce) {
+      el = document.createElement('div');
+      el.className = 'crime-ecran'; el.setAttribute('aria-hidden', 'true');
+      const txt = Array.from({ length: 6 }, () => 'NE PAS FRANCHIR · CYBERGENDARMERIE · ').join('');
+      el.innerHTML = '<i class="voile-c"></i><i class="gyro b"></i><i class="gyro r"></i><div class="ruban r1"><span>' + txt + '</span></div><div class="ruban r2"><span>' + txt + '</span></div>';
+      document.body.appendChild(el);
+      void el.offsetWidth;
+      el.classList.add('vu');
+      setTimeout(() => { if (el.isConnected) { el.classList.add('r1-la'); joue('scotch'); } }, 250);
+      setTimeout(() => { if (el.isConnected) { el.classList.add('r2-la'); joue('scotch'); } }, 700);
+    }
+    await wait(2000);
+    if (el) { el.classList.add('fin'); setTimeout(() => el.remove(), 800); }
+    setTimeout(() => b.classList.remove('crime'), 2400);
+  }
   CASES[9] = {
     // la veille, le casier s'agite : son indice
     teaser: { cls: 'rec', son: [['camera']], dit: 'Demain. Une caméra tourne.', annonce: 'Une caméra s’allume dans le casier n°9.' },
+    // il s'ouvre en scène de crime
+    ouverture: (b) => ouvertureEnquete(b),
     icone: '<svg viewBox="0 0 100 90" aria-hidden="true"><path d="M50 8L72 42H62L80 70H20L38 42H28Z" fill="#2f7d4f"/><circle cx="73" cy="48" r="8" fill="#e9edf2"/>'
       + '<circle cx="42" cy="46" r="20" fill="#fffbe6" fill-opacity=".55" stroke="#2b2b33" stroke-width="5"/><path d="M56 60L72 76" stroke="#2b2b33" stroke-width="8" stroke-linecap="round"/>'
       + '<g transform="translate(42 47) scale(1.6)"><ellipse cx="0" cy="3" rx="5" ry="4" fill="#5a2a20"/><circle cx="-5" cy="-3" r="2" fill="#5a2a20"/><circle cx="-1.6" cy="-6" r="2" fill="#5a2a20"/><circle cx="2.4" cy="-6" r="2" fill="#5a2a20"/><circle cx="5.6" cy="-3" r="2" fill="#5a2a20"/></g></svg>',
     html: '<div class="f-sur">Casier n°9 · mercredi 9 décembre</div>'
       + '<h2 class="f-titre" id="f-titre">L’enquête du cybergendarme</h2>'
       + '<p class="f-dit">Cette nuit, quelqu’un a grignoté le sapin du magasin. Le cybergendarme a besoin de toi.</p>'
-      + '<div class="enq" id="enq">' + sceneEnquete() + '<div class="enq-flash" id="enq-flash"></div></div>'
+      + '<div class="enq" id="enq" data-etat="occupe"></div>'
       + '<div class="enq-temps" id="enq-temps"><span>02:00</span><input type="range" id="enq-curseur" min="0" max="240" step="1" value="0" aria-label="L’heure de la vidéo"><span>06:00</span></div>'
       + '<p class="indice" id="enq-indice">Fais défiler la vidéo de cette nuit.</p>'
       + '<p class="com" id="enq-com"></p>'
+      + '<div class="enq-choix" id="enq-choix" hidden><p class="f-dit">Sa peine ?</p><div class="options">'
+      + '<button class="opt" type="button" data-c="sapin">Il garde le sapin</button><button class="opt" type="button" data-c="libre">Relâché : trop mignon</button></div>'
+      + '<p class="com" id="enq-com2"></p></div>'
       + '<div class="vente" id="enq-fin" hidden><svg class="av" viewBox="0 0 100 100" aria-hidden="true"><use href="#av-enzo" xlink:href="#av-enzo"/></svg>'
       + '<p><small>Le cybergendarme</small>« Affaire classée. »</p></div>'
       + '<button class="f-btn" type="button" hidden>Au boulot</button>',
     apres(f) {
-      const zone = f.querySelector('#enq'), svg = zone.querySelector('svg'), com = f.querySelector('#enq-com'), indice = f.querySelector('#enq-indice');
+      // la casquette qu'elle a choisie le 2 (Skouat s'en fera un bonnet de nuit)
+      const cq = ['magasin', 'bob', 'lutin', 'chad'].indexOf(memo.casquette) >= 0 ? memo.casquette : 'magasin';
+      const zone = f.querySelector('#enq');
+      zone.innerHTML = sceneEnquete(cq) + '<div class="enq-flash" id="enq-flash"></div>';
+      const svg = zone.querySelector('svg'), com = f.querySelector('#enq-com'), indice = f.querySelector('#enq-indice');
       const temps = f.querySelector('#enq-temps'), curseur = f.querySelector('#enq-curseur'), heure = svg.querySelector('#enq-heure');
+      const choix = f.querySelector('#enq-choix'), com2 = f.querySelector('#enq-com2'), fin = f.querySelector('#enq-fin'), fb = f.querySelector('.f-btn');
+      const vit = () => zone.isConnected && !feuille.hidden;
+      // où en est la case (pour les essais) : video, loupe, suspects, reveil, choix, fin, ou occupe
+      let etat = 'occupe';
+      const poser = (e) => { etat = e; zone.dataset.etat = e; };
+      const afficher = (el) => { el.hidden = false; el.classList.add('appear'); el.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' }); };
+      // la phrase sous la scène reste à l'écran, même sur un téléphone moins haut (jamais pendant qu'elle tient la loupe)
+      const voir = () => { if (vit()) com.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' }); };
+      let bulleSk = null;
+      const dire = (t) => { const b = document.createElement('div'); b.className = 'enq-bulle-sk'; b.textContent = t; b.style.left = '70%'; b.style.top = '42%'; zone.appendChild(b); bulleSk = b; };
+      const effacer = () => { if (bulleSk) { bulleSk.remove(); bulleSk = null; } };
       let etape = 1;
       const montrerEtape = (n) => { etape = n; svg.querySelectorAll('.etape').forEach((g) => g.classList.toggle('vu', g.dataset.e === String(n))); };
       const flash = () => { const e = f.querySelector('#enq-flash'); e.classList.remove('part'); void e.offsetWidth; e.classList.add('part'); };
@@ -5218,6 +5772,7 @@ a.f-btn{text-align:center;text-decoration:none}
       const onoma = (t, x, y, r) => { const e = document.createElement('span'); e.className = 'onoma'; e.textContent = t; e.style.left = x + '%'; e.style.top = y + '%'; e.style.setProperty('--r', (r || 0) + 'deg'); zone.appendChild(e); setTimeout(() => e.remove(), 1100); };
       montrerEtape(1);
       joue('camera', 0.45);
+      poser('video');
       // 1. la vidéo : de 2 h à 6 h ; vers 3 h 17, une silhouette grignote le sapin
       const hh = (m) => '0' + (2 + Math.floor(m / 60)) + ':' + deux(m % 60) + ':' + deux((m * 37 + 11) % 60);
       const la = (m) => m >= 70 && m <= 84;
@@ -5231,11 +5786,11 @@ a.f-btn{text-align:center;text-decoration:none}
       curseur.addEventListener('change', async () => {
         if (capture) return;
         const m = Number(curseur.value);
-        if (!la(m)) { com.textContent = m < 70 ? 'Rien à cette heure-là. Avance encore.' : 'Rien à cette heure-là. Recule un peu.'; return; }
-        capture = true; curseur.value = 77; curseur.disabled = true;
+        if (!la(m)) { com.textContent = m < 70 ? 'Rien à cette heure-là. Avance encore.' : 'Rien à cette heure-là. Recule un peu.'; voir(); return; }
+        capture = true; curseur.value = 77; curseur.disabled = true; poser('occupe');
         heure.textContent = '03:17:42'; svg.querySelector('.silhouette').classList.add('vu');
         flash(); joue('flash'); buzz(15);
-        com.textContent = '03:17. Une silhouette, avec des oreilles pointues.';
+        com.textContent = '03:17. Une silhouette, avec des oreilles pointues.'; voir();
         await wait(2300);
         loupe();
       });
@@ -5259,6 +5814,7 @@ a.f-btn{text-align:center;text-decoration:none}
         montrerEtape(2); temps.hidden = true; com.textContent = ''; zone.classList.add('loupe-on');
         indice.textContent = 'Promène la loupe sur le sapin.';
         placer(180, 120);
+        poser('loupe');
       }
       const pointSvg = (e) => { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); };
       let tient = null, decale = 0;
@@ -5271,49 +5827,94 @@ a.f-btn{text-align:center;text-decoration:none}
       zone.addEventListener('pointermove', (e) => { if (tient !== e.pointerId || etape !== 2) return; const p = pointSvg(e); placer(p.x, p.y - decale); });
       zone.addEventListener('pointerup', (e) => { if (tient === e.pointerId) tient = null; });
       zone.addEventListener('pointercancel', (e) => { if (tient === e.pointerId) tient = null; });
-      // 3. le tableau : elle touche le coupable
-      let accuse = false, fautes = 0;
+      // 3. l'interrogatoire : chaque suspect donne son alibi (tiré de ses choix d'avant) ; Skouat, lui, dort
       async function suspects() {
-        await wait(1900);
+        await wait(1900); if (!vit()) return;
         montrerEtape(3); com.textContent = ''; joue('feuille'); zone.classList.remove('loupe-on');
-        indice.textContent = 'Touche le coupable.';
+        indice.textContent = 'Interroge les suspects : touche-les.';
+        poser('suspects');
       }
       svg.querySelectorAll('.polaroid').forEach((p) => p.addEventListener('click', async () => {
-        if (etape !== 3 || accuse) return;
+        if (etat !== 'suspects') return;
         const s = p.dataset.s;
         if (s !== 'skouat') {
           p.classList.remove('non'); void p.getBoundingClientRect(); p.classList.add('non');
-          joue(s === 'kiki' ? 'feule' : s === 'tuteur' ? 'gemit' : 'hmhm'); buzz(20);
-          com.textContent = ENQ_NON[s] + (++fautes >= 2 ? ' Et les poils étaient tigrés…' : '');
+          joue(s === 'kiki' ? (memo.boule === 'elle' ? 'feule' : 'mrrp') : s === 'tuteur' ? (nomChien() ? 'pouet' : 'gemit') : 'hmhm'); buzz(12);
+          com.textContent = ENQ_ALIBI[s](); voir();
+          p.classList.add('innocent');
           return;
         }
-        accuse = true;
+        poser('occupe');
         p.classList.add('elu'); flash(); joue('tada'); buzz([10, 30, 10]);
         svg.querySelectorAll('.ficelle').forEach((l) => l.classList.add(l.dataset.s === 'skouat' ? 'coupable' : 'eteinte'));
-        com.textContent = 'Skouat. Évidemment.';
-        indice.hidden = true;
-        await wait(1800);
-        verdict();
+        com.textContent = 'Skouat dort. Pas d’alibi.'; voir();
+        indice.textContent = '';
+        await wait(1900); if (!vit()) return;
+        reveil();
       }));
-      // 4. le verdict : l'analyse, puis le rot
-      async function verdict() {
-        montrerEtape(4); com.textContent = '';
-        joue('ronfle');
-        await wait(700);
-        part('.rayon'); joue('scan');
-        await wait(1700);
-        svg.querySelector('.verdict').classList.add('vu'); joue('bulle');
-        await wait(1500);
-        part('.aiguille'); joue('rot'); onoma('BURP', 66, 64, 8);
-        await wait(1300);
-        com.textContent = 'Le suspect est placé en garde à vue. Il dort.';
-        joue('ronfle', 0.2);
-        await wait(1600);
-        const fin = f.querySelector('#enq-fin'); fin.hidden = false; fin.classList.add('appear'); joue('bulle');
-        await wait(900);
-        const fb = f.querySelector('.f-btn'); fb.hidden = false; fb.classList.add('appear');
-        fb.scrollIntoView({ block: 'end', behavior: reduce ? 'auto' : 'smooth' });
+      // 4. le réveil : il faut le réveiller pour l'arrêter. Il ronfle, s'étire, se fait un bonnet de nuit de la casquette,
+      // marmonne… et au cinquième toucher, il rote une guirlande entière
+      let tapes = 0;
+      const sk = () => svg.querySelector('#enq-sk');
+      const rejoue = (el, c) => { el.classList.remove(c); void el.getBoundingClientRect(); el.classList.add(c); };
+      function reveil() {
+        montrerEtape(4); com.textContent = 'Skouat. Évidemment.'; joue('ronfle'); voir();
+        indice.textContent = 'Réveille-le pour l’arrêter : touche-le.';
+        setTimeout(() => { if (vit()) poser('reveil'); }, 400);
       }
+      zone.addEventListener('click', async () => {
+        if (etat !== 'reveil') return;
+        poser('occupe');
+        const k = tapes++;
+        buzz(10);
+        if (k === 0) { svg.querySelector('.zz').classList.add('fort'); joue('ronfle'); rejoue(sk(), 'sursaut'); }
+        else if (k === 1) { rejoue(sk(), 'etire'); joue('etire', 0, 2); }
+        else if (k === 2) { svg.querySelector('.bonnet-sk').classList.add('vu'); joue('casquette', 0, cq); }
+        else if (k === 3) { dire('« … gazon… »'); joue('marmonne'); }
+        if (k < 4) {
+          com.textContent = ENQ_REVEIL[k]; voir();
+          indice.textContent = k < 3 ? 'Encore.' : 'Encore une fois.';
+          await wait(700); if (!vit()) return;
+          poser('reveil');
+          return;
+        }
+        effacer(); indice.textContent = '';
+        rejoue(sk(), 'sursaut');
+        svg.querySelector('.guirlande').classList.add('vu'); joue('guirlande'); onoma('BUUURP', 77, 50, 8); buzz([20, 30, 20]);
+        com.textContent = 'Il rote une guirlande. Entière.'; voir();
+        await wait(1600); if (!vit()) return;
+        part('.rayon'); joue('scan');
+        await wait(1700); if (!vit()) return;
+        svg.querySelector('.verdict').classList.add('vu'); joue('bulle');
+        com.textContent = 'Il dort toujours.';
+        await wait(1900); if (!vit()) return;
+        afficher(choix);
+        poser('choix');
+      });
+      // 5. sa peine (gardée : elle reviendra)
+      async function choisir(c) {
+        if (etat !== 'choix') return;
+        poser('occupe');
+        memo.skouat = c; sauver();
+        choix.querySelectorAll('.opt').forEach((o) => { o.classList.toggle('choisi', o.dataset.c === c); o.disabled = true; });
+        joue('toc'); joue('toc', 0.22); buzz([10, 40, 10]);
+        svg.querySelector('.verdict').classList.remove('vu');
+        await wait(400); if (!vit()) return;
+        if (c === 'sapin') {
+          svg.querySelector('.sapin-p').classList.add('vu'); svg.querySelector('.gilet').classList.add('vu'); joue('tada');
+          com2.innerHTML = 'Travaux d’intérêt général : garder le sapin.<br>Il dort déjà.';
+        } else {
+          svg.querySelector('.coeurs-sk').classList.add('vu'); joue('ronron');
+          com2.textContent = 'Relâché. Le cybergendarme a craqué.';
+        }
+        await wait(1800); if (!vit()) return;
+        fin.hidden = false; fin.classList.add('appear'); joue('bulle');
+        await wait(900); if (!vit()) return;
+        fb.hidden = false; fb.classList.add('appear');
+        fb.scrollIntoView({ block: 'end', behavior: reduce ? 'auto' : 'smooth' });
+        poser('fin');
+      }
+      choix.querySelectorAll('.opt').forEach((o) => o.addEventListener('click', () => choisir(o.dataset.c)));
     },
   };
 
@@ -5699,7 +6300,7 @@ a.f-btn{text-align:center;text-decoration:none}
     // les essais du son, hors ligne : chaque son mesuré (pic et niveau moyen sur 3 s, de 0 à 1), chaque variante à part…
     sons: async () => {
       const r = {};
-      const VAR = { casquette: CQ.map((c) => c.id), rougit: [1, 2, 3, 4, 5], objet: ['boule', 'poches', 'plaid', 'choco'], thermo: [[11, 16], [16, 21]], etire: [1, 2, 3], boing: [1, 2, 3], appel: [1, 2], coup: BRUITS, sanglot: [0, 1, 2, 3], bip: [1, 2], caisse: [2, 1], gerard: [1, 2, 3, 4] };
+      const VAR = { casquette: CQ.map((c) => c.id), rougit: [1, 2, 3, 4, 5], objet: ['boule', 'poches', 'plaid', 'choco'], thermo: [[11, 16], [16, 21]], etire: [1, 2, 3], boing: [1, 2, 3], appel: [1, 2], coup: BRUITS, sanglot: [0, 1, 2, 3], bip: [1, 2], caisse: [2, 1], gerard: [1, 2, 3, 4, 5, 6, 7], applaudit: [0.2, 1] };
       for (const nom of Object.keys(SONS)) for (const p of VAR[nom] || [undefined]) {
         const a = new OfflineAudioContext(1, 44100 * 3, 44100);
         SONS[nom](a, a.destination, 0.02, p);
