@@ -268,6 +268,27 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 /* n°12 : des flashs */
 .casier.teaser[data-teaser="flash"] .grilles{animation:flash-t 2.2s ease-out infinite}
 @keyframes flash-t{0%,70%,100%{box-shadow:none;opacity:.75}74%{box-shadow:0 0 14px 5px #fff;opacity:1;background:#fff}}
+/* n°13 : le casier respire (il ronfle), et des z s'en échappent */
+.casier.teaser[data-teaser="sieste"] .porte{animation:respire-t 3.2s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes respire-t{0%,100%{transform:none}45%{transform:scale(1.035,1.05)}}
+.casier.teaser[data-teaser="sieste"]::after,.casier.teaser[data-teaser="sieste"]::before{content:'z';position:absolute;z-index:3;right:6%;top:-8%;
+  font:italic 800 21px/1 var(--f-titre);color:#dbe6ff;-webkit-text-stroke:1px #1e2944;text-shadow:0 0 6px rgba(160,190,255,.9);pointer-events:none;animation:z-t 3.2s ease-out infinite}
+.casier.teaser[data-teaser="sieste"]::before{right:auto;left:10%;top:-2%;font-size:16px;animation-delay:1.6s}
+@keyframes z-t{0%{opacity:0;transform:translate(0,6px)}35%{opacity:1}100%{opacity:0;transform:translate(8px,-18px)}}
+/* n°14 : une lumière de tapis vert par les fentes, et un jeton qui saute au-dessus du casier */
+.casier.teaser[data-teaser="jetons"] .grilles{background:repeating-linear-gradient(to bottom,#6fe0a0 0 2px,transparent 2px 5px);opacity:1;
+  box-shadow:0 0 9px 2px rgba(80,220,140,.55);animation:laser 1.6s ease-in-out infinite}
+.casier.teaser[data-teaser="jetons"]::after{content:'';position:absolute;z-index:3;left:50%;top:-11%;width:18px;height:18px;margin-left:-9px;border-radius:50%;
+  background:#d6453b;border:3px dashed #fff;box-shadow:0 0 0 1.5px #a8322a;pointer-events:none;animation:jeton-t 1.6s cubic-bezier(.3,.7,.4,1) infinite}
+@keyframes jeton-t{0%,100%{transform:translateY(0) scaleY(1)}20%{transform:translateY(-4px) scaleY(.3)}45%{transform:translateY(-18px) scaleY(1)}70%{transform:translateY(0) scaleY(.3)}85%{transform:translateY(0) scaleY(1)}}
+/* n°15 : de la neige tombe de sous la porte, et une guirlande clignote dessus */
+.casier.teaser[data-teaser="neige"]::after{content:'';position:absolute;left:8%;right:8%;bottom:-18%;height:24%;pointer-events:none;z-index:3;opacity:.95;
+  background:radial-gradient(circle,#fff 0 1.7px,transparent 2.3px) 0 0/9px 9px,radial-gradient(circle,#fff 0 1.2px,transparent 1.8px) 4px 5px/11px 11px;
+  -webkit-mask:linear-gradient(to bottom,#000 35%,transparent);mask:linear-gradient(to bottom,#000 35%,transparent);animation:neige-t 1.4s linear infinite}
+@keyframes neige-t{from{background-position:0 0,4px 5px}to{background-position:0 18px,4px 27px}}
+.casier.teaser[data-teaser="neige"]::before{content:'';position:absolute;left:5%;right:5%;top:-4%;height:8px;z-index:3;pointer-events:none;
+  background:radial-gradient(circle,#ff4a3a 0 2.6px,transparent 3.2px) 0 0/14px 8px,radial-gradient(circle,#ffd84a 0 2.6px,transparent 3.2px) 7px 0/14px 8px;animation:guirl-t 1s steps(2,start) infinite}
+@keyframes guirl-t{50%{filter:hue-rotate(150deg) brightness(1.3)}}
 
 .bas{position:relative;height:150px;margin-top:-2px}
 .banc{position:absolute;left:8%;right:30%;bottom:22px;height:44px}
@@ -1000,21 +1021,208 @@ a.f-btn{text-align:center;text-decoration:none}
 .duo-ecran .l-o .derape{transform-box:fill-box;transform-origin:50% 100%;animation:derape-o .5s cubic-bezier(.3,1.6,.5,1)}
 @keyframes derape-o{0%{transform:rotate(-12deg)}100%{transform:none}}
 
-/* ---------- casier n°12 : le photomaton ---------- */
-.ph{position:relative;margin-top:14px;border-radius:18px;overflow:hidden;background:#2b2235;-webkit-user-select:none;user-select:none}
-.ph svg{display:block;width:100%;height:auto}
+/* ---------- casier n°12 : la photo du badge (le photomaton refait le 10/12) ---------- */
+.ph{position:relative;margin-top:14px;border-radius:18px;overflow:hidden;background:#2b2235;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.ph > svg{display:block;width:100%;height:auto}
 .ph .etape{display:none}.ph .etape.vu{display:inline}
-.ph .bombe{display:none}.ph .bombe.vu{display:inline}
-.ph .decompte{opacity:0;transform-box:fill-box;transform-origin:50% 50%}.ph .decompte.part{animation:decompte .6s ease-out}
+.ph .decompte{opacity:0;pointer-events:none;transform-box:fill-box;transform-origin:50% 50%}.ph .decompte.part{animation:decompte .6s ease-out}
 @keyframes decompte{0%{opacity:0;transform:scale(1.6)}20%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.9)}}
 .ph-flash{position:absolute;left:0;top:0;right:0;bottom:0;background:#fff;opacity:0;pointer-events:none;z-index:3}
 .ph-flash.part{animation:flash .6s ease-out}
-.ph .bande{transform-box:fill-box;transform-origin:50% 50%}
-.ph .bande.sort{animation:sort-bande 1.5s cubic-bezier(.3,.8,.4,1) both}
-@keyframes sort-bande{from{transform:translateY(-150px) rotate(0deg)}to{transform:translateY(0) rotate(-2deg)}}
 .ph .vignette{opacity:.3;transition:opacity .3s}.ph .vignette.prise{opacity:1}
-.options.poses .opt{font-size:15px;padding:12px 8px}
+/* ceux qui s'invitent dans le cadre : ils glissent dedans, et dehors quand elle les touche */
+.ph .intrus{transition:transform .38s cubic-bezier(.3,1.25,.5,1);cursor:pointer}
+.ph .queue-k{transform-box:fill-box;transform-origin:0% 50%;animation:queue-k .45s ease-in-out infinite alternate}
+@keyframes queue-k{to{transform:rotate(-7deg)}}
+/* son choix : la photo de son badge, parmi les quatre */
+.ph-choix{grid-template-columns:1fr 1fr 1fr 1fr}
+.ph-choix .f-dit{grid-column:1/-1;margin-top:0}
+.ph-choix .opt{padding:6px 4px 8px;font-size:12.5px}
+.ph-choix .opt svg{width:100%;height:auto;border-radius:6px}
+/* son badge (il tombe au bout de son cordon), puis celui de Gérard (il arrive de côté) */
+.ph .carte-b,.ph .carte-g{opacity:0}
+.ph .carte-b.vu{opacity:1;transform-box:fill-box;transform-origin:50% 0;animation:carte-b .7s cubic-bezier(.2,1.45,.4,1) both}
+@keyframes carte-b{from{transform:translateY(-140px) rotate(-10deg)}to{transform:none}}
+.ph .carte-g.vu{opacity:1;transform-box:fill-box;transform-origin:50% 50%;animation:carte-g .55s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes carte-g{from{transform:translateX(190px) rotate(24deg)}to{transform:none}}
+/* son ouverture : trois flashs, et le rideau du photomaton tombe */
+.casier.flash-o .dedans{background:radial-gradient(90% 70% at 50% 30%,#ffffff 0%,#d9e2ff 45%,#2b2235 100%);box-shadow:inset 0 0 14px rgba(255,255,255,.9)}
+.casier.flash-o{filter:drop-shadow(0 0 12px rgba(255,255,255,.95))}
+.flash-ecran{position:fixed;top:0;bottom:0;left:50%;width:100%;max-width:540px;transform:translateX(-50%);z-index:19;pointer-events:none;overflow:hidden}
+.flash-ecran .eclair{position:absolute;top:0;left:0;right:0;bottom:0;background:#fff;opacity:0}
+.flash-ecran .eclair.part{animation:flash .42s ease-out}
+.flash-ecran .rideau-o{position:absolute;left:0;right:0;top:0;height:100%;transform:translateY(-102%);
+  background:repeating-linear-gradient(to right,#a8323f 0 2px,#c24a57 2px 7px,#a8323f 7px 11px,#8f2834 11px 14px)}
+.flash-ecran.tombe .rideau-o{transition:transform .5s cubic-bezier(.55,0,.8,.25);transform:none}
+.flash-ecran.fin{opacity:0;transition:opacity .5s}
 .tal .zz text{animation:zz 2.4s ease-in-out infinite}.tal .zz text:nth-child(2){animation-delay:1.2s}
+
+/* ---------- casier n°13 : le bar à sieste (fait le 10/12) ---------- */
+.si{position:relative;margin-top:14px;border-radius:18px;overflow:hidden;background:#1b2347;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none}
+.si svg{display:block;width:100%;height:auto}
+.si .dormeur{cursor:pointer}
+.si .etoile{animation:etoile-s 2.6s ease-in-out infinite}.si .etoile:nth-child(4n){animation-delay:1.3s}
+@keyframes etoile-s{50%{opacity:.25}}
+.si #si-nuit{transition:opacity 1.2s}
+.si #si-halo{transition:opacity .2s}.si.g-dort #si-halo{opacity:0}
+.si #si-abat{transition:fill .2s}.si.g-dort #si-abat{fill:#8f8778}
+/* les z de chacun : quand il dort ; plus gros quand ils ronflent en chœur ; énormes pour Skouat, en soliste */
+.si .zz-s{opacity:0;transition:opacity .5s}.si .zz-s.vu{opacity:1}
+.si .zz-s text{animation:zz 2.4s ease-in-out infinite}.si .zz-s text:nth-child(2){animation-delay:.8s}.si .zz-s text:nth-child(3){animation-delay:1.6s}
+.si .zz-in{transform-box:view-box;transition:transform .3s}
+.si .zz-s.fort .zz-in{transform:scale(1.35)}.si .zz-s.fort text{animation-duration:1.1s}
+.si .zz-s.solo .zz-in{transform:scale(1.9)}
+/* le tuteur : sa queue qui bat, sa patte qui gigote quand on le gratte ; endormi, il court dans son rêve */
+.si .pau{display:none}.si .ch-un .pau-d,.si .ch-dort .pau{display:inline}.si .ch-dort .langue{display:none}
+.si .ch-queue{transform-box:fill-box;transform-origin:0 100%;animation:queue .32s ease-in-out infinite alternate}.si .ch-dort .ch-queue{animation:none}
+.si .ch-patte{transform-box:fill-box;transform-origin:20% 100%}.si .ch-patte.gigote{animation:gigote-s .14s ease-in-out 4 alternate}
+@keyframes gigote-s{to{transform:rotate(-24deg)}}
+.si .ch-avant{transform-box:fill-box;transform-origin:50% 100%}.si .ch-dort .ch-avant{animation:court-s .28s ease-in-out infinite alternate}
+@keyframes court-s{to{transform:translateX(3px) rotate(-6deg)}}
+/* Kiki, caressé à rebrousse-poil : il se hérisse */
+.si .k-herisse{transform-box:fill-box;transform-origin:50% 100%;animation:herisse-s .32s ease-in-out}
+@keyframes herisse-s{30%{transform:scale(1.08,1.14)}60%{transform:scale(.98,1.04)}}
+/* neuf heures passent : l'horloge tourne ; « Coma » s'entoure à la craie */
+.si #si-h,.si #si-m{transition:transform 2.4s cubic-bezier(.45,0,.25,1)}
+.si #si-plus9{opacity:0;transition:opacity .3s}.si #si-plus9.vu{opacity:1}
+.si #si-coma{transition:stroke-dashoffset .8s ease-out}.si #si-coma.vu{stroke-dashoffset:0}
+.si .hamac{transform-box:view-box;transform-origin:181px 150px}.si .hamac.berce{animation:berce-s 1.5s ease-in-out 2}
+@keyframes berce-s{25%{transform:rotate(2deg)}75%{transform:rotate(-2deg)}}
+/* le cadeau : le masque de nuit, son étiquette */
+.si .cadeau-s{opacity:0;transition:opacity .35s}.si .cadeau-s.vu{opacity:1}
+.si .masque-s{transform-box:fill-box;transform-origin:50% 50%}.si .cadeau-s.vu .masque-s{animation:bd-case-svg .5s cubic-bezier(.2,1.6,.4,1) both}
+.si .etiq-s{opacity:0;transform-box:fill-box;transform-origin:50% 0}.si .etiq-s.vu{animation:ticket-d .5s cubic-bezier(.2,1.5,.4,1) both}
+.si-choix .f-dit{margin-top:4px}
+.si-choix .opt{font-size:15.5px;padding:14px 8px}
+/* son ouverture : une berceuse, la lumière baisse, un hamac se déroule et se balance */
+.casier.sieste-o .dedans{background:radial-gradient(90% 70% at 50% 30%,#dfe8ff 0%,#3b4f9c 45%,#0f1430 100%);box-shadow:inset 0 0 14px rgba(160,190,255,.9)}
+.casier.sieste-o{filter:drop-shadow(0 0 10px rgba(120,150,255,.95))}
+.sieste-ecran{position:fixed;top:0;bottom:0;left:50%;width:100%;max-width:540px;transform:translateX(-50%);z-index:19;pointer-events:none;overflow:hidden;opacity:0;transition:opacity .35s}
+.sieste-ecran.vu{opacity:1}
+.sieste-ecran.fin{opacity:0;transition:opacity .7s}
+.sieste-ecran .voile-s{position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(8,12,40,.74)}
+.sieste-ecran .etoile-s{position:absolute;width:4px;height:4px;border-radius:50%;background:#e8eeff;box-shadow:0 0 6px 2px rgba(200,215,255,.8);animation:etoile-s 1.4s ease-in-out infinite}
+.sieste-ecran .lune-s{position:absolute;right:12%;top:8%;width:58px;height:58px}
+.sieste-ecran .note-s{position:absolute;left:0;top:0;font:900 26px/1 var(--f-texte);font-style:normal;color:#ffd84a;-webkit-text-stroke:1px #1e2944;opacity:0;animation:note-s 2s ease-out forwards}
+@keyframes note-s{0%{opacity:0;transform:translate(0,10px) rotate(-10deg)}25%{opacity:1}100%{opacity:0;transform:translate(var(--dx,20px),-110px) rotate(14deg)}}
+.sieste-ecran .hamac-o{position:absolute;left:0;top:0;width:260px;will-change:transform}
+.sieste-ecran .hamac-o svg{display:block;width:260px;height:auto;overflow:visible}
+.sieste-ecran .deroule{transform-box:fill-box;transform-origin:50% 0;transform:scaleX(.08)}
+.sieste-ecran .deroule.part{animation:deroule-s .6s cubic-bezier(.2,1.3,.4,1) forwards}
+@keyframes deroule-s{from{transform:scaleX(.08)}to{transform:scaleX(1)}}
+.sieste-ecran .balance{transform-box:view-box;transform-origin:130px -300px}
+.sieste-ecran .balance.part{animation:balance-s 1.2s ease-in-out infinite alternate}
+@keyframes balance-s{from{transform:rotate(-1.4deg)}to{transform:rotate(1.4deg)}}
+
+/* ---------- casier n°14 : Tapis ! (fait le 10/12) ---------- */
+.tp{position:relative;margin-top:14px;border-radius:18px;overflow:hidden;background:#1a120d;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.tp svg{display:block;width:100%;height:auto}
+.tp .suspect{cursor:pointer}
+.tp .joueur{transform-box:fill-box;transform-origin:50% 100%}.tp .joueur.non{animation:non-p .42s ease-in-out}
+@keyframes non-p{25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+/* la donne : chaque main arrive ; la carte qui se retourne */
+.tp .main-p{opacity:0}.tp .main-p.donne{animation:donne-p .4s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes donne-p{from{opacity:0;transform:translate(0,-26px)}to{opacity:1;transform:none}}
+.tp #tp-elle.donne{animation:donne-p .45s .9s cubic-bezier(.2,1.3,.4,1) both}
+.tp .retourne{transform-box:fill-box;transform-origin:50% 50%}.tp .retourne.vu{animation:retourne-p .45s ease-out}
+@keyframes retourne-p{0%{transform:scaleX(-1)}50%{transform:scaleX(0)}100%{transform:scaleX(1)}}
+/* les manies : la queue du tuteur (elle fouette quand il bluffe), sa tête qui se détourne et sa goutte de sueur ;
+   les lunettes du secrétaire (elles se teintent) ; le jeton que Kiki pousse */
+.tp .queue-p{transform-box:view-box;transform-origin:28px 176px;animation:queue-p .5s ease-in-out infinite alternate}
+.tp .queue-p.fou{animation-duration:.12s}
+@keyframes queue-p{from{transform:rotate(-16deg)}to{transform:rotate(14deg)}}
+.tp #tp-ch-tete{transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+.tp #tp-goutte{opacity:0;transition:opacity .3s}.tp #tp-goutte.vu{opacity:1;animation:goutte-p 1.2s ease-in infinite}
+@keyframes goutte-p{0%{transform:none;opacity:1}100%{transform:translateY(14px);opacity:0}}
+.tp .lun-p .verre{fill:#cfe8ff;fill-opacity:.16;stroke:#4a4038;stroke-width:1.4;transition:fill .6s,fill-opacity .6s}
+.tp .lun-p.teinte .verre{fill:#3a3a48;fill-opacity:.72}.tp .lun-p.noir .verre{fill:#0d0d10;fill-opacity:.96}
+.tp #tp-kj{transform-box:fill-box;transform-origin:50% 50%;opacity:1}.tp #tp-kj.pousse{animation:pousse-p 1.2s ease-in forwards}
+@keyframes pousse-p{0%{transform:none;opacity:1}30%{transform:translateX(9px)}100%{transform:translate(26px,80px) rotate(220deg);opacity:0}}
+.tp .zz text{animation:zz 2.4s ease-in-out infinite}.tp .zz text:nth-child(2){animation-delay:1.2s}
+/* le pot : il glisse vers elle ; la black card arrive dans le pot */
+.tp #tp-pot{transition:transform .5s cubic-bezier(.4,0,.3,1),opacity .5s}
+.tp #tp-black{opacity:0;transform:translate(-60px,-40px);transition:transform .5s cubic-bezier(.2,1.2,.4,1),opacity .3s}.tp #tp-black.vu{opacity:1;transform:none}
+.tp #tp-black.gagne{opacity:0;transform:translate(100px,58px) scale(.5)}.tp #tp-black.a-elle{opacity:1;transform:translate(-80px,44px) rotate(-8deg) scale(1.3)}.tp #tp-black.a-lui{opacity:1;transform:translate(-76px,-62px) scale(.9)}
+/* la black card, de près ; puis le cadeau, le jeton citron */
+.tp .noire-p,.tp .cadeau-p{opacity:0;transition:opacity .35s}.tp .noire-p.vu,.tp .cadeau-p.vu{opacity:1}
+.tp .carte-n{transform-box:fill-box;transform-origin:50% 50%}.tp .noire-p.vu .carte-n{animation:carte-n .55s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes carte-n{from{transform:rotate(-30deg) scale(.3)}to{transform:rotate(-4deg)}}
+.tp .jeton-c{transform-box:fill-box;transform-origin:50% 50%}.tp .cadeau-p.vu .jeton-c{animation:jeton-c .8s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes jeton-c{from{transform:scaleX(.05) rotate(0)}to{transform:scaleX(1) rotate(360deg)}}
+.tp .etiq-p{opacity:0;transform-box:fill-box;transform-origin:50% 0}.tp .etiq-p.vu{animation:ticket-d .5s cubic-bezier(.2,1.5,.4,1) both}
+.tp-choix .f-dit{margin-top:4px}
+.tp-choix .opt{font-size:15.5px;padding:14px 8px}
+/* son ouverture : une pluie de jetons ; sous la lampe, le tapis vert se déroule */
+.casier.jetons-o .dedans{background:radial-gradient(90% 70% at 50% 30%,#fff2c4 0%,#2f9563 45%,#0f2a1c 100%);box-shadow:inset 0 0 14px rgba(120,230,160,.9)}
+.casier.jetons-o{filter:drop-shadow(0 0 10px rgba(90,220,140,.95))}
+.jetons-ecran{position:fixed;top:0;bottom:0;left:50%;width:100%;max-width:540px;transform:translateX(-50%);z-index:19;pointer-events:none;overflow:hidden;opacity:0;transition:opacity .25s}
+.jetons-ecran.vu{opacity:1}
+.jetons-ecran.fin{opacity:0;transition:opacity .6s}
+.jetons-ecran .voile-j{position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(14,9,6,.6)}
+.jetons-ecran .lampe-j{position:absolute;left:-10%;right:-10%;top:-4%;height:80%;opacity:0;transition:opacity .4s;
+  background:radial-gradient(60% 70% at 50% 0,rgba(255,236,180,.5),rgba(255,236,180,0) 70%)}
+.jetons-ecran.deroule .lampe-j{opacity:1}
+.jetons-ecran .tapis-j{position:absolute;left:7%;right:7%;top:26%;height:44%;border-radius:46%/40%;border:10px solid #6b3f22;
+  background:radial-gradient(circle at 50% 40%,#2f9563,#1f6b45 60%,#155234);transform:scaleY(0);transform-origin:50% 0;transition:transform .55s cubic-bezier(.2,1.2,.4,1)}
+.jetons-ecran.deroule .tapis-j{transform:scaleY(1)}
+.jetons-ecran .jeton-j{position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;background:var(--c);border:3px dashed rgba(255,255,255,.92);
+  box-shadow:0 0 0 1.5px rgba(0,0,0,.35);opacity:0;z-index:2}
+.jetons-ecran.vu .jeton-j{animation:jeton-j 1.6s cubic-bezier(.25,.6,.6,1) forwards}
+@keyframes jeton-j{0%{opacity:1;transform:translate(0,0) rotate(0)}40%{opacity:1;transform:translate(var(--vx),var(--vy)) rotate(calc(var(--r) * .4))}100%{opacity:1;transform:translate(calc(var(--vx) * 1.8),780px) rotate(var(--r))}}
+
+/* ---------- casier n°15 : la vitrine de Noël (fait le 10/12) ---------- */
+.vt{position:relative;margin-top:14px;border-radius:18px;overflow:hidden;background:#1f2e63;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none}
+.vt svg{display:block;width:100%;height:auto}
+.vt .etoile{animation:etoile-s 2.4s ease-in-out infinite}
+.vt .guirl ellipse{animation:clignote-v 1.1s steps(2,start) infinite}.vt .guirl ellipse:nth-child(2n){animation-delay:.55s}
+@keyframes clignote-v{50%{opacity:.35}}
+.vt .zz text{animation:zz 2.4s ease-in-out infinite}.vt .zz text:nth-child(2){animation-delay:1.2s}
+/* les costumes : cachés, puis enfilés (ils apparaissent d'un coup) ; dans la malle, celui qu'on a pris disparaît */
+.vt .cost{display:none}.vt .cost.vu{display:inline;animation:enfile-v .4s cubic-bezier(.2,1.5,.4,1)}
+.vt .cost{transform-box:fill-box;transform-origin:50% 100%}
+@keyframes enfile-v{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+.vt .costume{cursor:grab}.vt .costume.pris{opacity:0;pointer-events:none;transition:opacity .2s}
+.vt .nez-halo{opacity:0}.vt .cost.allume .nez-halo{animation:halo-v .4s ease-in-out 6 alternate}
+.vt .cost.allume .nez-r{fill:#ff3b30}
+@keyframes halo-v{from{opacity:0}to{opacity:.7}}
+.vt .boules circle{animation:clignote-v 1.4s steps(2,start) infinite}.vt .boules circle:nth-child(3n){animation-delay:.7s}
+/* la manivelle : elle appelle (une lueur) ; elle s'emballe (elle tourne toute seule) */
+.vt .manivelle.appelle{animation:appelle-v 1s ease-in-out infinite}
+@keyframes appelle-v{50%{filter:drop-shadow(0 0 4px #ffd84a) drop-shadow(0 0 2px #fff)}}
+.vt .manivelle.emballe{animation:emballe-v .18s linear infinite}
+@keyframes emballe-v{to{transform:rotate(360deg)}}
+/* la neige : quelques flocons, puis beaucoup, puis la tempête ; la congère monte ; le nez de Gérard clignote */
+.vt .fl{opacity:0}
+.vt.doux .fl:nth-child(3n){opacity:1;animation:tombe-v 4.2s linear infinite}
+.vt.fort .fl{opacity:1;animation:tombe-v 2.3s linear infinite}
+.vt.tempete .fl{animation:tombe-v .8s linear infinite}
+@keyframes tombe-v{from{transform:translate(0,0)}to{transform:translate(-18px,330px)}}
+.vt .congere{transform:translateY(250px);transition:transform 1.8s cubic-bezier(.2,.7,.3,1)}.vt .congere.monte{transform:none}
+.vt .nez2{opacity:0}.vt .nez2.clignote{animation:clignote-n .8s linear infinite}
+@keyframes clignote-n{0%,49%{opacity:1}50%,100%{opacity:.12}}
+/* le cadeau : le pull moche, son étiquette */
+.vt .cadeau-v{opacity:0;transition:opacity .35s}.vt .cadeau-v.vu{opacity:1}
+.vt .pull-v{transform-box:fill-box;transform-origin:50% 50%}.vt .cadeau-v.vu .pull-v{animation:bd-case-svg .55s cubic-bezier(.2,1.6,.4,1) both}
+.vt .etiq-v{opacity:0;transform-box:fill-box;transform-origin:50% 0}.vt .etiq-v.vu{animation:ticket-d .5s cubic-bezier(.2,1.5,.4,1) both}
+.vt-choix .f-dit{margin-top:4px}
+.vt-choix .opt{font-size:13.5px;padding:8px 6px 10px}
+.vt-choix .opt svg{width:44px;height:38px}
+.vt-choix .opt:last-child{grid-column:1/-1}
+/* son ouverture : le canon à neige ; Gérard est projeté, et tombe raide comme un mannequin */
+.casier.neige-o .dedans{background:radial-gradient(90% 70% at 50% 30%,#ffffff 0%,#bcd6f5 45%,#1f2e63 100%);box-shadow:inset 0 0 14px rgba(220,235,255,.95)}
+.casier.neige-o{filter:drop-shadow(0 0 12px rgba(200,225,255,.95))}
+.neige-ecran{position:fixed;top:0;bottom:0;left:50%;width:100%;max-width:540px;transform:translateX(-50%);z-index:19;pointer-events:none;overflow:hidden;opacity:0;transition:opacity .2s}
+.neige-ecran.vu{opacity:1}
+.neige-ecran.fin{opacity:0;transition:opacity .6s}
+.neige-ecran .voile-n{position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(20,32,70,.5)}
+.neige-ecran .flocon-o{position:absolute;left:0;top:0;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 6px 2px rgba(255,255,255,.7);opacity:0}
+.neige-ecran.vu .flocon-o{animation:flocon-o 1.9s cubic-bezier(.15,.7,.4,1) forwards}
+@keyframes flocon-o{0%{opacity:1;transform:translate(0,0) scale(.4)}45%{opacity:1;transform:translate(var(--x),var(--y)) scale(1)}100%{opacity:.85;transform:translate(var(--x),calc(var(--y) + 160px)) scale(.9)}}
+.neige-ecran .g-o{position:absolute;left:0;top:0;width:100px;will-change:transform}
+.neige-ecran .g-o svg{display:block;width:100px;height:auto;overflow:visible}
+.neige-ecran .raide{transform-box:fill-box;transform-origin:50% 100%}
+.neige-ecran .raide.tombe{animation:raide-o .62s cubic-bezier(.55,0,.9,.4) forwards}
+@keyframes raide-o{0%{transform:rotate(0)}75%{transform:rotate(-92deg)}88%{transform:rotate(-84deg)}100%{transform:rotate(-90deg)}}
 
 /* ---------- avant le 1er décembre : la cassette de son rêve, en pause jusqu'à minuit ---------- */
 #s-avant{display:flex;align-items:center;justify-content:center;overflow:hidden;
@@ -1822,6 +2030,13 @@ a.f-btn{text-align:center;text-decoration:none}
         11: [[0, 0.1, 130, 128], [0.13, 0.12, 128, 126], [0.3, 0.1, 126, 124], [0.43, 0.32, 124, 96]],
         12: [[0, 0.12, 132, 130], [0.15, 0.12, 130, 128], [0.3, 0.08, 128, 128], [0.4, 0.1, 130, 128], [0.52, 0.1, 128, 126], [0.64, 0.24, 126, 110],
           [1.0, 0.1, 128, 126], [1.12, 0.1, 126, 124], [1.24, 0.34, 124, 94]],
+        // (le 12) sa règle : « Ne pas sourire. » ; la photo réussie : « Parfaite. »
+        13: [[0, 0.1, 130, 128], [0.13, 0.1, 128, 126], [0.26, 0.12, 126, 124], [0.42, 0.1, 124, 122], [0.56, 0.32, 122, 94]],
+        14: [[0, 0.14, 132, 130], [0.2, 0.34, 140, 110]],
+        // (le 13) au bar à sieste : « Je ne dors jamais. »
+        15: [[0, 0.1, 130, 128], [0.13, 0.1, 128, 128], [0.27, 0.16, 134, 130], [0.48, 0.1, 126, 124], [0.62, 0.32, 124, 96]],
+        // (le 14) il voit des bluffeurs partout : « Bluff. »
+        16: [[0, 0.32, 138, 104]],
       }[p] || [[0, 0.2, 128, 110]];
       voix(a, o, t, S, 0.13, 760, p === 4 ? { vibFin: 0.03 } : undefined);
     },
@@ -2299,7 +2514,22 @@ a.f-btn{text-align:center;text-decoration:none}
       [0.2, 0.31, 0.45, 0.58].forEach((d, i) => ton(a, o, t + d, [3136, 4186, 3520, 4699][i], 0.25, 'sine', 0.03, 0, 0.002));
     },
 
-    /* casier n°12 : le photomaton */
+    /* casier n°12 : la photo du badge */
+    // le flash se charge : iiiiii, de plus en plus aigu
+    charge(a, o, t) { ton(a, o, t, 1800, 0.55, 'sine', 0.08, 5200, 0.05); ton(a, o, t, 3600, 0.5, 'sine', 0.015, 9000, 0.05); },
+    // elle le sort du cadre : fwip
+    fwip(a, o, t) { souffle(a, o, t, 0.16, 'bandpass', 900, 1.6, 0.5, 3600, 0.01); },
+    // Gérard éternue : « a… a… ATCHOUM »
+    atchoum(a, o, t) {
+      voix(a, o, t, [[0, 0.16, 150, 175], [0.3, 0.2, 165, 205]], 0.1, 900);
+      souffle(a, o, t + 0.62, 0.3, 'bandpass', 2600, 0.7, 0.5, 900, 0.005);
+      voix(a, o, t + 0.6, [[0, 0.14, 230, 150]], 0.13, 1600);
+    },
+    // son badge : le clip qui se ferme, et ting
+    badge(a, o, t) {
+      ton(a, o, t, 1300, 0.04, 'square', 0.04, 800, 0.001); souffle(a, o, t, 0.03, 'highpass', 3000, 0.8, 0.25);
+      ton(a, o, t + 0.12, 2093, 0.5, 'sine', 0.08, 0, 0.004); ton(a, o, t + 0.12, 3136, 0.4, 'sine', 0.03, 0, 0.004);
+    },
     // le compte à rebours : bip, bip… biiip (n = 2 : le dernier)
     bip(a, o, t, n) { if (n === 2) ton(a, o, t, 1568, 0.22, 'sine', 0.08, 0, 0.004); else ton(a, o, t, 1046.5, 0.08, 'sine', 0.08, 0, 0.004); },
     // Kiki s'installe : mrrp
@@ -2321,7 +2551,182 @@ a.f-btn{text-align:center;text-decoration:none}
       souffle(a, o, t + 0.1, 1.1, 'bandpass', 3000, 1, 0.05, 0, 0.1);
       SONS.clac(a, o, t + 1.36);
     },
+
+    /* casier n°13 : le bar à sieste */
+    // la berceuse : une boîte à musique (ses lames qui tintent), quatre mesures à trois temps ; p : le volume (de 0 à 1)
+    berceuse(a, o, t, p) {
+      // (sans réglage, ou null quand il revient d'un journal en JSON : plein volume ; jamais zéro, la rampe n'y descend pas)
+      const k = p == null ? 1 : Math.max(0.05, Math.min(1, Number(p) || 0)), B = 0.34;
+      const M = [[0, 880], [1, 698.46], [2, 1046.5], [3, 880], [4, 698.46], [5, 1046.5], [6, 932.33], [7, 783.99], [8, 659.25], [9, 698.46]];
+      M.forEach(([n, f], i) => {
+        const t0 = t + n * B;
+        ton(a, o, t0, f, i === M.length - 1 ? 1.4 : 0.85, 'sine', 0.07 * k, 0, 0.002);
+        ton(a, o, t0, f * 2.01, 0.32, 'sine', 0.018 * k, 0, 0.002);
+        ton(a, o, t0, f * 3.98, 0.12, 'triangle', 0.006 * k, 0, 0.001);
+      });
+      [[0, 349.23], [3, 349.23], [6, 261.63], [9, 349.23]].forEach(([n, f]) => ton(a, o, t + n * B, f, 0.9, 'sine', 0.035 * k, 0, 0.003));
+    },
+    // le hamac : la corde qui grince (crriii… crrooo)
+    hamac(a, o, t) {
+      [[0, 210, 150, 0.32], [0.42, 170, 120, 0.36]].forEach(([d, f1, f2, du]) => {
+        const s = a.createOscillator(), fi = a.createBiquadFilter(), am = a.createGain(), g = a.createGain(), lfo = a.createOscillator(), lg = a.createGain();
+        s.type = 'sawtooth'; s.frequency.setValueAtTime(f1, t + d); s.frequency.linearRampToValueAtTime(f2, t + d + du);
+        fi.type = 'bandpass'; fi.frequency.value = 1100; fi.Q.value = 2.5;
+        lfo.frequency.value = 36; lg.gain.value = 0.6; am.gain.value = 0.4; lfo.connect(lg); lg.connect(am.gain);
+        env(g, t + d, 0.55, 0.05, du);
+        s.connect(fi); fi.connect(am); am.connect(g); g.connect(o);
+        s.start(t + d); lfo.start(t + d); s.stop(t + d + du + 0.1); lfo.stop(t + d + du + 0.1);
+      });
+    },
+    // on lui retire ses lunettes : plic
+    lunettes(a, o, t) { ton(a, o, t, 2600, 0.05, 'sine', 0.07, 1900, 0.002); souffle(a, o, t, 0.06, 'highpass', 4200, 0.7, 0.08); },
+    // Gérard s'éteint net, et sa lampe avec : clic, et le « piouuu » d'une vieille télé
+    eteint(a, o, t) {
+      souffle(a, o, t, 0.012, 'highpass', 3000, 0.7, 0.3); ton(a, o, t, 1500, 0.025, 'square', 0.03, 900, 0.001);
+      ton(a, o, t + 0.05, 1100, 0.55, 'sine', 0.07, 110, 0.01); ton(a, o, t + 0.05, 2200, 0.3, 'sine', 0.015, 300, 0.01);
+    },
+    // gratter le ventre du tuteur : grat-grat, et sa patte qui tape par terre
+    gratte(a, o, t) {
+      [0, 0.06, 0.12].forEach((d) => souffle(a, o, t + d, 0.04, 'bandpass', 2600, 1.4, 0.13, 1800, 0.004));
+      ton(a, o, t + 0.05, 95, 0.09, 'sine', 0.28, 55, 0.002); souffle(a, o, t + 0.05, 0.04, 'lowpass', 700, 0.8, 0.12);
+    },
+    // le tuteur s'endort et rêve : deux petits « wouf » étouffés, puis un soupir
+    reve(a, o, t) {
+      [0, 0.3].forEach((d) => {
+        const t0 = t + d, s = a.createOscillator(), fi = a.createBiquadFilter(), g = a.createGain();
+        s.type = 'sawtooth'; s.frequency.setValueAtTime(300, t0); s.frequency.linearRampToValueAtTime(420, t0 + 0.04); s.frequency.exponentialRampToValueAtTime(240, t0 + 0.12);
+        fi.type = 'lowpass'; fi.Q.value = 1.4; fi.frequency.value = 700;
+        env(g, t0, 0.3, 0.01, 0.11);
+        s.connect(fi); fi.connect(g); g.connect(o); s.start(t0); s.stop(t0 + 0.16);
+      });
+      souffle(a, o, t + 0.6, 0.8, 'bandpass', 900, 0.8, 0.1, 380, 0.15);
+    },
+    // une caresse : le poil sous la main, fffff
+    caresse(a, o, t) { souffle(a, o, t, 0.3, 'bandpass', 3400, 0.9, 0.22, 1900, 0.08); },
+    // le secrétaire bâille : « aaaah-oum »
+    baille(a, o, t) { voix(a, o, t, [[0, 0.55, 250, 330], [0.58, 0.5, 320, 170], [1.14, 0.22, 165, 150]], 0.1, 1100); },
+    // tout le comité ronfle, en canon (Gérard, le tuteur, Kiki, le secrétaire), puis Skouat en soliste
+    choeur(a, o, t) {
+      [[0, 62, 0.26], [0.7, 118, 0.2], [1.4, 170, 0.16], [2.1, 88, 0.24]].forEach(([d, f, v]) => ronflement(a, o, t + d, f, v, 0.75));
+      ronflement(a, o, t + 3.0, 74, 0.34, 1.2, true);
+    },
+    // neuf heures passent : l'horloge s'emballe (tic, tac, de plus en plus vite), puis deux notes douces
+    horloge(a, o, t) {
+      for (let x = 0, i = 0; x < 2.2; i++) {
+        souffle(a, o, t + x, 0.008, 'highpass', 4000, 0.7, 0.07); ton(a, o, t + x, i % 2 ? 1600 : 2100, 0.015, 'sine', 0.03, 0, 0.001);
+        x += Math.max(0.035, 0.22 * Math.pow(0.86, i));
+      }
+      ton(a, o, t + 2.4, 784, 0.9, 'sine', 0.08, 0, 0.004); ton(a, o, t + 2.4, 1568, 0.5, 'sine', 0.02, 0, 0.004);
+      ton(a, o, t + 2.85, 659.25, 1.1, 'sine', 0.08, 0, 0.004); ton(a, o, t + 2.85, 1318.5, 0.6, 'sine', 0.02, 0, 0.004);
+    },
+    // elle s'étire, debout : « mmmh… ah ! »
+    reveil(a, o, t) { voix(a, o, t, [[0, 0.5, 300, 360], [0.55, 0.28, 420, 520]], 0.085, 1700); },
+
+    /* casier n°14 : Tapis ! */
+    // son ouverture : une pluie de jetons (ils jaillissent, puis retombent en cascade)
+    jetons(a, o, t) {
+      for (let i = 0; i < 24; i++) {
+        const d = i < 8 ? i * 0.035 : 0.7 + (i - 8) * 0.045 + ((i * 7) % 5) * 0.012, f = 2300 + ((i * 523) % 1900);
+        ton(a, o, t + d, f, 0.035, 'triangle', 0.05, f * 0.92, 0.001); ton(a, o, t + d + 0.004, f * 0.55, 0.05, 'sine', 0.03, 0, 0.001);
+        souffle(a, o, t + d, 0.012, 'highpass', 5200, 0.7, 0.07);
+      }
+    },
+    // le tapis vert se déroule : fffloup, et il se pose
+    feutrine(a, o, t) { souffle(a, o, t, 0.5, 'lowpass', 900, 0.8, 0.22, 260, 0.05); ton(a, o, t + 0.48, 85, 0.16, 'sine', 0.3, 50, 0.003); },
+    // Gérard bat les cartes : le ffrrrrt du mélange, puis le pont
+    battre(a, o, t) {
+      for (let i = 0; i < 26; i++) souffle(a, o, t + i * 0.024, 0.006, 'highpass', 3600, 0.7, 0.05 + i * 0.004);
+      souffle(a, o, t + 0.7, 0.22, 'bandpass', 2200, 0.9, 0.14, 1200, 0.02);
+    },
+    // une carte distribuée : fft
+    donne(a, o, t) { souffle(a, o, t, 0.06, 'bandpass', 2800, 1, 0.3, 1700, 0.004); ton(a, o, t + 0.05, 900, 0.02, 'sine', 0.05, 0, 0.001); },
+    // une mise : les jetons qu'on pousse au milieu (clac-clac-clac)
+    mise(a, o, t) {
+      souffle(a, o, t, 0.3, 'bandpass', 1800, 0.9, 0.11);
+      [0, 0.05, 0.1, 0.17, 0.22, 0.3].forEach((d, i) => { const f = 2600 + i * 230; ton(a, o, t + d, f, 0.03, 'triangle', 0.1, f * 0.9, 0.001); ton(a, o, t + d, f * 0.5, 0.04, 'sine', 0.05, 0, 0.001); });
+    },
+    // la queue du tuteur qui fouette (il bluffe) : fwip, fwip, fwip
+    fouette(a, o, t) { [0, 0.16, 0.32, 0.48].forEach((d) => { souffle(a, o, t + d, 0.1, 'bandpass', 900, 1.4, 0.3, 2600, 0.01); ton(a, o, t + d + 0.08, 110, 0.05, 'sine', 0.16, 70, 0.002); }); },
+    // Kiki pousse un jeton : il tombe (tic), rebondit, roule
+    jeton(a, o, t) {
+      [[0, 1], [0.24, 0.6], [0.38, 0.35], [0.47, 0.2]].forEach(([d, k]) => { ton(a, o, t + d, 3100, 0.03, 'triangle', 0.095 * k, 2700, 0.001); ton(a, o, t + d, 1500, 0.05, 'sine', 0.07 * k, 0, 0.001); });
+      souffle(a, o, t + 0.5, 0.35, 'bandpass', 2600, 1.6, 0.04, 1800, 0.02);
+    },
+    // le pot est à elle : les jetons qui glissent, puis une petite étincelle
+    gain(a, o, t) {
+      souffle(a, o, t, 0.45, 'bandpass', 1600, 0.9, 0.15, 2400, 0.05);
+      for (let i = 0; i < 8; i++) { const f = 2400 + ((i * 311) % 900); ton(a, o, t + 0.1 + i * 0.045, f, 0.03, 'triangle', 0.09, 0, 0.001); }
+      [1318.5, 1760, 2637].forEach((f, i) => ton(a, o, t + 0.55 + i * 0.07, f, 0.25, 'triangle', 0.1, 0, 0.003));
+    },
+    // sa black card : le feutre qui couine (fiii, fiii)
+    feutre(a, o, t) { for (let i = 0; i < 5; i++) { ton(a, o, t + i * 0.13, 2100 + i * 120, 0.08, 'sawtooth', 0.06, 2900, 0.01); souffle(a, o, t + i * 0.13, 0.07, 'bandpass', 4000, 1, 0.15); } },
+    // le secrétaire : « Tapis ! »
+    tapisdit(a, o, t) { voix(a, o, t, [[0, 0.12, 240, 250], [0.16, 0.34, 300, 240]], 0.11, 1500); },
+    // le secrétaire, deuxième : « Deuxième. Je sors rentable. »
+    rentable(a, o, t) {
+      voix(a, o, t, [[0, 0.1, 230, 228], [0.13, 0.1, 240, 236], [0.27, 0.14, 236, 230], [0.52, 0.09, 232, 230], [0.64, 0.09, 236, 234], [0.76, 0.1, 240, 238],
+        [0.9, 0.1, 244, 242], [1.04, 0.3, 262, 200]], 0.1, 1500);
+    },
+
+    /* casier n°15 : la vitrine de Noël */
+    // son ouverture : le canon à neige (pfoump, puis le souffle)
+    canon(a, o, t) {
+      ton(a, o, t, 110, 0.16, 'sine', 0.4, 50, 0.003); souffle(a, o, t, 0.05, 'lowpass', 900, 0.7, 0.3);
+      souffle(a, o, t + 0.04, 1.1, 'bandpass', 1200, 0.7, 0.26, 3200, 0.06); souffle(a, o, t + 0.04, 0.9, 'lowpass', 380, 0.7, 0.2, 0, 0.1);
+    },
+    // Gérard tombe, raide comme un mannequin : il grince, puis BOUM, et il vibre un peu
+    boum(a, o, t) {
+      ton(a, o, t, 260, 0.3, 'sawtooth', 0.03, 180, 0.05);
+      ton(a, o, t + 0.32, 75, 0.32, 'sine', 0.45, 38, 0.003); souffle(a, o, t + 0.32, 0.22, 'lowpass', 600, 0.8, 0.36, 180, 0.003);
+      const s = a.createOscillator(), g = a.createGain(), v = a.createOscillator(), vg = a.createGain();
+      s.type = 'triangle'; s.frequency.value = 196; v.frequency.value = 14; vg.gain.value = 26; v.connect(vg); vg.connect(s.frequency);
+      env(g, t + 0.36, 0.07, 0.01, 0.5); s.connect(g); g.connect(o); s.start(t + 0.36); v.start(t + 0.36); s.stop(t + 0.92); v.stop(t + 0.92);
+    },
+    // des grelots (un costume enfilé)
+    grelots(a, o, t) {
+      [0, 0.07, 0.13, 0.21, 0.28, 0.36].forEach((d, i) => { const f = 3600 + ((i * 457) % 1300);
+        ton(a, o, t + d, f, 0.16, 'sine', 0.06, 0, 0.001); ton(a, o, t + d, f * 2.76, 0.08, 'sine', 0.024, 0, 0.001); souffle(a, o, t + d, 0.03, 'highpass', 6000, 0.7, 0.065); });
+    },
+    // le tuteur en mouton : il bêle (bêêê), presque
+    bele(a, o, t) {
+      const s = a.createOscillator(), fi = a.createBiquadFilter(), g = a.createGain(), v = a.createOscillator(), vg = a.createGain();
+      s.type = 'sawtooth'; s.frequency.setValueAtTime(430, t); s.frequency.linearRampToValueAtTime(400, t + 0.6);
+      v.frequency.value = 9; vg.gain.value = 22; v.connect(vg); vg.connect(s.frequency);
+      fi.type = 'bandpass'; fi.frequency.value = 1500; fi.Q.value = 2.4;
+      g.gain.value = 0; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.32, t + 0.06); g.gain.setValueAtTime(0.32, t + 0.5); g.gain.linearRampToValueAtTime(0, t + 0.66);
+      s.connect(fi); fi.connect(g); g.connect(o); s.start(t); v.start(t); s.stop(t + 0.7); v.stop(t + 0.7);
+    },
+    // le nez de Gérard s'allume quand il râle : bip-bip
+    nez(a, o, t) { [0, 0.16].forEach((d) => { ton(a, o, t + d, 2093, 0.08, 'sine', 0.09, 0, 0.003); ton(a, o, t + d, 4186, 0.05, 'sine', 0.02, 0, 0.003); }); },
+    // la manivelle de la neige : un cran (cric) ; p de 0 à 1 (plus elle tourne vite, plus c'est aigu)
+    manivelle(a, o, t, p) {
+      const k = p == null ? 0.3 : Math.max(0, Math.min(1, Number(p) || 0));
+      souffle(a, o, t, 0.012, 'highpass', 3000, 0.7, 0.16); ton(a, o, t, 1500 + 900 * k, 0.025, 'triangle', 0.05, 0, 0.001); ton(a, o, t + 0.008, 420, 0.04, 'sine', 0.08, 300, 0.001);
+    },
+    // la neige tombe : des scintillements, un souffle doux
+    flocons(a, o, t) {
+      souffle(a, o, t, 1.4, 'highpass', 5000, 0.7, 0.05, 0, 0.3);
+      [0, 0.22, 0.41, 0.66, 0.85, 1.1].forEach((d, i) => ton(a, o, t + d, [2637, 3136, 3951, 2960, 3520, 4186][i], 0.4, 'sine', 0.065, 0, 0.004));
+    },
+    // elle s'emballe : la machine s'affole, et la neige ensevelit tout le monde (un grondement qui monte, puif !)
+    avalanche(a, o, t) {
+      for (let i = 0; i < 16; i++) SONS.manivelle(a, o, t + i * Math.max(0.04, 0.14 - i * 0.007), Math.min(1, i / 12));
+      souffle(a, o, t + 0.4, 1.6, 'lowpass', 300, 0.8, 0.34, 1400, 0.5); souffle(a, o, t + 0.5, 1.4, 'bandpass', 2200, 0.7, 0.12, 900, 0.4);
+      ton(a, o, t + 2.0, 90, 0.4, 'sine', 0.42, 40, 0.004); souffle(a, o, t + 2.0, 0.5, 'lowpass', 800, 0.7, 0.3, 200, 0.004);
+    },
   };
+  // (le 13) un ronflement : il inspire (un souffle), puis la gorge qui vibre ; sifflet : il expire en sifflant
+  function ronflement(a, o, t, f, v, du, sifflet) {
+    souffle(a, o, t, du * 0.6, 'bandpass', 900, 1, v * 0.3, 1500, du * 0.4);
+    const t1 = t + du * 0.9, s = a.createOscillator(), fi = a.createBiquadFilter(), am = a.createGain(), g = a.createGain(), lfo = a.createOscillator(), lg = a.createGain();
+    s.type = 'sawtooth'; s.frequency.setValueAtTime(f, t1); s.frequency.linearRampToValueAtTime(f * 0.85, t1 + du);
+    fi.type = 'lowpass'; fi.frequency.value = Math.min(2400, f * 16); fi.Q.value = 3;
+    lfo.frequency.value = Math.max(18, f * 0.36); lg.gain.value = 0.5; am.gain.value = 0.5; lfo.connect(lg); lg.connect(am.gain);
+    env(g, t1, v, 0.12, du);
+    s.connect(fi); fi.connect(am); am.connect(g); g.connect(o);
+    s.start(t1); lfo.start(t1); s.stop(t1 + du + 0.2); lfo.stop(t1 + du + 0.2);
+    if (sifflet) ton(a, o, t1 + du * 0.9, 1500, 0.35, 'sine', 0.03, 900, 0.05);
+  }
   // la bande qu'on rembobine : un souffle, le moteur, et les petites voix aiguës d'une cassette qui défile
   function creerBande(a, o) {
     const b = {};
@@ -2448,10 +2853,15 @@ a.f-btn{text-align:center;text-decoration:none}
     skouat: ['La peine de Skouat (casier 9)', { sapin: '« Il garde le sapin »', libre: '« Relâché : trop mignon »' }],
     talons: ['La soirée (casier 10)', { danse: '« Danser pieds nus »', pyjama: '« Pas envie »' }],
     duo: ['Le duo avec Laurène (casier 11)', { rappel: '« Rappel ! » : il retourne s’enfermer aux toilettes', rideau: '« Rideau » : il peut sortir' }],
-    photomaton: ['Ses poses au photomaton (casier 12)'],
+    badge: ['La photo de son badge (casier 12)'],
+    sieste: ['Le bar à sieste (casier 13)', { encore: '« Encore cinq minutes »', debout: '« Debout »' }],
+    blackcard: ['La black card (casier 14)', { garde: 'elle la garde', rend: 'elle la lui rend' }],
+    costume: ['Le costume gardé jusqu’au 24 (casier 15)', { gerard: 'Gérard, en renne', skouat: 'Skouat, en bébé lutin', kiki: 'Kiki, en étoile', chien: 'le tuteur, en mouton', secretaire: 'le secrétaire, en sapin' }],
     mimine: ['Son record au jeu de Mimine (casier 5)'],
   };
+  const BADGE_NOMS = { skouat: 'Skouat', laurene: 'Laurène', truffe: 'la truffe du tuteur', queue: 'la queue de Kiki', secretaire: 'le secrétaire', gerard: 'Gérard' };
   const suiviLisible = (k, v) => {
+    if (k === 'badge' && v && Array.isArray(v.qui)) return SUIVI_NOMS.badge[0] + FIN + ': la photo ' + v.n + (v.qui.length ? ', avec ' + v.qui.map((q) => BADGE_NOMS[q] || q).join(', ') : ', seule, sans sourire');
     const N = SUIVI_NOMS[k], t = N && N[1] && N[1][String(v)];
     return (N ? N[0] : k) + FIN + ': ' + (t || (Array.isArray(v) ? v.join(', ') : v === true ? 'oui' : String(v)));
   };
@@ -2574,6 +2984,17 @@ a.f-btn{text-align:center;text-decoration:none}
       sourcils = 'M-12 -7.4Q-8 -9.8 -3.4 -8M3.4 -8Q8 -9.8 12 -7.4';
       bouche = '<ellipse cx="1" cy="13.4" rx="3.6" ry="3" fill="#d65a6a"/><path d="M-1.6 12.6Q1 11.6 3.6 12.6" stroke="#b2404f" stroke-width=".9" fill="none"/><ellipse cx="0" cy="12.6" rx="1" ry=".6" fill="#fff" opacity=".6"/>';
       joues = '<ellipse cx="-12.6" cy="8.2" rx="4.4" ry="3" fill="#f58ea6" opacity=".55"/><ellipse cx="12.6" cy="8.2" rx="4.4" ry="3" fill="#f58ea6" opacity=".55"/>';
+    } else if (expr === 'somnole' || expr === 'dort') {
+      // (le 13) elle s'endort : les paupières tombent à moitié (somnole), puis les yeux fermés, la bouche entrouverte (dort)
+      yeux = expr === 'dort'
+        ? '<path d="M-10.4 1Q-7.5 3.6 -4.6 1M4.6 1Q7.5 3.6 10.4 1" stroke="#3a2a20" stroke-width="1.5" fill="none" stroke-linecap="round"/>'
+        : '<ellipse cx="-7.5" cy=".5" rx="2.6" ry="2.9" fill="#fff"/><ellipse cx="7.5" cy=".5" rx="2.6" ry="2.9" fill="#fff"/>'
+          + '<circle cx="-7.2" cy="1.2" r="2" fill="#7f9584"/><circle cx="7.8" cy="1.2" r="2" fill="#7f9584"/><circle cx="-7.2" cy="1.2" r=".95" fill="#22201f"/><circle cx="7.8" cy="1.2" r=".95" fill="#22201f"/>'
+          + '<path d="M-10.6 1.4Q-7.5 -6 -4.4 1.4ZM4.4 1.4Q7.5 -6 10.6 1.4Z" fill="#f3d0b2"/>'
+          + '<path d="M-10.6 1.4H-4.4M4.4 1.4H10.6" stroke="#3a2a20" stroke-width="1.3" stroke-linecap="round"/>';
+      sourcils = 'M-12 -5.6Q-8 -7.4 -3.4 -6.2M3.4 -6.2Q8 -7.4 12 -5.6';
+      bouche = expr === 'dort' ? '<ellipse cx="0" cy="13.4" rx="1.9" ry="2.3" fill="#8e3f3b"/>'
+        : '<path d="M-3.4 12.6Q0 13.6 3.4 12.6" stroke="#a5605a" stroke-width="1.5" fill="none" stroke-linecap="round"/>';
     } else {
       yeux = '<ellipse cx="-7.5" cy=".5" rx="2.6" ry="2.9" fill="#fff"/><ellipse cx="7.5" cy=".5" rx="2.6" ry="2.9" fill="#fff"/>'
         + '<circle cx="-7.2" cy=".7" r="2" fill="#7f9584"/><circle cx="7.8" cy=".7" r="2" fill="#7f9584"/>'
@@ -2612,6 +3033,10 @@ a.f-btn{text-align:center;text-decoration:none}
   // son visage : 'fier' (il rit), 'pleure', 'sonne' (sonné, après le tuteur), 'boude', ou sage
   function teteE(expr) {
     const fier = expr === 'fier', pleure = expr === 'pleure', sonne = expr === 'sonne', boude = expr === 'boude';
+    // (le 13) il dort : les yeux fermés, la bouche entrouverte
+    if (expr === 'dort') return teteE('').replace(/<ellipse cx="-8" cy="-2" rx="2.1" ry="2.4" fill="#3b2d24"\/><ellipse cx="8" cy="-2" rx="2.1" ry="2.4" fill="#3b2d24"\/>/,
+      '<path d="M-10.6 -1.6Q-8 .6 -5.4 -1.6M5.4 -1.6Q8 .6 10.6 -1.6" stroke="#3b2d24" stroke-width="1.6" fill="none" stroke-linecap="round"/>')
+      .replace(/<path d="M-5.5 12.6Q0 16 5.5 12.6" fill="none" stroke="#7a3f33" stroke-width="1.6" stroke-linecap="round"\/>/, '<ellipse cx="0" cy="13.8" rx="2.2" ry="2.6" fill="#5c2a26"/>');
     const bouche = fier ? '<path d="M-6.8 11Q0 12.8 6.8 11Q6 18.2 0 18.6Q-6 18.2 -6.8 11Z" fill="#5c2a26"/><path d="M-6 11.4Q0 13 6 11.4L5.6 13Q0 14.4 -5.6 13Z" fill="#fff"/>'
       : pleure ? '<path d="M-7.4 10.4Q0 8.2 7.4 10.4Q8 19.4 0 20.6Q-8 19.4 -7.4 10.4Z" fill="#5c2a26"/><ellipse cx="0" cy="17.6" rx="4" ry="2" fill="#e07a7c"/>'
         + '<path d="M-6.4 10.7Q0 9.2 6.4 10.7L6 12Q0 10.8 -6 12Z" fill="#fff"/>'
@@ -4172,8 +4597,12 @@ a.f-btn{text-align:center;text-decoration:none}
       + '<text x="22" y="176" font-family="Figtree,Arial,sans-serif" font-weight="700" font-size="8.4" letter-spacing=".8" fill="#7a87ab">AVANTAGE' + FIN + ': UNE CROQUETTE PAR ACHAT</text>';
   }
   // Gérard (d'après son portrait) : sa tête, le visage en 0,0 : 'neutre', 'non', 'pff', 'doux' (devant le chien), 'cede'
-  function teteG(expr) {
-    const ferme = expr === 'pff' || expr === 'cede';
+  // ses lunettes (à part : le 13, on les lui retire)
+  const LUNETTES_G = '<circle cx="-8" cy="-1.4" r="6" fill="#fff" fill-opacity=".18" stroke="#4a4038" stroke-width="1.5"/><circle cx="8" cy="-1.4" r="6" fill="#fff" fill-opacity=".18" stroke="#4a4038" stroke-width="1.5"/>'
+    + '<path d="M-2 -1.8Q0 -3.4 2 -1.8M-14 -2H-19.2M14 -2H19.2" fill="none" stroke="#4a4038" stroke-width="1.5"/>';
+  // sansLunettes : sa tête sans ses lunettes (le 13 les dessine à part) ; 'dort' : les yeux fermés, la bouche ouverte
+  function teteG(expr, sansLunettes) {
+    const ferme = expr === 'pff' || expr === 'cede' || expr === 'dort';
     const yeux = ferme ? '<path d="M-10.4 -1.2Q-8 .8 -5.6 -1.2M5.6 -1.2Q8 .8 10.4 -1.2" stroke="#3b2d24" stroke-width="1.4" fill="none" stroke-linecap="round"/>'
       : expr === 'doux' ? '<circle cx="-8" cy="-1.4" r="2.5" fill="#3b2d24"/><circle cx="8" cy="-1.4" r="2.5" fill="#3b2d24"/><circle cx="-7.1" cy="-2.4" r=".9" fill="#fff"/><circle cx="8.9" cy="-2.4" r=".9" fill="#fff"/>'
       : '<circle cx="-8" cy="-1.4" r="1.8" fill="#3b2d24"/><circle cx="8" cy="-1.4" r="1.8" fill="#3b2d24"/>';
@@ -4182,6 +4611,7 @@ a.f-btn{text-align:center;text-decoration:none}
       : expr === 'cede' ? 'M-14.5 -9.2Q-9 -11.6 -3.4 -10.4M3.4 -10.4Q9 -11.6 14.5 -9.2'
       : 'M-14.5 -10.6Q-9 -11.2 -3.4 -7.6M3.4 -7.6Q9 -11.2 14.5 -10.6';
     const bouche = expr === 'pff' ? '<ellipse cx="0" cy="15.4" rx="2.4" ry="2.1" fill="#7a3f33"/><path d="M5 15.6q5 -1.6 9 .4M5 18q5 .6 8 3" stroke="#b9c7d6" stroke-width="1.3" fill="none" stroke-linecap="round"/>'
+      : expr === 'dort' ? '<ellipse cx="0" cy="15.6" rx="2.6" ry="3" fill="#7a3f33"/>'
       : expr === 'doux' ? '<path d="M-4.6 14.4Q0 17.4 4.6 14.4" fill="none" stroke="#7a3f33" stroke-width="1.6" stroke-linecap="round"/>'
       : expr === 'cede' ? '<path d="M-5 15.4Q-2.5 13.6 0 15.4Q2.5 17.2 5 15.4" fill="none" stroke="#7a3f33" stroke-width="1.6" stroke-linecap="round"/>'
       : '<path d="M-5 15.6Q0 12.4 5 15.6" fill="none" stroke="#7a3f33" stroke-width="1.7" stroke-linecap="round"/>';
@@ -4193,8 +4623,7 @@ a.f-btn{text-align:center;text-decoration:none}
       + bouche
       + '<path d="M0 -.5Q3 4.5 -.5 6" fill="none" stroke="#d29b78" stroke-width="1.4" stroke-linecap="round"/>'
       + yeux
-      + '<circle cx="-8" cy="-1.4" r="6" fill="#fff" fill-opacity=".18" stroke="#4a4038" stroke-width="1.5"/><circle cx="8" cy="-1.4" r="6" fill="#fff" fill-opacity=".18" stroke="#4a4038" stroke-width="1.5"/>'
-      + '<path d="M-2 -1.8Q0 -3.4 2 -1.8M-14 -2H-19.2M14 -2H19.2" fill="none" stroke="#4a4038" stroke-width="1.5"/>'
+      + (sansLunettes ? '' : LUNETTES_G)
       + '<path d="' + sourcils + '" fill="none" stroke="#a9a49b" stroke-width="3.2" stroke-linecap="round"/>'
       + '<path d="M-20.4 0Q-22 -10 -18 -15Q-17 -9 -14.5 -6.5ZM20.4 0Q22 -10 18 -15Q17 -9 14.5 -6.5Z" fill="#bdb8ae"/>'
       + '<g transform="rotate(-8 0 -22)"><ellipse cx="0" cy="-19" rx="23.5" ry="7" fill="#2c2c36"/><path d="M-23 -19Q-21 -32 0 -33.5Q21 -32 23 -19Z" fill="#2c2c36"/>'
@@ -7294,140 +7723,1493 @@ a.f-btn{text-align:center;text-decoration:none}
     },
   };
 
-  /* casier n°12 : le photomaton. Quatre photos, ses poses ; le comité gâche chacune à sa façon. La bande se développe,
-     et elle est gardée dans le téléphone (memo.photomaton : ses quatre poses) pour la revoir. */
-  const PH_POSES = [['sourit', '😊 Sourire'], ['grimace', '😜 Grimace'], ['clin', '😉 Clin d’œil'], ['bisou', '😘 Bisou']];
-  const PH_BOMBES = [
-    { dit: 'Skouat s’est endormi sur ta tête.', son: 'ronfle' },
-    { get dit() { return leTuteur(true) + ' a léché l’objectif.'; }, son: 'slurp' },
-    { dit: 'Kiki s’est assis devant. De dos.', son: 'mrrp' },
-    { dit: 'Le secrétaire s’incruste. Il rougit déjà.', son: 'rougit' },
-  ];
-  // une photo (200 × 200) : le fond du photomaton, elle en buste (LA BOULE), avec sa pose
-  function photoBuste(expr) {
+  /* casier n°12 : la photo du badge (le photomaton refait). Il lui faut une photo pour son badge, et la règle de Gérard est
+     « Ne pas sourire ». À chaque compte à rebours, le comité entre dans le cadre ; elle les en sort du doigt (un toucher),
+     ils reviennent, de plus en plus vite : Skouat qui s'endort sur sa tête, Laurène qui fait la même tête qu'elle, la
+     truffe du tuteur sur l'objectif, la queue de Kiki, le secrétaire s'il est sorti des toilettes (le 11). Quatre photos ;
+     à la dernière, tout le monde est entassé dans la cabine et Gérard éternue. Son choix (memo.badge) : la photo de son
+     badge, qu'on reverra. La chute : le badge de Gérard, en plein éternuement. */
+  // ses habits pour la photo : le t-shirt jaune du personnel (le casier n°1), le citron sur le cœur
+  function bustePhoto(expr) {
     return '<rect width="200" height="200" fill="#cfe3f7"/><circle cx="100" cy="84" r="92" fill="#dcebfa"/>'
-      + '<path d="M22 200Q26 150 64 140Q100 130 136 140Q174 150 178 200Z" fill="' + BOULE + '"/>'
-      + pompons([[30, 192], [34, 175], [42, 160], [56, 149], [170, 192], [166, 175], [158, 160], [144, 149]], 6.2)
-      + '<path d="M100 144V200" stroke="#bfae94" stroke-width="2"/>'
-      + '<rect x="90" y="116" width="20" height="26" rx="6" fill="#e9bf9c"/><path d="M80 140Q100 154 120 140L116 131Q100 143 84 131Z" fill="#e6dac6"/>'
+      + '<path d="M22 200Q26 150 64 140Q100 130 136 140Q174 150 178 200Z" fill="#f2cf3b"/>'
+      + '<path d="M64 140Q100 158 136 140" fill="none" stroke="#b8961a" stroke-width="2.4"/>'
+      + '<use href="#citron" xlink:href="#citron" x="104" y="160" width="26" height="26"/>'
+      + '<rect x="90" y="116" width="20" height="26" rx="6" fill="#e9bf9c"/><path d="M84 138Q100 150 116 138L112 132Q100 142 88 132Z" fill="#e9bf9c"/>'
       + '<g transform="translate(100 86) scale(2.1)">' + teteC(expr) + '</g>';
   }
-  // ce que le comité fait à chaque photo
-  function photoBombe(k) {
-    if (k === 0) return '<use href="#skouat-dort" xlink:href="#skouat-dort" x="50" y="0" width="100" height="81"/>'
-      + '<g fill="#5b6f94" font-family="Fraunces,Georgia,serif" font-style="italic" font-weight="600"><text x="146" y="18" font-size="18">z</text><text x="160" y="8" font-size="13">z</text></g>';
-    if (k === 1) return '<path d="M44 44Q110 6 172 56Q196 112 152 146Q96 170 64 124Q30 84 44 44Z" fill="#f28fa0" opacity=".32"/>'
-      + '<path d="M70 60Q110 40 150 70M60 96Q110 80 160 110" stroke="#fff" stroke-width="3" opacity=".35" fill="none" stroke-linecap="round"/>'
-      + '<use href="#ch-jp-tete" xlink:href="#ch-jp-tete" x="98" y="84" width="140" height="140"/>'
-      + '<path d="M146 186Q140 150 156 128Q170 118 176 136Q180 160 168 190Z" fill="#f28fa0" stroke="#d8607a" stroke-width="2"/>';
-    if (k === 2) return '<g transform="translate(100 206)"><path d="M0 -64Q-10 -120 16 -168" stroke="#16151b" stroke-width="13" stroke-linecap="round" fill="none"/>'
-      + '<ellipse cx="0" cy="-30" rx="50" ry="42" fill="#16151b"/><circle cx="0" cy="-80" r="24" fill="#16151b"/>'
-      + '<path d="M-18 -96L-22 -124L-4 -102ZM18 -96L22 -124L4 -102Z" fill="#16151b"/>'
-      + '<path d="M-34 -8Q-38 10 -28 18H-12Q-16 4 -14 -6ZM34 -8Q38 10 28 18H12Q16 4 14 -6Z" fill="#16151b"/>'
-      // (LA BOULE n'apparaît plus : Enzo, 06/12)
-      + '<path d="M0 -60l2 4.4 4.6 .4 -3.6 3 1.2 4.6 -4.2 -2.4 -4.2 2.4 1.2 -4.6 -3.6 -3 4.6 -.4z" fill="#e89aac"/></g>';
-    return '<g transform="translate(170 92) scale(1.75) rotate(-12)">' + teteE('fier')
-      + '<ellipse cx="-11" cy="4" rx="5" ry="3" fill="#ef7f7f" opacity=".6"/><ellipse cx="11" cy="4" rx="5" ry="3" fill="#ef7f7f" opacity=".6"/></g>'
-      + '<g transform="translate(146 172) rotate(-8)"><path d="M-6 0V-30M4 0L10 -28" stroke="#f2caa7" stroke-width="8" stroke-linecap="round"/><circle cx="-1" cy="6" r="11" fill="#f2caa7"/></g>';
+  // ceux qui s'invitent dans le cadre (200 × 200) : d'où ils entrent (dx, dy) et ce qu'ils font
+  const BADGE_INTRUS = {
+    skouat: { de: [0, -130], nom: 'Skouat', son: 'ronfle',
+      // (sans son gilet du 9 : de si près, sur sa tête, on aurait dit un bandeau)
+      dessin: () => '<use href="#skouat-dort" xlink:href="#skouat-dort" x="52" y="-2" width="96" height="77"/>'
+        + '<g fill="#5b6f94" font-family="Fraunces,Georgia,serif" font-style="italic" font-weight="600"><text x="146" y="16" font-size="18">z</text><text x="160" y="6" font-size="13">z</text></g>',
+      entre: 'Skouat s’est endormi sur ta tête.', sort: 'Dehors, Skouat. Il dort toujours.' },
+    laurene: { de: [150, 0], nom: 'Laurène', son: 'laurene',
+      dessin: () => '<path d="M150 200Q150 168 172 160Q196 156 214 170V200Z" fill="#e4762f"/><path d="M160 166L172 186L182 162" fill="#c95f1f"/>'
+        + '<g transform="translate(174 104) scale(1.9) rotate(-8)">' + CHEVEUX_L_DOS + teteL('rit') + '</g>',
+      entre: 'Laurène veut être sur ta photo. Même tête que toi.', sort: 'Laurène sort. Elle revient.' },
+    truffe: { de: [110, 120], nom: 'le tuteur', son: 'slurp',
+      dessin: () => '<path d="M44 44Q110 6 172 56Q196 112 152 146Q96 170 64 124Q30 84 44 44Z" fill="#f28fa0" opacity=".3"/>'
+        + '<use href="#ch-jp-tete" xlink:href="#ch-jp-tete" x="100" y="86" width="140" height="140"/>'
+        + '<path d="M148 188Q142 152 158 130Q172 120 178 138Q182 162 170 192Z" fill="#f28fa0" stroke="#d8607a" stroke-width="2"/>',
+      get entre() { return (nomChien() ? 'La truffe de ' + nomChien() : 'La truffe du tuteur') + ' sur l’objectif.'; }, get sort() { return leTuteur(true) + ' recule. Il a léché l’objectif.'; } },
+    queue: { de: [-150, 0], nom: 'Kiki', son: 'mrrp',
+      dessin: () => '<g class="queue-k"><path d="M-6 150Q40 132 66 150Q92 168 120 150" stroke="#16151b" stroke-width="14" stroke-linecap="round" fill="none"/></g>',
+      get entre() { return memo.boule === 'elle' ? 'La queue de Kiki. Il boude, mais il veut être sur la photo.' : 'La queue de Kiki, devant ton menton.'; },
+      sort: 'Dehors, la queue. Kiki revient.' },
+    secretaire: { de: [-130, 60], nom: 'le secrétaire', son: 'rougit',
+      dessin: (sapin, cq) => '<g transform="translate(32 150) scale(1.65) rotate(10)">' + teteE('fier')
+        + '<ellipse cx="-11" cy="4" rx="5" ry="3" fill="#ef7f7f" opacity=".6"/><ellipse cx="11" cy="4" rx="5" ry="3" fill="#ef7f7f" opacity=".6"/>'
+        + '<use href="#cq-' + cq + '" xlink:href="#cq-' + cq + '" x="-38" y="-62" width="82" height="60"/></g>',
+      entre: 'Le secrétaire s’incruste. Il rougit déjà.', sort: 'Il sort. Toujours rouge.' },
+    gerard: { de: [0, 150], nom: 'Gérard', son: 'hmhm',
+      dessin: () => '<g transform="translate(100 178) scale(1.45)">' + teteG('pff')
+        + '<ellipse cx="0" cy="14" rx="7" ry="6" fill="#5a2a22"/><g stroke="#bfe3f5" stroke-width="2" stroke-linecap="round"><path d="M-6 22L-14 34M0 24V38M6 22L14 34M-10 18L-22 24M10 18L22 24"/></g></g>',
+      entre: 'Gérard, au milieu. Il a le nez qui chatouille.', sort: '' },
+  };
+  const BADGE_ORDRE = ['laurene', 'secretaire', 'skouat', 'queue', 'truffe', 'gerard'];
+  // la photo du badge de Gérard : en plein éternuement
+  const photoGerard = () => '<circle cx="100" cy="84" r="92" fill="#dcebfa"/><g transform="translate(100 92) scale(2.2)">' + GERARD_CORPS + teteG('pff')
+    + '<ellipse cx="0" cy="14.6" rx="5" ry="4.4" fill="#5a2a22"/><g stroke="#9fd0ea" stroke-width="1.4" stroke-linecap="round"><path d="M-4 20L-10 29M0 21V31M4 20L10 29M-7 17L-16 21M7 17L16 21"/></g></g>';
+  // une photo : elle, et ceux qui sont dans le cadre (qui : leurs noms) ; rit : elle n'a pas tenu son sérieux
+  function photoBadge(qui, rit, sapin, cq) {
+    return bustePhoto(rit ? 'rit' : '') + BADGE_ORDRE.filter((q) => qui.indexOf(q) >= 0).map((q) => BADGE_INTRUS[q].dessin(sapin, cq)).join('');
   }
-  function scenePhotomaton() {
+  // son badge (le repère : 170 × 104), avec sa photo ; celui de Gérard, en plein éternuement
+  function carteBadge(photo, nom, titre, coul) {
+    return '<rect x="0" y="0" width="170" height="104" rx="10" fill="#fffdf8" stroke="#c9c2b6" stroke-width="1.6"/>'
+      + '<path d="M0 10Q0 0 10 0H160Q170 0 170 10V24H0Z" fill="' + coul + '"/>'
+      + '<text x="85" y="16" text-anchor="middle" font-family="Figtree,Arial,sans-serif" font-weight="900" font-size="9.6" letter-spacing="2" fill="#fff">PAYÉE DOUBLE</text>'
+      + '<rect x="78" y="-14" width="14" height="10" rx="2" fill="#8d939e"/><rect x="74" y="-6" width="22" height="8" rx="3" fill="#b7bcc6"/>'
+      + '<svg x="10" y="32" width="62" height="62" viewBox="0 0 200 200"><rect width="200" height="200" fill="#cfe3f7"/>' + photo + '</svg>'
+      + '<rect x="10" y="32" width="62" height="62" fill="none" stroke="#c9c2b6" stroke-width="1"/>'
+      + '<text x="82" y="50" font-family="Fraunces,Georgia,serif" font-weight="800" font-size="13" fill="#1e2944">' + nom + '</text>'
+      + titre.map((l, i) => '<text x="82" y="' + (61 + i * 9) + '" font-family="Figtree,Arial,sans-serif" font-weight="700" font-size="7.4" fill="#5b6479">' + l + '</text>').join('')
+      + '<g fill="#1e2944">' + [0, 3, 5, 9, 11, 14, 18, 20, 23, 27, 29, 32, 35, 38, 41, 44, 47, 50, 54, 57, 60, 63, 66, 70, 73, 76].map((x, i) => '<rect x="' + (82 + x) + '" y="78" width="' + (i % 3 ? 1.4 : 2.4) + '" height="15"/>').join('') + '</g>';
+  }
+  function sceneBadge(sapin, cq) {
     const rideau = (x, w) => '<rect x="' + x + '" width="' + w + '" height="300" fill="url(#ph-plis)"/><path d="M' + x + ' 300' + Array.from({ length: Math.ceil(w / 14) }, (_, i) => 'Q' + (x + i * 14 + 7) + ' 292 ' + Math.min(x + w, x + i * 14 + 14) + ' 300').join('') + 'Z" fill="#2b2235"/>';
     return '<svg viewBox="0 0 360 300" aria-hidden="true">'
       + '<defs><pattern id="ph-plis" width="14" height="300" patternUnits="userSpaceOnUse"><rect width="14" height="300" fill="#a8323f"/><rect x="2" width="5" height="300" fill="#c24a57"/><rect x="11" width="3" height="300" fill="#8f2834"/></pattern>'
-      + [0, 1, 2, 3].map((k) => '<g id="ph-p-' + k + '"></g>').join('') + '</defs>'
-      // 1. dans la cabine : l'écran, la pose, le comité
+      + '<clipPath id="bd-cadre"><rect width="200" height="200" rx="4"/></clipPath>' + [0, 1, 2, 3].map((k) => '<g id="ph-p-' + k + '"></g>').join('') + '</defs>'
+      // 1. dans la cabine : l'écran (elle, l'ovale, la règle de Gérard), le comité qui s'invite, les quatre photos en bas
       + '<g class="etape" data-e="1"><rect width="360" height="300" fill="#2b2235"/>' + rideau(0, 46) + rideau(314, 46)
       + '<rect x="70" y="12" width="220" height="220" rx="16" fill="#15111a"/><rect x="76" y="18" width="208" height="208" rx="10" fill="#0e0b12"/>'
-      + '<svg x="80" y="22" width="200" height="200" viewBox="0 0 200 200"><g id="ph-live"></g>'
-      + [0, 1, 2, 3].map((k) => '<g class="bombe" data-k="' + k + '">' + photoBombe(k) + '</g>').join('') + '</svg>'
+      + '<svg x="80" y="22" width="200" height="200" viewBox="0 0 200 200"><g clip-path="url(#bd-cadre)"><g id="ph-live"></g>'
+      + BADGE_ORDRE.map((q) => '<g class="intrus" data-q="' + q + '" style="transform:translate(' + BADGE_INTRUS[q].de[0] + 'px,' + BADGE_INTRUS[q].de[1] + 'px)">' + BADGE_INTRUS[q].dessin(sapin, cq) + '</g>').join('')
+      + '<ellipse cx="100" cy="92" rx="52" ry="64" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="7 6" opacity=".7"/></g></svg>'
+      + '<g transform="translate(86 28) rotate(-6)"><rect width="66" height="17" rx="3" fill="#e8453c"/><text x="33" y="12" text-anchor="middle" font-family="Figtree,Arial,sans-serif" font-weight="900" font-size="7.4" letter-spacing=".6" fill="#fff">NE PAS SOURIRE</text></g>'
       + '<circle cx="180" cy="8" r="3" fill="#5a5466"/>'
       + '<text class="decompte" id="ph-dec" x="180" y="148" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="86" fill="#fff" stroke="#2b2235" stroke-width="5" paint-order="stroke">3</text>'
       + [0, 1, 2, 3].map((k) => '<g class="vignette" data-k="' + k + '"><rect x="' + (90 + k * 46) + '" y="244" width="42" height="42" rx="4" fill="#3b3146"/>'
         + '<svg x="' + (92 + k * 46) + '" y="246" width="38" height="38" viewBox="0 0 200 200"><use href="#ph-p-' + k + '" xlink:href="#ph-p-' + k + '"/></svg></g>').join('')
       + '</g>'
-      // 2. la bande, développée
+      // 2. son badge, et celui de Gérard
       + '<g class="etape" data-e="2"><rect width="360" height="300" fill="#2b2235"/>' + rideau(0, 46) + rideau(314, 46)
-      + '<rect x="96" y="34" width="168" height="10" rx="5" fill="#120e17"/>'
-      + '<g class="bande"><rect x="12" y="96" width="336" height="118" rx="3" fill="#000" opacity=".25" transform="translate(3 4)"/><rect x="12" y="96" width="336" height="118" rx="3" fill="#fbfaf6"/>'
-      + [0, 1, 2, 3].map((k) => '<svg x="' + (20 + k * 82) + '" y="104" width="78" height="78" viewBox="0 0 200 200"><use href="#ph-p-' + k + '" xlink:href="#ph-p-' + k + '"/></svg>').join('')
-      + '<text x="180" y="203" text-anchor="middle" font-family="Courier Prime,Courier New,monospace" font-weight="700" font-size="10" letter-spacing="1" fill="#8a8170">12.12.2026 · PAYÉE DOUBLE</text></g>'
+      + '<path d="M180 0V40" stroke="#e8453c" stroke-width="6"/><g transform="translate(95 52)"><g class="carte-b" id="bd-carte"></g></g>'
+      + '<g class="carte-g" id="bd-carte-g"><g transform="translate(176 186) rotate(-8) scale(.82)"></g></g>'
       + '</g></svg>';
   }
+  async function ouvertureFlash(b) {
+    b.classList.add('flash-o');
+    buzz([8, 60, 8, 60, 8]);
+    let el = null;
+    if (!reduce) {
+      el = document.createElement('div');
+      el.className = 'flash-ecran'; el.setAttribute('aria-hidden', 'true');
+      el.innerHTML = '<i class="eclair"></i><div class="rideau-o"></div>';
+      document.body.appendChild(el);
+      const e = el.querySelector('.eclair');
+      [0, 450, 900].forEach((d) => setTimeout(() => { if (el.isConnected) { e.classList.remove('part'); void e.offsetWidth; e.classList.add('part'); } }, d));
+      setTimeout(() => { if (el.isConnected) el.classList.add('tombe'); }, 1350);
+    }
+    [0, 0.45, 0.9].forEach((d) => joue('flash', d)); joue('rideau', 1.3);
+    await wait(2300);
+    if (el) { el.classList.add('fin'); setTimeout(() => el.remove(), 600); }
+    setTimeout(() => b.classList.remove('flash-o'), 2500);
+  }
+  // les quatre prises : qui entre, et quand (en secondes, pendant le compte à rebours de 3,6 s) ; le temps avant qu'il revienne
+  const BADGE_PRISES = (libre) => [
+    { entrent: [['skouat', 0.8]], retour: 2.8 },
+    { entrent: [['laurene', 0.45], ['truffe', 1.3]], retour: 1.35 },
+    { entrent: [['queue', 0.3], ['skouat', 0.8], [libre ? 'secretaire' : 'laurene', 1.4]], retour: 0.75 },
+    { entrent: [['skouat', 0.15], ['laurene', 0.3], ['truffe', 0.45], ['queue', 0.6]].concat(libre ? [['secretaire', 0.75]] : []).concat([['gerard', 2.2]]), retour: 0, tous: true },
+  ];
   CASES[12] = {
     // la veille, le casier s'agite : son indice
-    teaser: { cls: 'flash', son: [['flash']], dit: 'Demain. Souris.', annonce: 'Le casier n°12 fait des flashs.' },
-    icone: '<svg viewBox="0 0 100 90" aria-hidden="true"><rect x="30" y="6" width="40" height="80" rx="3" fill="#fbfaf6" stroke="#d9d2c3" stroke-width="2"/>'
-      + [0, 1, 2, 3].map((k) => '<rect x="35" y="' + (11 + k * 18.5) + '" width="30" height="15" fill="' + ['#cfe3f7', '#f6c6d2', '#d8ecd2', '#f8e2b8'][k] + '"/>').join('') + '</svg>',
+    teaser: { cls: 'flash', son: [['flash']], dit: 'Demain. Ne souris pas.', annonce: 'Le casier n°12 fait des flashs.' },
+    // il s'ouvre en trois flashs, et le rideau du photomaton tombe
+    ouverture: (b) => ouvertureFlash(b),
+    icone: '<svg viewBox="0 0 100 90" aria-hidden="true"><path d="M50 4V22" stroke="#e8453c" stroke-width="5"/><rect x="18" y="20" width="64" height="44" rx="5" fill="#fffdf8" stroke="#c9c2b6" stroke-width="2"/>'
+      + '<rect x="18" y="20" width="64" height="10" rx="4" fill="#e8453c"/><rect x="24" y="35" width="22" height="22" fill="#cfe3f7"/><circle cx="35" cy="44" r="6" fill="#f3d0b2"/><path d="M27 57Q35 49 43 57Z" fill="#f2cf3b"/>'
+      + '<path d="M51 40H74M51 47H68" stroke="#1e2944" stroke-width="2.6" stroke-linecap="round"/></svg>',
     html: '<div class="f-sur">Casier n°12 · samedi 12 décembre</div>'
-      + '<h2 class="f-titre" id="f-titre">Le photomaton</h2>'
-      + '<p class="f-dit">Dans ton rêve, le magasin a un photomaton. Quatre photos. Le comité veut en être.</p>'
-      + '<div class="ph" id="ph">' + scenePhotomaton() + '<div class="ph-flash" id="ph-flash"></div></div>'
+      + '<h2 class="f-titre" id="f-titre">La photo du badge</h2>'
+      + '<p class="f-dit">Il te faut une photo pour ton badge. Règle de Gérard' + FIN + ': ne pas sourire. Le comité veut en être.</p>'
+      + '<div class="ph" id="ph" data-etat="occupe"><div class="ph-flash" id="ph-flash"></div></div>'
       + '<p class="indice" id="ph-indice"></p>'
-      + '<div class="options poses" id="ph-poses">' + PH_POSES.map((p) => '<button class="opt" type="button" data-p="' + p[0] + '">' + p[1] + '</button>').join('') + '</div>'
+      + '<button class="suite" type="button" id="ph-b" hidden>Prendre la photo</button>'
+      + '<div class="options ph-choix" id="ph-choix" hidden></div>'
       + '<p class="com" id="ph-com"></p>'
       + '<button class="suite" type="button" id="ph-refaire" hidden>Refaire les photos</button>'
+      + '<div class="vente" id="ph-fin" hidden><svg class="av" viewBox="0 0 100 100" aria-hidden="true"><use href="#av-enzo" xlink:href="#av-enzo"/></svg>'
+      + '<p><small>Le secrétaire</small><span id="ph-fin-t"></span></p></div>'
       + '<button class="f-btn" type="button" hidden>Au boulot</button>',
     apres(f) {
-      const zone = f.querySelector('#ph'), svg = zone.querySelector('svg'), poses = f.querySelector('#ph-poses'), com = f.querySelector('#ph-com'), indice = f.querySelector('#ph-indice');
-      const live = svg.querySelector('#ph-live'), dec = svg.querySelector('#ph-dec'), refaire = f.querySelector('#ph-refaire');
+      // ses choix d'avant : le secrétaire n'entre dans le cadre que s'il est sorti des toilettes (« Rideau », le 11) ;
+      // Skouat en gilet s'il garde le sapin (le 9) ; Kiki qui boude (le 3) ; la casquette du 2 ; le nom du tuteur (le 4)
+      const sapin = memo.skouat === 'sapin', libre = memo.duo !== 'rappel';
+      const cq = ['magasin', 'bob', 'lutin', 'chad'].indexOf(memo.casquette) >= 0 ? memo.casquette : 'magasin';
+      const zone = f.querySelector('#ph');
+      zone.insertAdjacentHTML('afterbegin', sceneBadge(sapin, cq));
+      const svg = zone.querySelector('svg');
+      const bouton = f.querySelector('#ph-b'), choix = f.querySelector('#ph-choix'), com = f.querySelector('#ph-com'), indice = f.querySelector('#ph-indice');
+      const refaire = f.querySelector('#ph-refaire'), fin = f.querySelector('#ph-fin'), fb = f.querySelector('.f-btn');
+      const live = svg.querySelector('#ph-live'), dec = svg.querySelector('#ph-dec');
+      const vit = () => zone.isConnected && !feuille.hidden;
+      // où en est la case (pour les essais) : pret, prise, choix, fin, ou occupe
+      let etat = 'occupe';
+      const poser = (e) => { etat = e; zone.dataset.etat = e; };
+      const dire = (t) => { com.textContent = t; if (t && vit()) com.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' }); };
       const montrer = (n) => svg.querySelectorAll('.etape').forEach((g) => g.classList.toggle('vu', g.dataset.e === String(n)));
-      const bombe = (k) => svg.querySelectorAll('.bombe').forEach((g) => g.classList.toggle('vu', Number(g.dataset.k) === k));
       const flash = () => { const e = f.querySelector('#ph-flash'); e.classList.remove('part'); void e.offsetWidth; e.classList.add('part'); };
-      const developper = (k, expr) => { svg.querySelector('#ph-p-' + k).innerHTML = photoBuste(expr) + photoBombe(k); svg.querySelector('.vignette[data-k="' + k + '"]').classList.add('prise'); };
-      let k = 0, occupe = false, prises = [];
+      const intrus = (q) => svg.querySelector('.intrus[data-q="' + q + '"]');
+      const dedans = new Set();
+      let rit = false;
+      const visage = () => { const r = dedans.size > 0; if (r !== rit) { rit = r; live.innerHTML = bustePhoto(r ? 'rit' : ''); } };
+      const entrer = (q) => {
+        const el = intrus(q); if (!el || dedans.has(q)) return;
+        dedans.add(q); el.classList.add('dedans'); el.style.transform = 'translate(0px,0px)';
+        const I = BADGE_INTRUS[q]; joue(I.son, 0.15, q === 'secretaire' ? 1 : undefined); dire(I.entre); visage();
+      };
+      const sortir = (q) => {
+        const el = intrus(q); if (!el || !dedans.has(q)) return;
+        dedans.delete(q); el.classList.remove('dedans'); el.style.transform = 'translate(' + BADGE_INTRUS[q].de[0] + 'px,' + BADGE_INTRUS[q].de[1] + 'px)';
+        visage();
+      };
+      let k = 0, prise = null, minuteurs = [];
+      const plus = (fn, s) => { minuteurs.push(setTimeout(() => { if (vit()) fn(); }, s * 1000)); };
+      const PRISES = BADGE_PRISES(libre);
+      const photos = [];
       function debut() {
-        k = 0; prises = []; occupe = false;
-        montrer(1); bombe(-1); live.innerHTML = photoBuste('neutre');
+        k = 0; photos.length = 0; minuteurs.forEach(clearTimeout); minuteurs = [];
+        [...dedans].forEach(sortir); rit = true; visage();
+        montrer(1); dec.classList.remove('part');
         svg.querySelectorAll('.vignette').forEach((v) => v.classList.remove('prise'));
-        poses.hidden = false; poses.querySelectorAll('.opt').forEach((b) => { b.disabled = false; });
-        refaire.hidden = true; com.textContent = ''; indice.hidden = false;
-        indice.textContent = 'Photo 1 sur 4. Choisis ta pose.';
+        choix.hidden = true; refaire.hidden = true; fin.hidden = true; fb.hidden = true; com.textContent = '';
+        indice.textContent = 'Photo 1 sur 4. Si quelqu’un entre dans le cadre, touche-le' + FIN + ': il sort.';
+        bouton.textContent = 'Prendre la photo'; bouton.hidden = false;
+        joue('gerard', 0.4, 13);
+        poser('pret');
       }
-      function bande(nouvelle) {
-        montrer(2);
-        const b = svg.querySelector('.bande');
-        if (nouvelle) { b.classList.remove('sort'); void b.getBoundingClientRect(); b.classList.add('sort'); }
-        poses.hidden = true; indice.hidden = true;
-        com.innerHTML = nouvelle ? 'Ta bande est prête.<span class="qui">Le comité a tout gâché. Comme prévu.</span>' : 'Ta bande, développée le 12.<span class="qui">Le comité a tout gâché. Comme prévu.</span>';
-        refaire.hidden = false;
-        const fb = f.querySelector('.f-btn'); fb.hidden = false; fb.classList.add('appear');
-      }
-      // déjà faite : la bande, tout de suite
-      const deja = Array.isArray(memo.photomaton) && memo.photomaton.length === 4 && memo.photomaton.every((p) => PH_POSES.some((x) => x[0] === p));
-      if (deja) { memo.photomaton.forEach((p, i) => developper(i, p)); bande(false); } else debut();
-      poses.querySelectorAll('.opt').forEach((b) => b.addEventListener('click', async () => {
-        if (occupe || k > 3) return;
-        occupe = true;
-        poses.querySelectorAll('.opt').forEach((x) => { x.disabled = true; });
-        const expr = b.dataset.p;
-        live.innerHTML = photoBuste(expr); bombe(-1); com.textContent = '';
+      // une prise : le compte à rebours ; ceux qui entrent ; ceux qu'elle sort reviennent (sauf au dernier moment) ; le flash
+      function prendre() {
+        if (etat !== 'pret') return;
+        poser('prise'); bouton.hidden = true;
+        prise = PRISES[k];
+        indice.textContent = 'Photo ' + (k + 1) + ' sur 4.' + (prise.tous ? '' : ' Touche ceux qui entrent dans le cadre.');
         joue('envoi');
-        for (const n of [3, 2, 1]) {
-          dec.textContent = String(n); dec.classList.remove('part'); void dec.getBoundingClientRect(); dec.classList.add('part');
-          joue('bip', 0, n === 1 ? 2 : 1);
-          await wait(620);
-        }
-        // la photo : le flash, et le comité qui s'en mêle
-        bombe(k); flash(); joue('flash'); joue(PH_BOMBES[k].son, 0.12, PH_BOMBES[k].son === 'rougit' ? 1 : undefined); buzz(15);
-        // Kiki, de dos : il boude depuis le 3 (elle a repris LA BOULE ; elle n'apparaît plus : Enzo, 06/12)
-        com.textContent = PH_BOMBES[k].dit + (k === 2 && memo.boule === 'elle' ? ' Il te boude depuis jeudi.' : '');
-        prises.push(expr); developper(k, expr);
+        prise.entrent.forEach(([q, t]) => plus(() => entrer(q), t));
+        [3, 2, 1].forEach((n, i) => plus(() => { dec.textContent = String(n); dec.classList.remove('part'); void dec.getBoundingClientRect(); dec.classList.add('part'); joue('bip', 0, n === 1 ? 2 : 1); }, 0.6 + i * 1.0));
+        plus(() => joue('charge'), 3.0);
+        // la dernière : Gérard éternue pile au flash (« a… a… » avant)
+        if (prise.tous) plus(() => joue('atchoum'), 2.98);
+        plus(clic, 3.6);
+      }
+      function clic() {
+        poser('occupe');
+        minuteurs.forEach(clearTimeout); minuteurs = [];
+        flash(); joue('flash'); buzz(15);
+        const qui = BADGE_ORDRE.filter((q) => dedans.has(q));
+        photos[k] = { qui, rit: qui.length > 0 };
+        svg.querySelector('#ph-p-' + k).innerHTML = photoBadge(qui, qui.length > 0, sapin, cq);
+        svg.querySelector('.vignette[data-k="' + k + '"]').classList.add('prise');
+        let t;
+        if (!qui.length) { t = 'Parfaite. Pas un sourire.'; joue('gerard', 0.5, 14); }
+        else if (qui.indexOf('gerard') >= 0) t = 'Tout le monde dans la cabine. Et Gérard éternue.';
+        else t = 'Raté' + FIN + ': ' + qui.map((q) => q === 'truffe' ? leTuteur(false) : BADGE_INTRUS[q].nom).join(', ').replace(/, ([^,]*)$/, ' et $1') + ' sur la photo. Et tu souris.';
+        dire(t);
         k++;
-        await wait(1700);
-        if (k < 4) {
-          bombe(-1); live.innerHTML = photoBuste('neutre');
-          indice.textContent = 'Photo ' + (k + 1) + ' sur 4. Choisis ta pose.';
-          poses.querySelectorAll('.opt').forEach((x) => { x.disabled = false; });
-          occupe = false;
+        setTimeout(() => {
+          if (!vit()) return;
+          if (k < 4) {
+            [...dedans].forEach(sortir);
+            indice.textContent = 'Photo ' + (k + 1) + ' sur 4.' + (k === 3 ? ' La dernière.' : '');
+            bouton.hidden = false; poser('pret');
+            return;
+          }
+          // les quatre photos sortent : elle choisit celle de son badge
+          [...dedans].forEach(sortir); indice.textContent = ''; joue('imprime');
+          setTimeout(() => { if (vit()) proposer(); }, 1500);
+        }, k < 4 ? 1900 : 2600);
+      }
+      // touché : celui qui est dans le cadre en sort (au dernier essai, ils sont trop nombreux). On cherche, sous le doigt,
+      // le plus en avant de ceux qui sont dans le cadre (avec une marge : un doigt n'est pas une souris)
+      const viseur = svg.querySelector('svg');
+      const sousLeDoigt = (cx, cy) => {
+        const m = viseur.getScreenCTM(); if (!m) return null;
+        const pt = viseur.createSVGPoint(); pt.x = cx; pt.y = cy;
+        const p = pt.matrixTransform(m.inverse());
+        return BADGE_ORDRE.slice().reverse().find((x) => {
+          if (!dedans.has(x)) return false;
+          const b = intrus(x).getBBox();
+          return p.x >= b.x - 10 && p.x <= b.x + b.width + 10 && p.y >= b.y - 10 && p.y <= b.y + b.height + 10;
+        }) || null;
+      };
+      zone.addEventListener('pointerdown', (e) => {
+        if (etat !== 'prise' || !prise) return;
+        const q = sousLeDoigt(e.clientX, e.clientY);
+        if (!q) return;
+        if (prise.tous) { dire('Ils sont trop nombreux.'); joue('pff'); return; }
+        sortir(q); joue('fwip'); buzz(8);
+        dire(BADGE_INTRUS[q].sort);
+        plus(() => { if (etat === 'prise') entrer(q); }, prise.retour);
+      });
+      // pour les essais (un clic sans pointeur) : sortir le premier qui est dans le cadre
+      zone.addEventListener('click', (e) => {
+        if (e.pointerType || e.detail || etat !== 'prise' || !prise || prise.tous) return;
+        const q = BADGE_ORDRE.find((x) => dedans.has(x)); if (!q) return;
+        sortir(q); joue('fwip'); dire(BADGE_INTRUS[q].sort); plus(() => { if (etat === 'prise') entrer(q); }, prise.retour);
+      });
+      function proposer() {
+        choix.innerHTML = '<p class="f-dit">Choisis la photo de ton badge.</p>' + photos.map((p, i) => '<button class="opt" type="button" data-i="' + i + '"><svg viewBox="0 0 200 200" aria-hidden="true">'
+          + photoBadge(p.qui, p.rit, sapin, cq) + '</svg>Photo ' + (i + 1) + '</button>').join('');
+        choix.hidden = false; choix.classList.add('appear');
+        choix.querySelectorAll('.opt').forEach((b) => b.addEventListener('click', () => choisir(Number(b.dataset.i))));
+        choix.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
+        poser('choix');
+      }
+      // 2. son badge (gardé : on le reverra), puis celui de Gérard
+      function badge(p, nouveau) {
+        montrer(2);
+        svg.querySelector('#bd-carte').innerHTML = carteBadge(photoBadge(p.qui, p.rit, sapin, cq), 'Clémence', ['Équipe de Noël', 'Salaire' + FIN + ': double'], '#e8453c');
+        svg.querySelector('#bd-carte-g g').innerHTML = carteBadge(photoGerard(), 'Gérard', ['Doyen', 'Contraint et forcé'], '#5b6479');
+        const c = svg.querySelector('#bd-carte'), g = svg.querySelector('#bd-carte-g');
+        c.classList.remove('vu'); g.classList.remove('vu'); void c.getBoundingClientRect(); c.classList.add('vu');
+        if (nouveau) { joue('badge'); dire(p.qui.length ? 'Ton badge. Le comité est dessus. Tu souris. Gérard refuse de regarder.' : 'Ton badge. Pas un sourire. Gérard est fier de toi.'); }
+        else dire('Ton badge, fait le 12.');
+      }
+      async function choisir(i) {
+        if (etat !== 'choix') return;
+        poser('occupe');
+        const p = photos[i];
+        choix.querySelectorAll('.opt').forEach((b) => { b.classList.toggle('choisi', Number(b.dataset.i) === i); b.disabled = true; });
+        memo.badge = { n: i + 1, qui: p.qui.slice(), rit: p.rit }; sauver();
+        joue('toc'); buzz([10, 40, 10]);
+        await wait(600); if (!vit()) return;
+        choix.hidden = true;
+        badge(p, true);
+        await wait(2600); if (!vit()) return;
+        svg.querySelector('#bd-carte-g').classList.add('vu'); joue('atchoum'); joue('gerard', 0.9, 7);
+        dire('Et celui de Gérard. Pris en plein éternuement. Contraint et forcé.');
+        await wait(2600); if (!vit()) return;
+        finir();
+      }
+      function finir() {
+        f.querySelector('#ph-fin-t').textContent = libre ? '«' + FIN + 'Belle photo. Gérard n’est pas d’accord.' + FIN + '»' : '«' + FIN + 'Je l’ai vue. Depuis les toilettes.' + FIN + '»';
+        fin.hidden = false; fin.classList.add('appear'); joue('bulle');
+        refaire.hidden = false;
+        fb.hidden = false; fb.classList.add('appear');
+        setTimeout(() => { if (vit()) fb.scrollIntoView({ block: 'end', behavior: reduce ? 'auto' : 'smooth' }); }, 300);
+        poser('fin');
+      }
+      bouton.addEventListener('click', prendre);
+      refaire.addEventListener('click', () => { joue('clac'); debut(); });
+      // déjà fait : son badge, tout de suite (et « Refaire les photos »)
+      const b0 = memo.badge;
+      if (b0 && Array.isArray(b0.qui)) { badge({ qui: b0.qui.filter((q) => BADGE_INTRUS[q]), rit: !!b0.rit }, false); svg.querySelector('#bd-carte-g').classList.add('vu'); finir(); }
+      else debut();
+    },
+  };
+
+  /* casier n°13 : le bar à sieste. Il existe : au fond du magasin. Elle a droit à une sieste, à une condition : que tout
+     le monde dorme. Chacun s'endort à sa façon : Gérard, si on lui retire ses lunettes (il s'éteint net, sa lampe aussi) ;
+     le tuteur, si on lui gratte le ventre (des cercles) ; Kiki, caressé dans le sens du poil (plus longtemps s'il boude
+     depuis le 3) ; le secrétaire, sa casquette du 2 baissée sur les yeux. Skouat dort déjà. Puis le silence… et tout le
+     comité ronfle en chœur, Skouat en soliste. Elle dort quand même : neuf heures. Coma. Son choix (memo.sieste) :
+     « Encore cinq minutes » (le 14, elle jouera depuis son hamac) ou « Debout ». Le cadeau : un masque de nuit brodé COMA. */
+  const SI_CQ = { magasin: 'sa casquette', bob: 'son bob', lutin: 'son bonnet', chad: 'sa casquette' };
+  const SI_ORDRE = ['gerard', 'chien', 'kiki', 'secretaire'];
+  // Kiki couché en boule de pain, la tête à gauche (le bas de son corps en 0,0) ; yeux : 'ouverts', 'mi' ou 'fermes' ;
+  // dos : il boude depuis le 3, tourné vers le mur (on ne voit que l'arrière de sa tête)
+  function kikiCouche(yeux, dos) {
+    const face = '<path d="M-23.5 -24L-25.5 -37L-16 -28.5ZM-7 -27L-4.5 -37.5L-1.5 -24Z" fill="#16151b"/><path d="M-22.6 -26.6L-23.6 -33.4L-18.6 -29ZM-6.4 -28.6L-4.6 -34L-3 -27Z" fill="#3b2e3c"/>'
+      + '<circle cx="-15" cy="-19" r="10.5" fill="#16151b"/>'
+      + (yeux === 'fermes' ? '<path d="M-22 -19.4Q-19.5 -17.2 -17 -19.4M-13 -19.4Q-10.5 -17.2 -8 -19.4" stroke="#d9e04f" stroke-width="1.3" fill="none" stroke-linecap="round"/>'
+        : yeux === 'mi' ? '<path d="M-22.3 -19.6Q-19.5 -15.8 -16.7 -19.6ZM-13.3 -19.6Q-10.5 -15.8 -7.7 -19.6Z" fill="#d9e04f"/><path d="M-22.5 -19.6H-16.5M-13.5 -19.6H-7.5" stroke="#0d0d10" stroke-width="1.1" stroke-linecap="round"/>'
+        : '<ellipse cx="-19.5" cy="-19.6" rx="2.8" ry="3.2" fill="#d9e04f"/><ellipse cx="-19.5" cy="-19.6" rx=".9" ry="2.6" fill="#0d0d10"/><circle cx="-18.6" cy="-20.8" r=".7" fill="#fff"/>'
+          + '<ellipse cx="-10.5" cy="-19.6" rx="2.8" ry="3.2" fill="#d9e04f"/><ellipse cx="-10.5" cy="-19.6" rx=".9" ry="2.6" fill="#0d0d10"/><circle cx="-9.6" cy="-20.8" r=".7" fill="#fff"/>')
+      + '<path d="M-16.2 -14.8H-13.8L-15 -13.4Z" fill="#e89aac"/><path d="M-19.6 -14.2L-28 -15.2M-19.6 -12.8L-28 -11.8M-10.4 -14.2L-2 -15.2M-10.4 -12.8L-2 -11.8" stroke="#8d8a99" stroke-width=".6" stroke-linecap="round"/>';
+    const nuque = '<path d="M-23 -24L-25 -36L-16 -28ZM-7.4 -26.6L-5 -37L-1.6 -24.4Z" fill="#16151b"/><circle cx="-15" cy="-19" r="10.2" fill="#16151b"/>'
+      + '<path d="M-19 -15.6Q-15 -13.8 -11 -15.6" stroke="#34323f" stroke-width="1.6" fill="none" stroke-linecap="round"/>';
+    return '<g' + (dos ? ' transform="scale(-1 1)"' : '') + '>'
+      + '<path d="M18 -5Q30 -3 26 4Q20 8 4 5" stroke="#16151b" stroke-width="4.6" fill="none" stroke-linecap="round"/>'
+      + '<ellipse cx="3" cy="-9" rx="19" ry="10" fill="#16151b"/><path d="M-6 -17Q6 -20 16 -14" stroke="#34323f" stroke-width="1.6" fill="none" stroke-linecap="round"/>'
+      + '<ellipse cx="-17" cy="-1.6" rx="4.6" ry="2.6" fill="#16151b"/><ellipse cx="-8.4" cy="-1.2" rx="4.6" ry="2.6" fill="#16151b"/>'
+      + (dos ? nuque : face) + '</g>';
+  }
+  // le tuteur sur le dos, les pattes en l'air, la tête à l'envers, à gauche (le milieu de son corps en 0,0 ; son ventre
+  // blanc en 4,-5) ; ses paupières et sa langue suivent les classes du groupe : ch-un (un œil fermé), ch-dort
+  function chienDos() {
+    const pau = (cx, c, cls) => '<g class="pau ' + cls + '"><ellipse cx="' + cx + '" cy="-2.5" rx="2.4" ry="2.2" fill="' + c + '"/>'
+      + '<path d="M' + r1(cx - 2.1) + ' -2.6Q' + cx + ' -.9 ' + r1(cx + 2.1) + ' -2.6" stroke="#11141a" stroke-width=".9" fill="none" stroke-linecap="round"/></g>';
+    return '<g class="ch-queue"><path d="M34 4Q50 4 54 -8" stroke="#9aa3b0" stroke-width="6.4" fill="none" stroke-linecap="round"/><path d="M53 -5Q55 -9 54 -12" stroke="#f7f3ea" stroke-width="5.4" stroke-linecap="round"/></g>'
+      + '<path d="M30 -4Q40 -16 38 -26" stroke="#8f98a6" stroke-width="8" fill="none" stroke-linecap="round"/><ellipse cx="38" cy="-28.5" rx="5.6" ry="4" fill="#f7f3ea"/>'
+      + '<g class="ch-patte"><path d="M20 -8Q28 -22 24 -32" stroke="#9aa3b0" stroke-width="8" fill="none" stroke-linecap="round"/><ellipse cx="24" cy="-34.5" rx="5.6" ry="4" fill="#f7f3ea"/></g>'
+      + '<ellipse cx="0" cy="0" rx="38" ry="15" fill="#9aa3b0"/><ellipse cx="-8" cy="8" rx="16" ry="6.4" fill="#2b2f38" opacity=".85"/><ellipse cx="22" cy="7" rx="9" ry="5.4" fill="#5d6573"/>'
+      + '<ellipse cx="4" cy="-5" rx="24" ry="9" fill="#f7f3ea"/><ellipse cx="6" cy="-6" rx="10" ry="3.6" fill="#f6dde0" opacity=".7"/>'
+      + '<g class="ch-avant"><path d="M-20 -8Q-26 -20 -21 -27" stroke="#9aa3b0" stroke-width="7.4" fill="none" stroke-linecap="round"/><ellipse cx="-20" cy="-29.4" rx="5" ry="3.8" fill="#f7f3ea"/>'
+      + '<path d="M-9 -10Q-12 -22 -5 -27" stroke="#8f98a6" stroke-width="7.4" fill="none" stroke-linecap="round"/><ellipse cx="-3.4" cy="-28.6" rx="5" ry="3.8" fill="#f7f3ea"/></g>'
+      + '<g transform="translate(-44 2) rotate(160)"><use href="#ch-jp-tete" xlink:href="#ch-jp-tete" x="-25" y="-25" width="50" height="50"/>' + pau(-5.25, '#9aa3b0', 'pau-g') + pau(5.25, '#2b2f38', 'pau-d') + '</g>'
+      + '<path class="langue" d="M-48 -6Q-53 -18 -46 -21Q-40 -19 -42 -8Z" fill="#f28fa0" stroke="#d8607a" stroke-width="1"/>';
+  }
+  // le bar à sieste (360 × 300) : le mur étoilé, l'enseigne, la carte des siestes, l'horloge, la lampe de Gérard ; au milieu
+  // le hamac (elle, son plaid ou sa couverture, ses chaussons du 10, son badge du 12, Skouat qui dort à ses pieds) ; à gauche
+  // le secrétaire dans un pouf (sa casquette du 2), à droite Gérard dans son fauteuil, devant le tuteur sur le dos et Kiki
+  // o : { boude, plaid ('kiki' : Kiki dort sur le plaid du 3 ; 'elle' : il est sur elle ; '' : ni l'un ni l'autre), cq, badge, chaussons }
+  function sceneSieste(o) {
+    const defs = '<defs><linearGradient id="si-mur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c3766"/><stop offset="1" stop-color="#1b2347"/></linearGradient>'
+      + '<radialGradient id="si-lueur"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".55"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient>'
+      + '<pattern id="si-rayures" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#f2cf3b"/><rect width="5" height="10" fill="#fff6d6"/></pattern>'
+      + '<pattern id="si-tartan" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#b8423a"/><rect y="5" width="16" height="6" fill="#2f5d45" opacity=".75"/>'
+      + '<rect x="5" width="6" height="16" fill="#2f5d45" opacity=".6"/><rect y="7.5" width="16" height="1" fill="#f2e3b6" opacity=".8"/><rect x="7.5" width="1" height="16" fill="#f2e3b6" opacity=".7"/></pattern></defs>';
+    const etoiles = [[28, 22], [62, 12], [96, 30], [262, 18], [344, 28], [100, 74], [128, 52], [236, 54], [214, 92], [152, 86], [344, 92], [266, 102], [40, 136], [334, 148], [118, 118], [250, 128]]
+      .map(([x, y], i) => '<circle class="' + (i % 2 ? 'etoile' : '') + '" cx="' + x + '" cy="' + y + '" r="' + (i % 3 ? 1.2 : 1.6) + '" fill="#dfe6ff" opacity=".7"/>').join('');
+    const fond = '<rect width="360" height="250" fill="url(#si-mur)"/>' + etoiles
+      + '<rect y="246" width="360" height="4" fill="#4a3d66"/><rect y="250" width="360" height="50" fill="#3b2f52"/><path d="M0 266H360M0 284H360" stroke="#33284a" stroke-width="1.5"/>'
+      + '<ellipse cx="150" cy="279" rx="116" ry="15" fill="#7d5a8f"/><ellipse cx="150" cy="279" rx="104" ry="11" fill="none" stroke="#f2cf3b" stroke-width="1.3" stroke-dasharray="4 4" opacity=".8"/>';
+    // la carte des siestes (Coma : entourée à la fin)
+    const carte = '<g transform="rotate(-3 49 84)"><path d="M49 33L37 44M49 33L61 44" stroke="#c9a24a" stroke-width="1.2"/><circle cx="49" cy="33" r="2" fill="#c9a24a"/>'
+      + '<rect x="10" y="44" width="78" height="82" rx="4" fill="#26342e" stroke="#8a5a3b" stroke-width="4"/>'
+      + '<text x="49" y="61" text-anchor="middle" font-family="Caveat,cursive" font-weight="700" font-size="15" fill="#f4f1e6">La carte</text><path d="M22 66H76" stroke="#f4f1e6" stroke-width=".8" opacity=".5"/>'
+      + '<g font-family="Caveat,cursive" font-weight="600" font-size="12" fill="#e9e6da"><text x="17" y="81">Flash</text><text x="81" y="81" text-anchor="end">20 min</text>'
+      + '<text x="17" y="97">Royale</text><text x="81" y="97" text-anchor="end">1 h</text><text x="17" y="114">Coma</text><text x="81" y="114" text-anchor="end">9 h</text></g>'
+      + '<path id="si-coma" d="M14 110A35 9.5 0 1 1 84 110A35 9.5 0 1 1 14 110" fill="none" stroke="#f2cf3b" stroke-width="2" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></g>';
+    // l'horloge (13 h) : neuf heures passeront d'un coup
+    const horloge = '<circle cx="300" cy="60" r="20" fill="#fbfaf6" stroke="#8a5a3b" stroke-width="3"/>'
+      + Array.from({ length: 12 }, (_, i) => { const a = i * Math.PI / 6, r0 = i % 3 ? 15.5 : 13.5; return '<path d="M' + r1(300 + r0 * Math.sin(a)) + ' ' + r1(60 - r0 * Math.cos(a)) + 'L' + r1(300 + 17.5 * Math.sin(a)) + ' ' + r1(60 - 17.5 * Math.cos(a)) + '" stroke="#1e2944" stroke-width="' + (i % 3 ? 1 : 1.8) + '"/>'; }).join('')
+      + '<g id="si-h" style="transform-origin:300px 60px;transform:rotate(30deg)"><path d="M300 61V50" stroke="#1e2944" stroke-width="2.6" stroke-linecap="round"/></g>'
+      + '<g id="si-m" style="transform-origin:300px 60px;transform:rotate(0deg)"><path d="M300 62V45" stroke="#1e2944" stroke-width="1.7" stroke-linecap="round"/></g>'
+      + '<circle cx="300" cy="60" r="1.9" fill="#e8453c"/>'
+      + '<g id="si-plus9"><rect x="279" y="85" width="42" height="15" rx="7.5" fill="#f2cf3b"/><text x="300" y="96" text-anchor="middle" font-family="Figtree,Arial,sans-serif" font-weight="900" font-size="9.4" fill="#1e2944">+' + FIN + '9 h</text></g>';
+    // la lampe de Gérard (elle s'éteindra avec lui)
+    const lampe = '<circle id="si-halo" cx="340" cy="128" r="36" fill="url(#si-lueur)"/><path d="M334 110h12v5h-12z" fill="#8a5a3b"/><path id="si-abat" d="M329 128Q340 106 351 128Z" fill="#f6e7b8"/>';
+    // le hamac, entre deux poteaux
+    const poteaux = [102, 260].map((x) => '<rect x="' + (x - 4) + '" y="96" width="8" height="154" rx="3" fill="#8a5a3b"/><rect x="' + (x - 6) + '" y="91" width="12" height="6" rx="2" fill="#6f4630"/><rect x="' + (x - 8) + '" y="244" width="16" height="6" rx="2" fill="#6f4630"/>').join('')
+      + '<path d="M102 100L120 145M102 100L122 150M102 100L125 154M260 100L242 145M260 100L240 150M260 100L237 154" stroke="#e8dcc0" stroke-width="1.3"/>';
+    const frange = Array.from({ length: 13 }, (_, i) => { const t = (i + 1) / 14, x = (1 - t) * (1 - t) * 122 + 2 * t * (1 - t) * 181 + t * t * 240, y = (1 - t) * (1 - t) * 150 + 2 * t * (1 - t) * 218 + t * t * 150; return 'M' + r1(x) + ' ' + r1(y) + 'l' + r1((x - 181) * 0.04) + ' 6'; }).join('');
+    const pieds = [[234, 145, -40], [242, 151, -30]].map(([x, y, r]) => '<g transform="translate(' + x + ' ' + y + ') rotate(' + r + ')">'
+      + (o.chaussons ? '<ellipse rx="8.4" ry="5" fill="#c9a98a" stroke="#a98a6c" stroke-width="1"/><g fill="#fbf6ee" stroke="#e5d9c7" stroke-width=".8"><circle cx="-7" cy="-3" r="2.8"/><circle cx="-8" cy="1" r="2.8"/><circle cx="-6" cy="4" r="2.6"/></g>'
+        : '<ellipse rx="8" ry="4.6" fill="#f4f1ea" stroke="#c9c2b6" stroke-width="1"/><path d="M-3 -4.4V4.4" stroke="#f2cf3b" stroke-width="2.4"/>') + '</g>').join('');
+    const couverture = o.plaid === 'elle' ? ['url(#si-tartan)', '#7d2a24'] : ['#9ec0e8', '#5b7fb0'];
+    const badge = o.badge ? '<g transform="translate(184 158) rotate(9) scale(.22)">' + carteBadge(photoBadge(o.badge.qui.filter((q) => BADGE_INTRUS[q]), !!o.badge.rit, false, o.cq), 'Clémence', ['Équipe de Noël', 'Salaire' + FIN + ': double'], '#e8453c') + '</g>' : '';
+    const hamac = '<g class="hamac">'
+      + '<path d="M122 150Q181 190 240 150Q181 218 122 150Z" fill="url(#si-rayures)" stroke="#b8961a" stroke-width="1"/><path d="' + frange + '" stroke="#e2bd2e" stroke-width="1.6" stroke-linecap="round"/>'
+      + '<path d="M124 158Q122 148 134 147Q150 146 156 152Q158 160 146 162Q130 163 124 158Z" fill="#f4f1ea" stroke="#d8cfbd" stroke-width="1"/>'
+      + '<g id="si-tete" transform="translate(146 148) rotate(-22) scale(.58)">' + teteC('') + '</g>'
+      + '<g id="si-bras" style="display:none"><path d="M156 160L142 130M166 159L176 128" stroke="#f1e9db" stroke-width="7" stroke-linecap="round"/><circle cx="141" cy="127" r="3.8" fill="#f3d0b2"/><circle cx="177" cy="125" r="3.8" fill="#f3d0b2"/></g>'
+      + '<path d="M150 162Q166 146 194 150Q220 153 236 146L241 156Q208 181 154 174Z" fill="' + couverture[0] + '" stroke="' + couverture[1] + '" stroke-width="1.2"/>'
+      + '<path d="M153 165Q170 151 196 155Q219 158 236 151" stroke="#fff" stroke-opacity=".35" stroke-width="2" fill="none"/>'
+      + pieds + badge
+      + '<g class="dormeur" data-q="skouat"><rect x="168" y="112" width="50" height="42" fill="#fff" fill-opacity="0"/><use href="#skouat-dort" xlink:href="#skouat-dort" x="172" y="120" width="42" height="34"/></g>'
+      + '</g>';
+    // Gérard, dans son fauteuil (ses lunettes à part : on les lui retire)
+    const gerard = '<g class="dormeur" data-q="gerard"><rect x="266" y="140" width="94" height="112" fill="#fff" fill-opacity="0"/>'
+      + '<path d="M282 238V170Q282 150 302 150H328Q348 150 348 170V238Z" fill="#7a3b46"/><path d="M289 234V174Q289 158 304 158H326Q341 158 341 174V234Z" fill="#8e4855"/>'
+      + '<g transform="translate(315 197) scale(.72)">' + GERARD_CORPS + '<g id="si-g-tete">' + teteG('non', true) + '</g><g id="si-lun">' + LUNETTES_G + '</g></g>'
+      + '<rect x="276" y="228" width="78" height="20" rx="6" fill="#6b3240"/><rect x="271" y="202" width="15" height="44" rx="7" fill="#8e4855"/><rect x="344" y="202" width="15" height="44" rx="7" fill="#8e4855"/>'
+      + '<rect x="280" y="246" width="6" height="6" fill="#4a2a20"/><rect x="344" y="246" width="6" height="6" fill="#4a2a20"/></g>';
+    // le secrétaire, enfoncé dans un pouf ; sa casquette du 2 (on la lui baisse sur les yeux)
+    const secretaire = '<g class="dormeur" data-q="secretaire"><rect x="0" y="136" width="94" height="118" fill="#fff" fill-opacity="0"/>'
+      + '<path d="M8 252Q0 214 20 198Q46 184 74 198Q92 214 86 252Z" fill="#e2b33c"/><path d="M22 204Q44 194 66 202" stroke="#f2cf3b" stroke-width="5" fill="none" stroke-linecap="round"/>'
+      + '<g transform="translate(46 262) scale(.46)">' + corpsE('', 'si-ec') + '</g>'
+      + (o.cq === 'chad' ? '<use href="#lunettes-chad" xlink:href="#lunettes-chad" x="23" y="152.5" width="46" height="46"/>' : '')
+      + '<path d="M2 252Q4 230 46 233Q88 230 90 252Q88 264 46 264Q4 264 2 252Z" fill="#f2cf3b"/><path d="M14 240Q46 232 78 240" stroke="#f8e27a" stroke-width="3" fill="none" stroke-linecap="round"/>'
+      + '<g id="si-cq"><use href="#cq-' + o.cq + '" xlink:href="#cq-' + o.cq + '" x="28.5" y="145.2" width="37.7" height="27.6"/></g></g>';
+    // le tuteur, sur le dos sur le tapis ; Kiki, sur son plaid (s'il l'a gardé, le 3) ou sur un coussin
+    const chien = '<g class="dormeur" data-q="chien"><rect x="48" y="214" width="130" height="72" fill="#fff" fill-opacity="0"/><g transform="translate(118 262)"><g id="si-ch">' + chienDos() + '</g></g></g>';
+    const coussin = o.plaid === 'kiki'
+      ? '<path d="M208 288Q204 272 216 270H266Q278 272 274 288Z" fill="url(#si-tartan)" stroke="#7d2a24" stroke-width="1.4"/><path d="M212 279H270" stroke="#7d2a24" stroke-width="1" opacity=".5"/>'
+      : '<ellipse cx="241" cy="281" rx="33" ry="9.5" fill="#5f7fb8"/><ellipse cx="241" cy="278" rx="29" ry="6.5" fill="#7a9ad0"/>';
+    const kiki = '<g class="dormeur" data-q="kiki"><rect x="200" y="226" width="84" height="66" fill="#fff" fill-opacity="0"/>' + coussin
+      + '<g transform="translate(242 276)"><g id="si-k">' + kikiCouche('ouverts', o.boude) + '</g></g></g>';
+    // les z de chacun, au-dessus de sa tête
+    const zz = (q, x, y) => '<g class="zz-s' + (q === 'skouat' ? ' vu' : '') + '" data-q="' + q + '" pointer-events="none"><g class="zz-in" style="transform-origin:' + x + 'px ' + y + 'px">'
+      + '<g transform="translate(' + x + ' ' + y + ')" fill="#eef3ff" stroke="#141a36" stroke-width="2.8" paint-order="stroke" stroke-linejoin="round" font-family="Fraunces,Georgia,serif" font-style="italic" font-weight="800">'
+      + '<text x="0" y="0" font-size="18">z</text><text x="11" y="-12" font-size="14">z</text><text x="20" y="-23" font-size="11">z</text></g></g></g>';
+    const nuit = '<rect id="si-nuit" width="360" height="300" fill="#060a1f" pointer-events="none" style="opacity:0"/>';
+    const neon = '<g pointer-events="none"><rect x="108" y="7" width="144" height="29" rx="14.5" fill="#141a36" stroke="#3a4677" stroke-width="2"/>'
+      + '<path d="M128 13.6A8 8 0 1 0 134.4 28A6.4 6.4 0 1 1 128 13.6Z" fill="#f2cf3b"/>'
+      + '<g font-family="Figtree,Arial,sans-serif" font-weight="900" font-size="11.6" letter-spacing="1.4" text-anchor="middle"><text x="188" y="26" fill="none" stroke="#6fb2ff" stroke-width="3.4" opacity=".4">BAR À SIESTE</text><text x="188" y="26" fill="#dcefff">BAR À SIESTE</text></g></g>';
+    // le cadeau : un masque de nuit, brodé « COMA »
+    const cadeau = '<g class="cadeau-s" id="si-cadeau" pointer-events="none"><rect width="360" height="300" fill="#0c0816" opacity=".8"/>'
+      + '<g class="masque-s"><path d="M108 116Q82 108 66 122M252 116Q278 108 294 122" stroke="#f2cf3b" stroke-width="5" fill="none" stroke-linecap="round"/>'
+      + '<path d="M108 120C106 100 126 92 148 94C164 95 174 102 180 110C186 102 196 95 212 94C234 92 254 100 252 120C250 140 236 150 214 148C198 147 188 140 180 132C172 140 162 147 146 148C124 150 110 140 108 120Z" fill="#1e2944" stroke="#c9a24a" stroke-width="2.6"/>'
+      + '<path d="M113 120C112 104 128 98 148 99C162 100 172 106 180 115C188 106 198 100 212 99C232 98 248 104 247 120" fill="none" stroke="#3a4a7a" stroke-width="2" stroke-dasharray="2 2.4"/>'
+      + '<g font-family="Fraunces,Georgia,serif" font-style="italic" font-weight="800" font-size="26" letter-spacing="2" text-anchor="middle"><text x="181" y="131" fill="#f2cf3b">COMA</text>'
+      + '<text x="181" y="131" fill="none" stroke="#fff6c8" stroke-width=".8" stroke-dasharray="1.6 1.4">COMA</text></g>'
+      + '<g fill="#f2cf3b" font-family="Fraunces,Georgia,serif" font-style="italic" font-weight="800"><text x="228" y="108" font-size="10">z</text><text x="236" y="101" font-size="7.6">z</text></g>'
+      + '<use href="#citron" xlink:href="#citron" x="118" y="100" width="20" height="20"/></g>'
+      + '<g class="etiq-s" id="si-etiq"><g transform="translate(130 170) rotate(-4)"><rect width="100" height="30" rx="3" fill="#ffe14d" stroke="#d6b21a" stroke-width="1"/>'
+      + '<text x="50" y="12.6" text-anchor="middle" font-family="Figtree,Arial,sans-serif" font-weight="900" font-size="7.8" fill="#1e2944">Offert par le bar à sieste.</text>'
+      + '<text x="50" y="23.6" text-anchor="middle" font-family="Figtree,Arial,sans-serif" font-weight="700" font-size="6.8" fill="#1e2944">Formule Coma · 9 h</text></g></g></g>';
+    return '<svg viewBox="0 0 360 300" aria-hidden="true">' + defs + fond + carte + horloge + lampe + poteaux + hamac + gerard + secretaire + chien + kiki + nuit
+      + zz('gerard', 332, 172) + zz('chien', 140, 230) + zz('kiki', o.boude ? 262 : 212, 244) + zz('secretaire', 62, 148) + zz('skouat', 208, 122) + zz('elle', 150, 128)
+      + neon + cadeau + '</svg>';
+  }
+  // son ouverture : une berceuse sort du casier, la lumière baisse, un hamac se déroule et se balance
+  async function ouvertureSieste(b) {
+    b.classList.add('sieste-o');
+    buzz([8, 90, 8]);
+    joue('berceuse'); joue('hamac', 1.2);
+    let el = null;
+    if (!reduce) {
+      const frange = Array.from({ length: 13 }, (_, i) => { const t = (i + 1) / 14, x = (1 - t) * (1 - t) * 30 + 2 * t * (1 - t) * 130 + t * t * 230, y = (1 - t) * (1 - t) * 40 + 2 * t * (1 - t) * 132 + t * t * 40; return 'M' + r1(x) + ' ' + r1(y) + 'l' + r1((x - 130) * 0.04) + ' 8'; }).join('');
+      el = document.createElement('div');
+      el.className = 'sieste-ecran'; el.setAttribute('aria-hidden', 'true');
+      el.innerHTML = '<i class="voile-s"></i>'
+        + [[12, 14], [30, 8], [58, 16], [82, 9], [20, 30], [70, 26], [88, 34], [44, 22]].map(([x, y], i) => '<i class="etoile-s" style="left:' + x + '%;top:' + y + '%;animation-delay:' + (i * 0.23).toFixed(2) + 's"></i>').join('')
+        + '<svg class="lune-s" viewBox="0 0 40 40" aria-hidden="true"><path d="M26 4A17 17 0 1 0 36 30A13 13 0 1 1 26 4Z" fill="#f2e2a6"/></svg>'
+        + ['♪', '♫', '♪'].map((n, i) => '<i class="note-s" style="animation-delay:' + (0.2 + i * 0.45).toFixed(2) + 's;--dx:' + [-26, 18, -6][i] + 'px">' + n + '</i>').join('')
+        + '<div class="hamac-o"><svg viewBox="0 0 260 130" aria-hidden="true"><defs><pattern id="si-o-ray" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#f2cf3b"/><rect width="6" height="12" fill="#fff6d6"/></pattern></defs>'
+        + '<g class="balance"><path d="M30 40L52 -420M30 40L40 -420M230 40L208 -420M230 40L220 -420" stroke="#e8dcc0" stroke-width="1.6"/>'
+        + '<g class="deroule"><path d="M30 40Q130 92 230 40Q130 132 30 40Z" fill="url(#si-o-ray)" stroke="#b8961a" stroke-width="1.2"/><path d="' + frange + '" stroke="#e2bd2e" stroke-width="2" stroke-linecap="round"/>'
+        + '<path d="M40 52Q38 40 54 40Q74 39 82 47Q84 57 68 59Q48 61 40 52Z" fill="#f4f1ea" stroke="#d8cfbd" stroke-width="1.2"/></g></g></svg></div>';
+      document.body.appendChild(el);
+      const r = el.getBoundingClientRect(), W = Math.round(r.width || innerWidth), H = Math.round(r.height || innerHeight);
+      const c = b.getBoundingClientRect(), cx = c.left - r.left + c.width / 2, cy = c.top - r.top + c.height / 2;
+      el.querySelectorAll('.note-s').forEach((n) => { n.style.left = Math.round(cx - 9) + 'px'; n.style.top = Math.round(cy - 22) + 'px'; });
+      // le hamac fait 260 px de large ; son milieu, en haut (130, 40), part du casier et va au milieu de l'écran
+      const h = el.querySelector('.hamac-o');
+      const pose = (x, y, s, t) => { h.style.transition = t || 'none'; h.style.transformOrigin = '130px 40px'; h.style.transform = 'translate(' + Math.round(x - 130) + 'px,' + Math.round(y - 40) + 'px) scale(' + s + ')'; };
+      pose(cx, cy, 0.15);
+      void el.offsetWidth;
+      el.classList.add('vu');
+      setTimeout(() => { if (el.isConnected) { pose(W / 2, H * 0.42, 1, 'transform .7s cubic-bezier(.2,.9,.3,1)'); el.querySelector('.deroule').classList.add('part'); } }, 450);
+      setTimeout(() => { if (el.isConnected) el.querySelector('.balance').classList.add('part'); }, 1150);
+    }
+    await wait(2700);
+    if (el) { el.classList.add('fin'); setTimeout(() => el.remove(), 750); }
+    setTimeout(() => b.classList.remove('sieste-o'), 2900);
+  }
+  CASES[13] = {
+    // la veille, le casier s'agite : il respire, et des z s'en échappent
+    teaser: { cls: 'sieste', son: [['ronfle']], dit: 'Demain. Chut, ça dort.', annonce: 'Le casier n°13 ronfle.' },
+    // il s'ouvre sur une berceuse : la lumière baisse, un hamac se déroule
+    ouverture: (b) => ouvertureSieste(b),
+    icone: '<svg viewBox="0 0 100 90" aria-hidden="true"><path d="M16 42Q8 38 3 46M84 42Q92 38 97 46" stroke="#f2cf3b" stroke-width="4" fill="none" stroke-linecap="round"/>'
+      + '<path d="M14 44C12 30 26 26 38 27C44 28 48 31 50 35C52 31 56 28 62 27C74 26 88 30 86 44C84 56 74 60 64 59C57 58 53 55 50 51C47 55 43 58 36 59C26 60 16 56 14 44Z" fill="#1e2944" stroke="#c9a24a" stroke-width="2"/>'
+      + '<text x="50" y="49" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-style="italic" font-weight="800" font-size="13" fill="#f2cf3b">COMA</text></svg>',
+    html: '<div class="f-sur">Casier n°13 · dimanche 13 décembre</div>'
+      + '<h2 class="f-titre" id="f-titre">Le bar à sieste</h2>'
+      + '<p class="f-dit">Il existe. Au fond du magasin. Tu as droit à une sieste, à une condition' + FIN + ': que tout le monde dorme.</p>'
+      + '<div class="si" id="si" data-etat="occupe"></div>'
+      + '<p class="indice" id="si-indice"></p>'
+      + '<div class="si-choix" id="si-choix" hidden><p class="f-dit">Pas de réveil, au bar à sieste.</p><div class="options">'
+      + '<button class="opt" type="button" data-c="encore">😴 Encore cinq minutes</button><button class="opt" type="button" data-c="debout">☀️ Debout</button></div></div>'
+      + '<p class="com" id="si-com"></p>'
+      + '<div class="vente" id="si-fin" hidden><svg class="av" viewBox="0 0 100 100" aria-hidden="true"><use href="#av-enzo" xlink:href="#av-enzo"/></svg>'
+      + '<p><small>Le secrétaire, en dormant</small><span id="si-fin-t"></span></p></div>'
+      + '<button class="f-btn" type="button" hidden>Au boulot</button>',
+    apres(f) {
+      // ses choix d'avant : Kiki boude depuis le 3 (tourné vers le mur : il faut plus de caresses), et le plaid (à Kiki, ou
+      // sur elle) ; la casquette du 2 (sur les yeux du secrétaire) ; le nom du tuteur (le 4) ; ses chaussons du 10 ; son badge du 12
+      const boude = memo.boule === 'elle', plaid = memo.boule === 'kiki' ? 'kiki' : memo.boule === 'elle' ? 'elle' : '';
+      const cq = ['magasin', 'bob', 'lutin', 'chad'].indexOf(memo.casquette) >= 0 ? memo.casquette : 'magasin';
+      const badge = memo.badge && Array.isArray(memo.badge.qui) ? memo.badge : null;
+      const zone = f.querySelector('#si');
+      zone.innerHTML = sceneSieste({ boude, plaid, cq, badge, chaussons: !!memo.talons });
+      const svg = zone.querySelector('svg');
+      const $s = (s) => svg.querySelector(s);
+      const choix = f.querySelector('#si-choix'), com = f.querySelector('#si-com'), indice = f.querySelector('#si-indice');
+      const fin = f.querySelector('#si-fin'), fb = f.querySelector('.f-btn');
+      const vit = () => zone.isConnected && !feuille.hidden;
+      // où en est la case (pour les essais) : dodo (elle les endort), choix, fin, ou occupe
+      let etat = 'occupe';
+      const poser = (e) => { etat = e; zone.dataset.etat = e; };
+      // la phrase sous la scène reste à l'écran, même sur un téléphone moins haut
+      const dire = (t) => { com.textContent = t; if (t && vit()) com.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' }); };
+      const bulles = [];
+      const bulle = (t, x, y, qui, q) => {
+        const b = document.createElement('div'); b.className = 'tal-voix'; b.textContent = t;
+        if (qui) { const s = document.createElement('small'); s.textContent = qui; b.appendChild(s); }
+        if (x < 0) { b.classList.add('d'); b.style.right = (-x) + '%'; } else b.style.left = x + '%';
+        b.style.top = y + '%'; if (q) b.style.setProperty('--q', q);
+        zone.appendChild(b); bulles.push(b);
+      };
+      const effacer = () => { bulles.splice(0).forEach((b) => b.remove()); };
+      const rejoue = (el, c) => { el.classList.remove(c); void el.getBoundingClientRect(); el.classList.add(c); };
+      const dormeur = (q) => $s('.dormeur[data-q="' + q + '"]'), zzz = (q) => $s('.zz-s[data-q="' + q + '"]');
+      // elle, dans le hamac : ses yeux se ferment à mesure que les autres s'endorment
+      const tete = $s('#si-tete');
+      const visage = (e) => { tete.innerHTML = teteC(e); };
+      // chacun sa technique (l'indice) ; ce qu'on dit quand on touche quelqu'un qui dort déjà
+      const cqMaj = SI_CQ[cq].charAt(0).toUpperCase() + SI_CQ[cq].slice(1);
+      const TECH = {
+        gerard: 'Gérard' + FIN + ': enlève-lui ses lunettes.',
+        chien: leTuteur(true) + FIN + ': fais des cercles sur son ventre.',
+        kiki: boude ? 'Kiki boude encore. Caresse-le de la tête à la queue' + FIN + ': ça sera long.' : 'Kiki' + FIN + ': caresse-le dans le sens du poil, de la tête à la queue.',
+        secretaire: 'Le secrétaire' + FIN + ': baisse ' + SI_CQ[cq] + ' sur ses yeux.',
+      };
+      const DEJA = {
+        gerard: 'Gérard dort. Sans ses lunettes, de toute façon, il ne voit rien.',
+        chien: leTuteur(true) + ' dort. Il court dans son rêve.',
+        kiki: 'Kiki dort. On ne réveille pas Kiki.',
+        secretaire: 'Il dort. ' + cqMaj + ' ne bouge plus.',
+      };
+      const dort = {};
+      const nbDort = () => SI_ORDRE.filter((q) => dort[q]).length;
+      const conseil = () => {
+        const q = SI_ORDRE.find((x) => !dort[x]);
+        indice.textContent = q ? (nbDort() ? 'Au suivant' + FIN + '! ' : 'Pour que tu dormes, tout le monde doit dormir. ') + TECH[q] : '';
+      };
+      let geste = null;                    // le geste en cours : { q, x0, y0, x, y, chemin }
+      // la berceuse, tant qu'ils ne dorment pas tous
+      let berce = false, berceT = 0;
+      const bercer = () => { clearTimeout(berceT); if (!berce || !vit()) return; joue('berceuse', 0, 0.5); berceT = setTimeout(bercer, 5200); };
+      // Gérard : ses lunettes suivent le doigt ; une fois retirées, il s'éteint net
+      const G = 0.72, lun = $s('#si-lun'), gTete = $s('#si-g-tete');
+      let lunX = 0, lunY = 0;
+      const posLun = (dx, dy, r) => { lunX = dx; lunY = dy; lun.setAttribute('transform', 'translate(' + r1(dx / G) + ' ' + r1(dy / G) + ')' + (r ? ' rotate(' + r1(r) + ')' : '')); };
+      // le secrétaire : sa casquette descend avec le doigt (au plus 9 unités : elle couvre ses yeux)
+      const cqEl = $s('#si-cq');
+      let cqDy = 0;
+      const poseCq = (d) => { cqDy = Math.max(0, Math.min(9, d)); cqEl.setAttribute('transform', 'translate(0 ' + r1(cqDy) + ')'); };
+      // le tuteur : on lui gratte le ventre (le chemin du doigt, en cercles) ; sa patte gigote ; il ferme un œil, puis il dort
+      const VENTRE = [122, 257], ch = $s('#si-ch'), patte = $s('.ch-patte');
+      let gratte = 0, tics = 0;
+      function gratter(d) {
+        gratte += d;
+        const n = Math.floor(gratte / 46);
+        if (n <= tics) return;
+        tics = n; joue('gratte'); rejoue(patte, 'gigote'); buzz(6);
+        if (n >= 8) { endormir('chien'); return; }
+        if (n === 3) dire('Sa patte gigote. Il adore.');
+        if (n === 5) { ch.classList.add('ch-un'); dire('Il ferme un œil.'); }
+      }
+      // Kiki : une caresse dans le sens du poil (de la tête à la queue) ; à rebrousse-poil, il feule
+      const K = boude ? 5 : 3, kEl = $s('#si-k');
+      let caresses = 0;
+      function caresser(sens) {
+        if (!sens) { joue('feule'); rejoue(kEl, 'k-herisse'); dire('Pas à rebrousse-poil.'); return; }
+        caresses++; joue('caresse'); buzz(6);
+        if (caresses >= K) { endormir('kiki'); return; }
+        kEl.innerHTML = kikiCouche(caresses >= K - 1 ? 'mi' : 'ouverts', boude);
+        dire(boude ? ['Il boude toujours.', 'Toujours.', 'Un peu moins.', 'Il craque.'][caresses - 1] : ['Une caresse. Il en veut une autre.', 'Ses yeux se ferment à moitié.'][caresses - 1]);
+      }
+      // quelqu'un s'endort : son bruit, ses z, la lumière baisse, et ses yeux à elle se ferment un peu
+      async function endormir(q) {
+        if (dort[q]) return;
+        dort[q] = true;
+        dormeur(q).classList.add('dort');
+        if (q === 'gerard') {
+          // les lunettes s'envolent, il s'éteint net (sa lampe aussi)
+          const x0 = lunX, y0 = lunY, t0 = performance.now();
+          const vol = (now) => { const k = Math.min(1, (now - t0) / 420); posLun(x0 + (46 - x0) * k, y0 + (-34 - y0) * k - 30 * Math.sin(Math.PI * k), 220 * k); if (k < 1) requestAnimationFrame(vol); else lun.style.display = 'none'; };
+          requestAnimationFrame(vol);
+          joue('lunettes');
+          await wait(380);
+          gTete.innerHTML = teteG('dort', true); gTete.setAttribute('transform', 'rotate(12 0 22)');
+          zone.classList.add('g-dort'); joue('eteint');
+          dire('Gérard s’éteint net. Sa lampe aussi.');
+        } else if (q === 'chien') {
+          ch.classList.add('ch-dort'); joue('reve');
+          dire(leTuteur(true) + ' s’endort. Il court dans son rêve.');
+        } else if (q === 'kiki') {
+          kEl.innerHTML = kikiCouche('fermes', boude); joue('ronron');
+          dire(boude ? 'Kiki boudait. Il dort quand même.' : 'Kiki ronronne. Puis plus rien.');
+        } else {
+          // la casquette descend jusqu'en bas, il bâille, il dort
+          const d0 = cqDy, t0 = performance.now();
+          const baisse = (now) => { const k = Math.min(1, (now - t0) / 260); poseCq(d0 + (9 - d0) * k); if (k < 1) requestAnimationFrame(baisse); };
+          requestAnimationFrame(baisse);
+          $s('#si-ec').lastElementChild.innerHTML = teteE('dort'); joue('baille');
+          dire(cqMaj + ' sur les yeux. Il bâille. Il dort.');
+        }
+        zzz(q).classList.add('vu');
+        const n = nbDort();
+        $s('#si-nuit').style.opacity = String(0.08 + 0.07 * n);
+        visage(n >= 2 ? 'somnole' : '');
+        if (n < SI_ORDRE.length) { conseil(); return; }
+        poser('occupe'); geste = null; indice.textContent = '';
+        await wait(2200); if (!vit()) return;
+        silence();
+      }
+      // 1. l'intro : elle veut dormir ; personne d'autre
+      async function intro() {
+        poser('occupe');
+        dire('C’est la pause. Tu as sommeil. Pas eux.');
+        await wait(1000); if (!vit()) return;
+        bulle('Je ne dors jamais.', -3, 52, 'Gérard', '72%'); joue('gerard', 0, 15);
+        await wait(2300); if (!vit()) return;
+        effacer(); dire('');
+        berce = true; bercer();
+        conseil();
+        poser('dodo');
+      }
+      // 2. elle les endort, un par un, du doigt
+      const pt = (e) => { const m = svg.getScreenCTM(); if (!m) return null; const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(m.inverse()); };
+      const skouat = () => { joue('ronfle'); dire('Skouat dort depuis le début. Champion.'); };
+      zone.addEventListener('pointerdown', (e) => {
+        if (etat !== 'dodo') return;
+        const d = e.target.closest && e.target.closest('.dormeur'); if (!d) return;
+        const q = d.dataset.q, p = pt(e); if (!p) return;
+        if (q === 'skouat') { skouat(); return; }
+        if (dort[q]) { dire(DEJA[q]); return; }
+        e.preventDefault();
+        try { zone.setPointerCapture(e.pointerId); } catch (x) {}
+        geste = { q, x0: p.x, y0: p.y, x: p.x, y: p.y, chemin: 0 };
+        indice.textContent = TECH[q];
+      });
+      zone.addEventListener('pointermove', (e) => {
+        if (!geste || etat !== 'dodo') return;
+        const p = pt(e); if (!p) return;
+        const d = Math.hypot(p.x - geste.x, p.y - geste.y);
+        geste.x = p.x; geste.y = p.y; geste.chemin += d;
+        const q = geste.q, ox = p.x - geste.x0, oy = p.y - geste.y0;
+        if (q === 'gerard') { posLun(ox, oy, ox * 0.8); if (Math.hypot(ox, oy) > 26) { geste = null; endormir('gerard'); } }
+        else if (q === 'chien') { if (Math.hypot(p.x - VENTRE[0], p.y - VENTRE[1]) < 46) gratter(d); }
+        else if (q === 'secretaire') { poseCq(oy); if (cqDy >= 7) { geste = null; endormir('secretaire'); } }
+      });
+      const lacher = () => {
+        if (!geste) return;
+        const g = geste; geste = null;
+        const ox = g.x - g.x0, oy = g.y - g.y0, peu = Math.hypot(ox, oy) < 8 && g.chemin < 16;
+        if (g.q === 'gerard') { if (peu) endormir('gerard'); else { posLun(0, 0, 0); dire('Encore un peu. Il faut les enlever.'); } }
+        else if (g.q === 'secretaire') { if (peu) endormir('secretaire'); else { poseCq(0); dire('Plus bas. Sur ses yeux.'); } }
+        else if (g.q === 'kiki') { if (Math.abs(ox) > 22 && Math.abs(ox) > Math.abs(oy) * 0.8) caresser(boude ? ox < 0 : ox > 0); else if (peu) dire(TECH.kiki); }
+        else if (g.q === 'chien' && peu) gratter(46);
+      };
+      zone.addEventListener('pointerup', lacher);
+      zone.addEventListener('pointercancel', lacher);
+      // pour les essais (un clic sans pointeur sur l'un d'eux) : il s'endort tout de suite
+      zone.addEventListener('click', (e) => {
+        if (e.pointerType || e.detail || etat !== 'dodo') return;
+        const d = e.target.closest && e.target.closest('.dormeur'); if (!d) return;
+        const q = d.dataset.q;
+        if (q === 'skouat') { skouat(); return; }
+        if (q === 'chien') { gratter(400); return; }
+        if (q === 'kiki') { caresses = K - 1; caresser(true); return; }
+        endormir(q);
+      });
+      // 3. le silence… puis tout le comité ronfle, en chœur ; Skouat en soliste
+      async function silence() {
+        berce = false; clearTimeout(berceT);
+        $s('#si-nuit').style.opacity = '.5';
+        dire('Tout le monde dort. Le silence.');
+        await wait(1800); if (!vit()) return;
+        joue('grillon'); dire('Juste un grillon.');
+        await wait(1600); if (!vit()) return;
+        joue('choeur');
+        dire('Et puis tout le comité ronfle. En chœur.');
+        SI_ORDRE.forEach((q, i) => setTimeout(() => { if (vit()) zzz(q).classList.add('fort'); }, 680 + i * 700));
+        await wait(3700); if (!vit()) return;
+        zzz('skouat').classList.add('fort', 'solo');
+        bulle('Rrrron… pschiii.', 56, 32, 'Skouat, en soliste', '46%');
+        dire('Skouat, en soliste.');
+        await wait(2400); if (!vit()) return;
+        effacer();
+        coma();
+      }
+      // 4. elle dort quand même : neuf heures passent. Coma.
+      async function coma() {
+        visage('dort'); zzz('elle').classList.add('vu');
+        dire('Tu dors quand même.');
+        await wait(1500); if (!vit()) return;
+        joue('horloge');
+        $s('#si-m').style.transform = 'rotate(3240deg)'; $s('#si-h').style.transform = 'rotate(300deg)';
+        $s('#si-plus9').classList.add('vu');
+        dire('Neuf heures passent.');
+        await wait(2800); if (!vit()) return;
+        $s('#si-coma').classList.add('vu'); joue('ting');
+        dire('Neuf heures. Coma.');
+        await wait(2200); if (!vit()) return;
+        choix.hidden = false; choix.classList.add('appear');
+        choix.querySelectorAll('.opt').forEach((b) => { b.disabled = false; b.classList.remove('choisi'); });
+        choix.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
+        poser('choix');
+      }
+      // 5-6. son choix (gardé : il reviendra le 14), puis le cadeau
+      async function choisir(c) {
+        if (etat !== 'choix') return;
+        poser('occupe');
+        memo.sieste = c; sauver();
+        choix.querySelectorAll('.opt').forEach((b) => { b.classList.toggle('choisi', b.dataset.c === c); b.disabled = true; });
+        joue('toc'); buzz([10, 40, 10]);
+        await wait(600); if (!vit()) return;
+        choix.hidden = true;
+        if (c === 'encore') {
+          joue('hamac'); rejoue($s('.hamac'), 'berce');
+          dire('Encore cinq minutes. Ou neuf heures.');
+          await wait(2800); if (!vit()) return;
+        } else {
+          zzz('elle').classList.remove('vu');
+          visage('rit'); tete.setAttribute('transform', 'translate(147 142) rotate(-8) scale(.58)'); $s('#si-bras').style.display = '';
+          joue('reveil'); joue('hamac', 0.3);
+          dire('Debout. Neuf heures pile' + FIN + ': pas de panthère.');
+          await wait(2800); if (!vit()) return;
+        }
+        // le cadeau : un masque de nuit, brodé main
+        $s('#si-cadeau').classList.add('vu'); joue('tada');
+        dire('Ton masque de nuit. Brodé main.');
+        await wait(2000); if (!vit()) return;
+        $s('#si-etiq').classList.add('vu'); joue('pop');
+        dire('Formule Coma. Offerte par la maison.');
+        await wait(2100); if (!vit()) return;
+        f.querySelector('#si-fin-t').textContent = c === 'encore' ? '«' + FIN + '… zzz… cinq minutes… zzz…' + FIN + '»'
+          : '«' + FIN + '… zzz… toujours envie d’oublier le bar à sieste' + FIN + '?… zzz' + FIN + '»';
+        fin.hidden = false; fin.classList.add('appear'); joue('bulle');
+        await wait(900); if (!vit()) return;
+        fb.hidden = false; fb.classList.add('appear');
+        fb.scrollIntoView({ block: 'end', behavior: reduce ? 'auto' : 'smooth' });
+        poser('fin');
+      }
+      choix.querySelectorAll('.opt').forEach((b) => b.addEventListener('click', () => choisir(b.dataset.c)));
+      intro();
+    },
+  };
+
+  /* casier n°14 : Tapis ! Poker au rayon jeux de société ; Gérard distribue (contraint et forcé). Trois mains, une
+     question : qui bluffe ? Elle touche celui qu'elle accuse. Chacun a ses manies : le tuteur remue toujours la queue
+     (quand il bluffe, elle fouette, et il ne la regarde plus), Kiki pousse ses jetons par terre, Skouat « se couche »
+     (il dort), Gérard voit des bluffeurs partout, et les lunettes du secrétaire se teintent quand il bluffe. Dernière
+     main : il fait tapis avec sa « black card », une carte de fidélité coloriée au feutre. Elle gagne tout ; lui finit
+     deuxième (« Je sors rentable »). Son choix (memo.blackcard) : la garder (elle paiera avec au marché de Noël, le 22)
+     ou la lui rendre. Le 13 revient : « Encore cinq minutes », elle joue depuis son hamac. */
+  const KIKI_FACE = KIKI_DJ.replace(CASQUE_DJ(false), '');
+  // les couleurs des cartes (cœur, carreau, trèfle, pique), dessinées (pas de caractères : un iPhone en ferait des emojis)
+  const ENS = {
+    c: ['#d6453b', '<path d="M0 .35C-.12 .2 -.5 -.02 -.5 -.25C-.5 -.45 -.32 -.55 -.18 -.55C-.08 -.55 0 -.48 0 -.4C0 -.48 .08 -.55 .18 -.55C.32 -.55 .5 -.45 .5 -.25C.5 -.02 .12 .2 0 .35Z"/>'],
+    k: ['#d6453b', '<path d="M0 -.55L.38 0L0 .55L-.38 0Z"/>'],
+    t: ['#1e2944', '<circle cx="0" cy="-.26" r=".21"/><circle cx="-.23" cy=".08" r=".21"/><circle cx=".23" cy=".08" r=".21"/><path d="M-.07 0L-.15 .52H.15L.07 0Z"/>'],
+    p: ['#1e2944', '<path d="M0 -.55C.12 -.35 .5 -.12 .5 .12C.5 .3 .34 .4 .2 .4C.1 .4 .04 .35 .02 .3L.1 .55H-.1L-.02 .3C-.04 .35 -.1 .4 -.2 .4C-.34 .4 -.5 .3 -.5 .12C-.5 -.12 -.12 -.35 0 -.55Z"/>'],
+  };
+  const ens = (c, x, y, s) => '<g transform="translate(' + r1(x) + ' ' + r1(y) + ') scale(' + r1(s) + ')" fill="' + ENS[c][0] + '">' + ENS[c][1] + '</g>';
+  // une carte, centrée en 0,0, de largeur w : de dos (rouge, un citron) ; de face ([rang, couleur]) ; [rang, 'citron'] ;
+  // 'mache' : un 7 de carreau mâchouillé (les morsures ont la couleur du tapis)
+  function carteP(face, w) {
+    const h = r1(w * 1.4), x = r1(-w / 2), y = r1(-w * 0.7), rx = r1(w * 0.12);
+    if (!face) return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + rx + '" fill="#b8323f" stroke="#fffdf8" stroke-width="' + r1(w * 0.08) + '"/>'
+      + '<use href="#citron" xlink:href="#citron" x="' + r1(-w * 0.36) + '" y="' + r1(-w * 0.36) + '" width="' + r1(w * 0.72) + '" height="' + r1(w * 0.72) + '"/>';
+    const fond = '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + rx + '" fill="#fffdf8" stroke="#c9c2b6" stroke-width="' + r1(Math.max(0.6, w * 0.04)) + '"/>';
+    const [rang, c] = face === 'mache' ? ['7', 'k'] : face;
+    const coul = c === 'citron' ? '#c9a51e' : ENS[c][0];
+    let h2 = fond + '<text x="' + r1(x + w * 0.1) + '" y="' + r1(y + w * 0.34) + '" font-family="Figtree,Arial,sans-serif" font-weight="900" font-size="' + r1(w * 0.32) + '" fill="' + coul + '">' + rang + '</text>';
+    h2 += c === 'citron' ? '<use href="#citron" xlink:href="#citron" x="' + r1(-w * 0.42) + '" y="' + r1(-w * 0.32) + '" width="' + r1(w * 0.84) + '" height="' + r1(w * 0.84) + '"/>'
+      : ens(c, x + w * 0.2, y + w * 0.5, w * 0.18) + ens(c, 0, w * 0.14, w * 0.56);
+    if (face === 'mache') h2 += [[0.36, -0.62, 0.17], [0.5, -0.38, 0.14], [0.2, -0.74, 0.12]].map(([a, b, r]) => '<circle cx="' + r1(a * w) + '" cy="' + r1(b * w) + '" r="' + r1(r * w) + '" fill="#1f6b45"/>').join('')
+      + '<path d="M' + r1(-w * 0.2) + ' ' + r1(w * 0.5) + 'q' + r1(w * 0.06) + ' ' + r1(w * 0.16) + ' ' + r1(w * 0.12) + ' 0" fill="#bfe3f5" opacity=".9"/>';
+    return h2;
+  }
+  // les jetons : une pile de n (vue un peu d'en haut), le bas en x,y ; r rouge, b bleu, n noir, j citron
+  const JETON_C = { r: ['#d6453b', '#a8322a'], b: ['#2f6fb3', '#204e80'], n: ['#34343e', '#15151a'], j: ['#f2cf3b', '#c9a51e'] };
+  function pileJ(x, y, n, c) {
+    const [f, s] = JETON_C[c];
+    let h = '';
+    for (let i = 0; i < n; i++) {
+      const yy = r1(y - i * 2.9);
+      h += '<ellipse cx="' + x + '" cy="' + yy + '" rx="9" ry="3.4" fill="' + s + '"/><rect x="' + (x - 9) + '" y="' + r1(yy - 2.8) + '" width="18" height="2.8" fill="' + s + '"/>'
+        + '<ellipse cx="' + x + '" cy="' + r1(yy - 2.8) + '" rx="9" ry="3.4" fill="' + f + '"/><ellipse cx="' + x + '" cy="' + r1(yy - 2.8) + '" rx="6.4" ry="2.3" fill="none" stroke="#fff" stroke-width="1" stroke-dasharray="2.2 2.2"/>';
+    }
+    return h;
+  }
+  // sa main : deux cartes, de face, tenues entre ses pouces (une French aux ongles)
+  const POUCE = '<ellipse cx="0" cy="0" rx="6.6" ry="10.5" fill="#f3d0b2"/><path d="M-4.6 -6.2Q0 -11.6 4.6 -6.2Q4.4 -3.4 0 -3Q-4.4 -3.4 -4.6 -6.2Z" fill="#f6dccb"/><path d="M-4.4 -6.6Q0 -11.4 4.4 -6.6" stroke="#fffdf8" stroke-width="2.2" fill="none" stroke-linecap="round"/>';
+  function mainElle(cartes) {
+    return '<g transform="translate(164 268) rotate(-8)">' + carteP(cartes[0], 34) + '</g><g transform="translate(196 271) rotate(7)">' + carteP(cartes[1], 34) + '</g>'
+      + '<g transform="translate(150 290) rotate(-28)">' + POUCE + '</g><g transform="translate(211 293) rotate(26)">' + POUCE + '</g>';
+  }
+  // le rayon jeux de société (360 × 300) : la lampe au-dessus de la table, le tapis vert ; derrière, le tuteur, le secrétaire
+  // (sa casquette du 2, ses lunettes), Gérard qui distribue ; sur le bord, Kiki ; Skouat dort sur sa pile de jetons ; en bas,
+  // ses cartes à elle (et son hamac, si elle a choisi « Encore cinq minutes » le 13)
+  // o : { boude, cq, hamac }
+  const TP_MAINS = { chien: [[60, 197, -12], [74, 199, 6]], secretaire: [[118, 187, -8], [132, 188, 7]], kiki: [[252, 201, -10], [264, 202, 5]], skouat: [[294, 222, -6], [306, 224, 8]] };
+  const TP_ZONES = { chien: [6, 96, 84, 100], secretaire: [92, 70, 74, 100], gerard: [168, 74, 72, 90], kiki: [244, 116, 58, 80], skouat: [298, 136, 62, 70] };
+  function sceneTapis(o) {
+    const defs = '<defs><linearGradient id="tp-mur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2a20"/><stop offset="1" stop-color="#1a120d"/></linearGradient>'
+      + '<linearGradient id="tp-cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9b0" stop-opacity=".34"/><stop offset="1" stop-color="#ffe9b0" stop-opacity="0"/></linearGradient>'
+      + '<radialGradient id="tp-feutre" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#2f9563"/><stop offset=".6" stop-color="#1f6b45"/><stop offset="1" stop-color="#155234"/></radialGradient>'
+      + '<pattern id="tp-ray" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#f2cf3b"/><rect width="5" height="10" fill="#fff6d6"/></pattern></defs>';
+    // le mur, et les rayons de jeux de société (des boîtes, dans l'ombre)
+    const boites = [[6, 58, 22, 16, '#7d4f8a'], [30, 52, 18, 22, '#2f5d8a'], [50, 60, 26, 14, '#c94f3f'], [282, 56, 24, 18, '#4f7a4a'], [308, 50, 20, 24, '#d07a3a'], [330, 60, 26, 14, '#5c8fa8'],
+      [8, 92, 26, 14, '#e2b33c'], [36, 88, 18, 18, '#a83a5a'], [286, 90, 22, 16, '#2f5d8a'], [312, 86, 26, 20, '#7d4f8a'], [340, 94, 18, 12, '#c94f3f']]
+      .map(([x, y, w, h, c]) => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="1.5" fill="' + c + '" opacity=".55"/>').join('');
+    const fond = '<rect width="360" height="300" fill="url(#tp-mur)"/>' + boites
+      + '<path d="M0 74H86M274 74H360M0 108H86M274 108H360" stroke="#5a4030" stroke-width="3"/>'
+      + '<path d="M146 40L36 300H324L214 40Z" fill="url(#tp-cone)"/>'
+      + '<path d="M180 0V20" stroke="#222" stroke-width="2"/><path d="M146 40L160 18H200L214 40Z" fill="#1f6b45" stroke="#c9a24a" stroke-width="1.4"/><ellipse cx="180" cy="40" rx="20" ry="4" fill="#fff2c4"/>';
+    // le tuteur : sa queue (derrière), son poitrail, sa tête (qui se détourne quand il bluffe), une goutte de sueur
+    const chien = '<g class="joueur" data-s="chien"><g class="queue-p" id="tp-queue"><path d="M28 176Q8 164 12 138" stroke="#9aa3b0" stroke-width="7" stroke-linecap="round" fill="none"/>'
+      + '<path d="M12.4 143Q11.4 135 14 130" stroke="#f7f3ea" stroke-width="6.4" stroke-linecap="round"/></g>'
+      + '<ellipse cx="54" cy="172" rx="26" ry="20" fill="#9aa3b0"/><path d="M42 160Q54 154 66 160Q62 182 54 186Q46 182 42 160Z" fill="#f7f3ea"/>'
+      + '<g id="tp-ch-tete" style="transform-origin:54px 152px"><use href="#ch-jp-tete" xlink:href="#ch-jp-tete" x="22" y="102" width="64" height="64"/></g>'
+      + '<path id="tp-goutte" d="M84 112Q80 120 84 122Q88 120 84 112Z" fill="#8fd3f7" stroke="#4a9ac4" stroke-width=".8"/></g>';
+    // le secrétaire : ses épaules, sa tête, sa casquette du 2, ses lunettes (claires… sauf quand il bluffe)
+    const secretaire = '<g class="joueur" data-s="secretaire"><path d="M96 180Q98 152 128 148Q158 152 160 180Z" fill="#f8f7f2"/><path d="M119 149Q128 158 137 149" stroke="#dedbd1" stroke-width="2" fill="none"/>'
+      + '<rect x="124" y="136" width="8" height="14" rx="3" fill="#e3b18c"/>'
+      + '<g transform="translate(128 118) scale(.66)">' + teteE('') + '</g>'
+      + '<g class="lun-p" id="tp-lun" transform="translate(128 118) scale(.66)"><rect class="verre" x="-14.4" y="-8" width="12.4" height="10.6" rx="3.4"/><rect class="verre" x="2" y="-8" width="12.4" height="10.6" rx="3.4"/>'
+      + '<path d="M-2 -3.6Q0 -5.2 2 -3.6M-14.4 -4.6L-19.4 -5.6M14.4 -4.6L19.4 -5.6" stroke="#4a4038" stroke-width="1.4" fill="none"/></g>'
+      + '<use href="#cq-' + o.cq + '" xlink:href="#cq-' + o.cq + '" x="102.9" y="77.1" width="54.1" height="39.6"/></g>';
+    // Gérard, qui distribue
+    const gerard = '<g class="joueur" data-s="gerard"><g transform="translate(204 114) scale(.62)">' + GERARD_CORPS + teteG('') + '</g></g>';
+    // la table : le bord en bois, le tapis vert
+    const table = '<ellipse cx="180" cy="236" rx="184" ry="82" fill="#6b3f22"/><ellipse cx="180" cy="232" rx="182" ry="78" fill="none" stroke="#8a5a34" stroke-width="2"/>'
+      + '<ellipse cx="180" cy="240" rx="170" ry="70" fill="url(#tp-feutre)"/><ellipse cx="180" cy="242" rx="148" ry="54" fill="none" stroke="#3a9a68" stroke-width="1.4" stroke-dasharray="5 5"/>';
+    // sur la table : les pattes du tuteur, les mains du secrétaire, le paquet de Gérard, leurs cartes, leurs jetons, le pot
+    const surTable = '<ellipse cx="40" cy="182" rx="7" ry="5" fill="#f7f3ea"/><ellipse cx="68" cy="180" rx="7" ry="5" fill="#f7f3ea"/>'
+      + '<ellipse cx="108" cy="166" rx="6" ry="4.6" fill="#f2caa7"/><ellipse cx="150" cy="166" rx="6" ry="4.6" fill="#f2caa7"/>'
+      + '<g transform="translate(234 162) rotate(-12)">' + carteP(null, 13) + '</g><g transform="translate(236 160) rotate(-6)">' + carteP(null, 13) + '</g>'
+      + '<ellipse cx="226" cy="168" rx="6" ry="4.6" fill="#f2caa7"/><circle cx="214" cy="190" r="6" fill="#fffdf8" stroke="#c9c2b6"/><text x="214" y="193.4" text-anchor="middle" font-family="Figtree,Arial,sans-serif" font-weight="900" font-size="8" fill="#1e2944">D</text>'
+      + Object.keys(TP_MAINS).map((s) => '<g class="main-p" data-s="' + s + '">' + TP_MAINS[s].map(([x, y, r]) => '<g transform="translate(' + x + ' ' + y + ') rotate(' + r + ')"><g class="retourne">' + carteP(null, 12) + '</g></g>').join('') + '</g>').join('')
+      + pileJ(92, 210, 4, 'b') + pileJ(152, 200, 6, 'r') + '<g id="tp-pile-k">' + pileJ(240, 214, 3, 'n') + '</g>'
+      + '<g id="tp-pot">' + pileJ(166, 242, 3, 'r') + pileJ(184, 246, 4, 'b') + pileJ(200, 240, 2, 'n') + pileJ(178, 232, 3, 'j') + '</g>'
+      + '<g id="tp-black"><g transform="translate(206 226) rotate(-12)"><rect x="-14" y="-9" width="28" height="18" rx="2.6" fill="#131317"/><rect x="-14" y="-9" width="28" height="4" fill="#f2cf3b" opacity=".55"/>'
+      + '<text x="0" y="3.4" text-anchor="middle" font-family="Caveat,cursive" font-weight="700" font-size="7.4" fill="#fff">BLACK</text></g></g>';
+    // Kiki, sur le bord de la table (de dos s'il boude), et le jeton qu'il pousse ; Skouat, endormi sur sa pile de jetons
+    const kiki = '<g class="joueur" data-s="kiki"><g transform="translate(276 178) scale(.9)">' + (o.boude ? CS_KIKI_DOS : KIKI_FACE) + '</g></g>'
+      + '<g id="tp-kj">' + pileJ(294, 184, 1, 'n') + '</g>';
+    const skouat = '<g class="joueur" data-s="skouat">' + pileJ(326, 206, 5, 'j') + '<use href="#skouat-dort" xlink:href="#skouat-dort" x="301" y="150" width="50" height="40"/>'
+      + '<g class="zz" fill="#cfd6e6" font-family="Fraunces,Georgia,serif" font-style="italic" font-weight="800" stroke="#1a120d" stroke-width="2" paint-order="stroke"><text x="344" y="150" font-size="13">z</text><text x="352" y="139" font-size="10">z</text></g></g>';
+    // en bas : ses cartes, ses jetons ; son hamac, si elle joue depuis son hamac
+    const frange = Array.from({ length: 24 }, (_, i) => 'M' + (8 + i * 15) + ' 296l' + ((i % 2) * 2 - 1) + ' 6').join('');
+    const elle = (o.hamac ? '<path d="M0 300V288Q180 270 360 288V300Z" fill="url(#tp-ray)" stroke="#b8961a" stroke-width="1"/><path d="' + frange + '" stroke="#e2bd2e" stroke-width="1.6" stroke-linecap="round"/>' : '')
+      + '<g id="tp-pile">' + pileJ(302, 290, 2, 'j') + pileJ(322, 288, 2, 'r') + '</g>'
+      + '<g id="tp-elle"></g>';
+    // les zones à toucher (pour accuser), par-dessus tout
+    const zones = Object.keys(TP_ZONES).map((s) => { const [x, y, w, h] = TP_ZONES[s]; return '<rect class="suspect" data-s="' + s + '" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="#fff" fill-opacity="0"/>'; }).join('');
+    // la black card, de près : une carte de fidélité, coloriée au feutre ; puis son cadeau, le jeton citron
+    const noire = '<g class="noire-p" id="tp-noire" pointer-events="none"><rect width="360" height="300" fill="#0c0816" opacity=".78"/>'
+      + '<g class="carte-n"><rect x="76" y="78" width="208" height="130" rx="12" fill="#f2cf3b"/><rect x="76" y="78" width="208" height="130" rx="12" fill="#121216"/>'
+      + '<path d="M82 92Q140 84 200 90Q250 86 278 94M80 126Q150 118 210 124Q256 120 280 128M80 160Q140 152 200 158Q250 154 280 162M84 194Q150 186 210 192Q250 188 276 196" stroke="#26262e" stroke-width="9" fill="none" stroke-linecap="round" opacity=".9"/>'
+      + '<path d="M278 82Q284 84 283 92" stroke="#f2cf3b" stroke-width="3" fill="none"/><path d="M80 202Q78 206 86 207" stroke="#f2cf3b" stroke-width="2.4" fill="none"/>'
+      + '<rect x="242" y="90" width="26" height="19" rx="4" fill="none" stroke="#f2cf3b" stroke-width="2"/><path d="M242 99.5H268M255 90V109" stroke="#f2cf3b" stroke-width="1.4"/>'
+      + '<text x="180" y="128" font-family="Caveat,cursive" font-weight="700" font-size="30" fill="#fff" transform="rotate(-4 180 128)" text-anchor="middle">BLACK CARD</text>'
+      + '<text x="96" y="168" font-family="Caveat,cursive" font-weight="600" font-size="15" fill="#e9e6da">Titulaire' + FIN + ': le secrétaire</text>'
+      + '<text x="96" y="190" font-family="Caveat,cursive" font-weight="600" font-size="15" fill="#e9e6da">Plafond' + FIN + ': un verre</text>'
+      + '<use href="#citron" xlink:href="#citron" x="246" y="168" width="28" height="28"/></g></g>'
+      + '<g class="cadeau-p" id="tp-cadeau" pointer-events="none"><rect width="360" height="300" fill="#0c0816" opacity=".78"/>'
+      + '<g class="jeton-c"><circle cx="180" cy="140" r="62" fill="#c9a51e"/><circle cx="180" cy="136" r="62" fill="#f2cf3b"/>'
+      + '<circle cx="180" cy="136" r="54" fill="none" stroke="#fff" stroke-width="7" stroke-dasharray="14 12"/><circle cx="180" cy="136" r="40" fill="#fff6c8" stroke="#c9a51e" stroke-width="2"/>'
+      + '<use href="#citron" xlink:href="#citron" x="150" y="106" width="60" height="60"/></g>'
+      + '<g class="etiq-p" id="tp-etiq"><g transform="translate(128 214) rotate(-4)"><rect width="104" height="30" rx="3" fill="#ffe14d" stroke="#d6b21a" stroke-width="1"/>'
+      + '<text x="52" y="12.6" text-anchor="middle" font-family="Figtree,Arial,sans-serif" font-weight="900" font-size="7.8" fill="#1e2944">Le jeton citron.</text>'
+      + '<text x="52" y="23.6" text-anchor="middle" font-family="Figtree,Arial,sans-serif" font-weight="700" font-size="6.8" fill="#1e2944">Il porte bonheur. Et il bluffe.</text></g></g></g>';
+    return '<svg viewBox="0 0 360 300" aria-hidden="true">' + defs + fond + chien + secretaire + gerard + table + surTable + kiki + skouat + elle + zones + noire + '</svg>';
+  }
+  // son ouverture : une pluie de jetons jaillit du casier ; sous la lampe, le tapis vert se déroule
+  async function ouvertureJetons(b) {
+    b.classList.add('jetons-o');
+    buzz([6, 40, 6, 40, 6]);
+    joue('jetons', 0.05); joue('feutrine', 1.2);
+    let el = null;
+    if (!reduce) {
+      const C = ['#d6453b', '#2f6fb3', '#2a2a33', '#f2cf3b'];
+      el = document.createElement('div');
+      el.className = 'jetons-ecran'; el.setAttribute('aria-hidden', 'true');
+      el.innerHTML = '<i class="voile-j"></i><i class="lampe-j"></i><i class="tapis-j"></i>'
+        + Array.from({ length: 26 }, (_, i) => '<i class="jeton-j" style="--c:' + C[i % 4] + ';--vx:' + ((i * 37) % 170 - 85) + 'px;--vy:' + (-(170 + (i * 53) % 170)) + 'px;--r:' + ((i * 71) % 720 - 360) + 'deg;animation-delay:' + ((i % 9) * 0.04).toFixed(2) + 's"></i>').join('');
+      document.body.appendChild(el);
+      const r = el.getBoundingClientRect(), c = b.getBoundingClientRect();
+      const cx = c.left - r.left + c.width / 2, cy = c.top - r.top + c.height / 2;
+      el.querySelectorAll('.jeton-j').forEach((j) => { j.style.left = Math.round(cx - 11) + 'px'; j.style.top = Math.round(cy - 11) + 'px'; });
+      void el.offsetWidth;
+      el.classList.add('vu');
+      setTimeout(() => { if (el.isConnected) el.classList.add('deroule'); }, 1100);
+    }
+    await wait(2600);
+    if (el) { el.classList.add('fin'); setTimeout(() => el.remove(), 700); }
+    setTimeout(() => b.classList.remove('jetons-o'), 2800);
+  }
+  // les trois mains : qui bluffe, ce qu'on dit quand il relance, qui Gérard accuse ; ses cartes à elle ; celles du bluffeur
+  const TP_MANCHES = [
+    { bluff: 'secretaire', gerard: 'skouat', elle: [['A', 'c'], ['A', 'p']], cartes: [['2', 't'], ['7', 'k']] },
+    { bluff: 'chien', gerard: 'kiki', elle: [['R', 'k'], ['R', 't']], cartes: [['2', 'p'], 'mache'] },
+    { bluff: 'secretaire', gerard: 'secretaire', elle: [['A', 'citron'], ['A', 'citron']], cartes: [['2', 't'], ['7', 'k']] },
+  ];
+  // où mettre une bulle au-dessus de chacun (en % de la scène : x, y, ancre de la pointe)
+  const TP_BULLE = { chien: [16, 32, '50%'], secretaire: [36, 24, '50%'], gerard: [57, 27, '50%'], kiki: [77, 39, '50%'], skouat: [-2, 46, '74%'] };
+  CASES[14] = {
+    // la veille, le casier s'agite : une lumière verte par les fentes, un jeton qui saute au-dessus
+    teaser: { cls: 'jetons', son: [['mise']], dit: 'Demain. Cartes sur table.', annonce: 'Le casier n°14 fait tinter des jetons.' },
+    // il s'ouvre sur une pluie de jetons, et le tapis vert se déroule sous la lampe
+    ouverture: (b) => ouvertureJetons(b),
+    icone: '<svg viewBox="0 0 100 90" aria-hidden="true"><g transform="rotate(-8 50 45)"><rect x="14" y="22" width="72" height="46" rx="6" fill="#121216"/><rect x="14" y="22" width="72" height="9" rx="3" fill="#f2cf3b" opacity=".6"/>'
+      + '<text x="50" y="52" text-anchor="middle" font-family="Caveat,cursive" font-weight="700" font-size="15" fill="#fff">BLACK CARD</text></g></svg>',
+    html: '<div class="f-sur">Casier n°14 · lundi 14 décembre</div>'
+      + '<h2 class="f-titre" id="f-titre">Tapis' + FIN + '!</h2>'
+      + '<p class="f-dit">Poker au rayon jeux de société. Gérard distribue. Tout le monde bluffe, sauf ceux qui dorment.</p>'
+      + '<div class="tp" id="tp" data-etat="occupe"></div>'
+      + '<p class="indice" id="tp-indice"></p>'
+      + '<div class="tp-choix" id="tp-choix" hidden><p class="f-dit">Sa black card est à toi.</p><div class="options">'
+      + '<button class="opt" type="button" data-c="garde">🖤 La garder</button><button class="opt" type="button" data-c="rend">🤲 La lui rendre</button></div></div>'
+      + '<p class="com" id="tp-com"></p>'
+      + '<div class="vente" id="tp-fin" hidden><svg class="av" viewBox="0 0 100 100" aria-hidden="true"><use href="#av-enzo" xlink:href="#av-enzo"/></svg>'
+      + '<p><small>Le secrétaire</small><span id="tp-fin-t"></span></p></div>'
+      + '<button class="f-btn" type="button" hidden>Au boulot</button>',
+    apres(f) {
+      // ses choix d'avant : son hamac (le 13), Kiki qui boude (le 3), la casquette du 2, le nom du tuteur (le 4)
+      const boude = memo.boule === 'elle', hamac = memo.sieste === 'encore';
+      const cq = ['magasin', 'bob', 'lutin', 'chad'].indexOf(memo.casquette) >= 0 ? memo.casquette : 'magasin';
+      const zone = f.querySelector('#tp');
+      zone.innerHTML = sceneTapis({ boude, cq, hamac });
+      const svg = zone.querySelector('svg');
+      const $s = (s) => svg.querySelector(s);
+      const choix = f.querySelector('#tp-choix'), com = f.querySelector('#tp-com'), indice = f.querySelector('#tp-indice');
+      const fin = f.querySelector('#tp-fin'), fb = f.querySelector('.f-btn');
+      const vit = () => zone.isConnected && !feuille.hidden;
+      // où en est la case (pour les essais) : accuse (elle cherche le bluffeur), choix, fin, ou occupe ; data-bluff : qui bluffe
+      let etat = 'occupe';
+      const poser = (e) => { etat = e; zone.dataset.etat = e; };
+      const dire = (t) => { com.textContent = t; if (t && vit()) com.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' }); };
+      const bulles = [];
+      const bulleSur = (s, t, qui) => {
+        const [x, y, q] = TP_BULLE[s], b = document.createElement('div'); b.className = 'tal-voix'; b.textContent = t;
+        if (qui) { const m = document.createElement('small'); m.textContent = qui; b.appendChild(m); }
+        if (x < 0) { b.classList.add('d'); b.style.right = (-x) + '%'; } else b.style.left = x + '%';
+        b.style.top = y + '%'; b.style.setProperty('--q', q);
+        zone.appendChild(b); bulles.push(b);
+      };
+      const effacer = () => { bulles.splice(0).forEach((b) => b.remove()); };
+      const rejoue = (el, c) => { el.classList.remove(c); void el.getBoundingClientRect(); el.classList.add(c); };
+      const joueur = (s) => $s('.joueur[data-s="' + s + '"]');
+      const lun = $s('#tp-lun'), queue = $s('#tp-queue'), chTete = $s('#tp-ch-tete'), goutte = $s('#tp-goutte');
+      const nom = leTuteur(true);
+      // ce qu'on dit quand elle accuse quelqu'un qui ne bluffe pas
+      const RATE = {
+        chien: nom + ' remue la queue. Il remue toujours la queue.',
+        secretaire: 'Pas lui' + FIN + ': ses lunettes sont claires.',
+        gerard: 'Gérard ne joue pas. Il distribue. Contraint et forcé.',
+        kiki: boude ? 'Kiki ne bluffe pas. Il boude, et il pousse ses jetons.' : 'Kiki ne bluffe pas. Il pousse ses jetons par terre.',
+        skouat: 'Skouat s’est couché. Il dort.',
+      };
+      // la donne : les cartes de chacun (de dos), les siennes (de face)
+      function donner(k) {
+        svg.querySelectorAll('.main-p .retourne').forEach((c) => { c.innerHTML = carteP(null, 12); c.classList.remove('vu'); });
+        svg.querySelectorAll('.main-p').forEach((m, i) => { m.classList.remove('donne'); void m.getBoundingClientRect(); m.style.animationDelay = (i * 0.12).toFixed(2) + 's'; m.classList.add('donne'); });
+        const e = $s('#tp-elle'); e.innerHTML = mainElle(TP_MANCHES[k].elle); rejoue(e, 'donne');
+        joue('battre');
+        [0.8, 0.92, 1.04, 1.16, 1.3].forEach((d) => joue('donne', d));
+      }
+      // le pot revient au milieu (les mises de la main)
+      const pot = $s('#tp-pot');
+      // (sans glisser : il réapparaît au milieu, en fondu)
+      const remplirPot = () => { pot.style.transition = 'none'; pot.style.transform = ''; pot.style.opacity = '0'; void pot.getBoundingClientRect(); pot.style.transition = ''; pot.style.opacity = '1'; };
+      let gains = 0;
+      function gagner() {
+        pot.style.transform = 'translate(126px,44px) scale(.6)'; pot.style.opacity = '0';
+        gains++;
+        setTimeout(() => { if (vit()) $s('#tp-pile').innerHTML = pileJ(302, 290, 2 + gains * 2, 'j') + pileJ(322, 288, 2 + gains, 'r') + (gains > 1 ? pileJ(342, 292, gains, 'b') : ''); }, 520);
+      }
+      // une main : la donne, Skouat se couche, Kiki pousse un jeton, Gérard accuse quelqu'un, puis le bluffeur relance
+      let k = 0;
+      async function manche() {
+        poser('occupe'); effacer();
+        const M = TP_MANCHES[k];
+        zone.dataset.bluff = M.bluff;
+        lun.classList.remove('teinte', 'noir'); queue.classList.remove('fou'); chTete.style.transform = ''; goutte.classList.remove('vu');
+        remplirPot(); $s('#tp-black').classList.remove('vu');
+        indice.textContent = 'Main ' + (k + 1) + ' sur 3.';
+        donner(k);
+        dire(k === 0 ? (hamac ? 'Tu joues depuis ton hamac. Gérard distribue quand même.' : 'Gérard distribue.') : k === 1 ? 'Nouvelle main.' : 'Dernière main.');
+        await wait(1700); if (!vit()) return;
+        if (k === 0) { dire('Skouat se couche. (Il dort.)'); await wait(1600); if (!vit()) return; }
+        rejoue($s('#tp-kj'), 'pousse'); joue('jeton', 0.35);
+        if (k === 0) dire(boude ? 'Kiki boude. Il pousse quand même un jeton par terre.' : 'Kiki pousse un jeton par terre.');
+        else if (k === 1) dire('Kiki pousse encore un jeton.');
+        else dire('Kiki n’a plus de jetons. Il pousse les tiens.');
+        await wait(1500); if (!vit()) return;
+        bulleSur(M.gerard, 'Bluff.', 'Gérard'); joue('gerard', 0, 16);
+        dire(k === 2 ? 'Gérard voit des bluffeurs partout. Lui aussi.' : 'Gérard voit des bluffeurs partout.');
+        await wait(1700); if (!vit()) return;
+        effacer();
+        // le bluffeur relance, et se trahit
+        if (M.bluff === 'chien') {
+          queue.classList.add('fou'); joue('fouette'); joue('mise', 0.3);
+          chTete.style.transform = 'rotate(16deg)'; goutte.classList.add('vu');
+          dire(nom + ' relance.');
+        } else if (k === 2) {
+          bulleSur('secretaire', 'Tapis' + FIN + '!', ''); joue('tapisdit'); joue('mise', 0.35);
+          $s('#tp-black').classList.add('vu'); lun.classList.add('noir'); joue('ting', 0.6);
+          dire('Le secrétaire fait tapis. Avec sa black card.');
+        } else {
+          lun.classList.add('teinte'); joue('ting'); joue('mise', 0.25);
+          dire('Le secrétaire relance.');
+        }
+        await wait(900); if (!vit()) return;
+        indice.textContent = 'Main ' + (k + 1) + ' sur 3. Qui bluffe' + FIN + '? Touche-le.';
+        poser('accuse');
+      }
+      // elle accuse quelqu'un ; si c'est le bluffeur, ses cartes se retournent et le pot est à elle
+      async function accuser(s) {
+        if (etat !== 'accuse') return;
+        const M = TP_MANCHES[k];
+        if (s !== M.bluff) {
+          rejoue(joueur(s), 'non'); joue(s === 'skouat' ? 'ronfle' : s === 'kiki' ? 'mrrp' : s === 'chien' ? 'wouf' : 'pff'); buzz(10);
+          dire(RATE[s]);
           return;
         }
-        // la bande sort de la machine
-        indice.textContent = 'Développement…'; poses.hidden = true; joue('imprime');
-        await wait(1500);
-        memo.photomaton = prises.slice(); sauver();
-        bande(true);
-      }));
-      refaire.addEventListener('click', () => { joue('clac'); debut(); });
+        poser('occupe'); effacer(); buzz([10, 40, 10]);
+        svg.querySelectorAll('.main-p[data-s="' + M.bluff + '"] .retourne').forEach((c, i) => { c.innerHTML = carteP(M.cartes[i], 17); rejoue(c, 'vu'); });
+        indice.textContent = '';
+        joue('tada');
+        dire(k === 0 ? 'Bluff' + FIN + '! Un 2 et un 7. Ses lunettes se teintent quand il bluffe.'
+          : k === 1 ? 'Bluff' + FIN + '! Un 2, et une carte mâchouillée. ' + nom + ' ne te regardait plus.'
+          : 'Bluff' + FIN + '! Encore un 2 et un 7. Et ses lunettes sont noires.');
+        await wait(2400); if (!vit()) return;
+        if (k < 2) {
+          gagner(); joue('gain');
+          dire('Le pot est à toi.');
+          await wait(1700); if (!vit()) return;
+          k++; manche();
+          return;
+        }
+        // la dernière : sa black card, de près ; puis tout est à elle
+        $s('#tp-noire').classList.add('vu'); joue('feutre');
+        dire('Sa black card. Une carte de fidélité, coloriée au feutre.');
+        await wait(3000); if (!vit()) return;
+        $s('#tp-noire').classList.remove('vu');
+        gagner(); joue('gain'); $s('#tp-black').classList.add('gagne');
+        await wait(900); if (!vit()) return;
+        bulleSur('secretaire', 'Deuxième. Je sors rentable.', 'le secrétaire'); joue('rentable');
+        dire('Tu gagnes tout. Il finit deuxième.');
+        await wait(2700); if (!vit()) return;
+        effacer();
+        choix.hidden = false; choix.classList.add('appear');
+        choix.querySelectorAll('.opt').forEach((b) => { b.disabled = false; b.classList.remove('choisi'); });
+        choix.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
+        poser('choix');
+      }
+      zone.addEventListener('click', (e) => {
+        const z = e.target.closest && e.target.closest('.suspect');
+        if (z) accuser(z.dataset.s);
+      });
+      // son choix (gardé : elle s'en servira au marché de Noël, le 22), puis son cadeau
+      async function choisir(c) {
+        if (etat !== 'choix') return;
+        poser('occupe');
+        memo.blackcard = c; sauver();
+        choix.querySelectorAll('.opt').forEach((b) => { b.classList.toggle('choisi', b.dataset.c === c); b.disabled = true; });
+        joue('toc'); buzz([10, 40, 10]);
+        await wait(600); if (!vit()) return;
+        choix.hidden = true;
+        const bc = $s('#tp-black'); bc.classList.remove('gagne');
+        if (c === 'garde') { bc.classList.add('a-elle'); joue('kaching'); dire('Tu la gardes. Au marché de Noël, c’est avec elle que tu paieras.'); }
+        else { bc.classList.add('a-lui'); joue('bulle'); lun.classList.remove('noir'); dire('Tu la lui rends. Il la serre contre lui. Ses lunettes s’éclaircissent.'); }
+        await wait(2600); if (!vit()) return;
+        // le cadeau : le jeton citron
+        $s('#tp-cadeau').classList.add('vu'); joue('tada');
+        dire('Et pour toi, le jeton citron.');
+        await wait(1900); if (!vit()) return;
+        $s('#tp-etiq').classList.add('vu'); joue('pop');
+        dire('Il porte bonheur. Et il bluffe.');
+        await wait(2000); if (!vit()) return;
+        f.querySelector('#tp-fin-t').textContent = c === 'garde' ? '«' + FIN + 'Le code, c’est 2317.' + FIN + '»' : '«' + FIN + 'Merci. Elle ressortira pour payer les verres.' + FIN + '»';
+        fin.hidden = false; fin.classList.add('appear'); joue('bulle');
+        await wait(900); if (!vit()) return;
+        fb.hidden = false; fb.classList.add('appear');
+        fb.scrollIntoView({ block: 'end', behavior: reduce ? 'auto' : 'smooth' });
+        poser('fin');
+      }
+      choix.querySelectorAll('.opt').forEach((b) => b.addEventListener('click', () => choisir(b.dataset.c)));
+      manche();
+    },
+  };
+
+  /* casier n°15 : la vitrine de Noël. Un canon à neige souffle hors du casier ; Gérard en tombe, raide comme un mannequin :
+     il servira de mannequin. Elle habille le comité en faisant glisser les costumes de la malle : Gérard en renne (son
+     nez s'allume quand il râle), Skouat en bébé lutin dans un berceau, Kiki en étoile (il grimpe en haut du sapin), le
+     tuteur en mouton, le secrétaire en sapin. Puis elle tourne la manivelle de la machine à neige : elle s'emballe, tout
+     le monde est enseveli, seul le nez de Gérard clignote. Son choix (memo.costume) : qui garde son costume jusqu'au 24
+     (on le reverra). Le cadeau : un pull de Noël moche, avec le comité tricoté dessus. */
+  const VT_QUI = { renne: 'gerard', berceau: 'skouat', etoile: 'kiki', mouton: 'chien', sapin: 'secretaire' };
+  const VT_ZONES = { chien: [8, 158, 92, 96], secretaire: [94, 108, 74, 148], gerard: [176, 120, 70, 134], kiki: [244, 156, 58, 98], skouat: [288, 192, 72, 64] };
+  const VT_SLOTS = { renne: 40, berceau: 110, etoile: 180, mouton: 250, sapin: 320 };
+  const etoile5 = (cx, cy, R, r) => 'M' + Array.from({ length: 10 }, (_, i) => { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r : R; return r1(cx + q * Math.cos(a)) + ' ' + r1(cy + q * Math.sin(a)); }).join('L') + 'Z';
+  // les costumes, dans la malle (une icône centrée en 0,0, d'environ 40 de large)
+  const VT_ICONES = {
+    renne: '<path d="M-10 -2Q-17 -12 -12 -21M-13 -13L-19 -15M-11 -8L-17 -5M10 -2Q17 -12 12 -21M13 -13L19 -15M11 -8L17 -5" stroke="#7a4a2a" stroke-width="2.8" fill="none" stroke-linecap="round"/>'
+      + '<circle cx="0" cy="6" r="6.4" fill="#e8453c" stroke="#a8322a" stroke-width="1.4"/><circle cx="-2" cy="4" r="1.8" fill="#fff" opacity=".7"/>',
+    berceau: '<path d="M-17 2Q0 18 17 2L16 8Q0 22 -16 8Z" fill="#a86b3c"/><path d="M-19 12Q0 22 19 12" stroke="#7a4a2a" stroke-width="2.4" fill="none" stroke-linecap="round"/>'
+      + '<path d="M-6 -1L3 -19L10 -1Z" fill="#2f8a4e"/><circle cx="3" cy="-20" r="2.8" fill="#fff"/><rect x="-8" y="-3" width="20" height="4.4" rx="2.2" fill="#fff"/>',
+    etoile: '<path d="' + etoile5(0, 0, 19, 8.4) + '" fill="#f2cf3b" stroke="#c9a51e" stroke-width="1.8" stroke-linejoin="round"/>',
+    mouton: '<g fill="#fbfaf6" stroke="#ddd6c8" stroke-width="1"><circle cx="-10" cy="3" r="7"/><circle cx="0" cy="-3" r="8"/><circle cx="10" cy="3" r="7"/><circle cx="-4" cy="8" r="6"/><circle cx="5" cy="8" r="6"/></g>'
+      + '<ellipse cx="-16" cy="-4" rx="5" ry="2.6" fill="#2b2f38" transform="rotate(-25 -16 -4)"/><ellipse cx="16" cy="-4" rx="5" ry="2.6" fill="#2b2f38" transform="rotate(25 16 -4)"/>',
+    sapin: '<path d="M0 -20L-9 -7H-5L-13 5H-7L-16 15H16L7 5H13L5 -7H9Z" fill="#2f8a4e"/><rect x="-3" y="15" width="6" height="5" fill="#7a4a2a"/>'
+      + '<circle cx="-4" cy="2" r="2.1" fill="#e8453c"/><circle cx="5" cy="9" r="2.1" fill="#f2cf3b"/><circle cx="2" cy="-7" r="1.9" fill="#6fb3d9"/>',
+  };
+  // le pull moche : le comité tricoté (7 × 7 mailles chacun : Gérard en renne, Skouat en lutin, Kiki sous son étoile, le tuteur
+  // en mouton, le secrétaire en sapin)
+  const PULL_MAILLES = [
+    ['b.....b', '.b...b.', '..kkk..', '.kkkkk.', '.sksks.', '.ssrss.', '..ggg..'],
+    ['....vw.', '...vv..', '..vvv..', '.wwwww.', '.odood.', '.ooooo.', 'oo...oo'],
+    ['...y...', '..yyy..', '.n.y.n.', '.nnnnn.', '.nynyn.', '.nnnnn.', '..n.n..'],
+    ['.w...w.', 'wwwwwww', 'wcccccw', 'wckckcw', 'wcccccw', 'wwckcww', '.wwwww.'],
+    ['...y...', '...v...', '..vvv..', '.vrvvv.', '..vvv..', '.vvvrv.', 'vvvvvvv'],
+  ];
+  const PULL_C = { b: '#7a4a2a', k: '#1e1a16', s: '#f2caa7', r: '#e8453c', g: '#bdb8ae', v: '#2f8a4e', w: '#fffdf8', o: '#a07a52', d: '#4b3a2b', y: '#f2cf3b', n: '#16151b', c: '#9aa3b0' };
+  // la vitrine (360 × 300) : le décor peint (le ciel, les collines), la guirlande, la machine à neige et sa manivelle ; sur la
+  // fausse neige, le tuteur, le secrétaire, Gérard sur son socle de mannequin, Kiki sur un paquet cadeau, Skouat ; leurs
+  // costumes (cachés, classe cost) ; la neige qui tombe, la congère ; en bas, la malle des costumes ; par-dessus, le pull
+  // o : { boude, cq }
+  function sceneVitrine(o) {
+    const defs = '<defs><linearGradient id="vt-ciel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f2e63"/><stop offset="1" stop-color="#4466b0"/></linearGradient>'
+      + '<pattern id="vt-maille" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 0L2 3L4 0" stroke="#000" stroke-opacity=".12" stroke-width=".7" fill="none"/></pattern></defs>';
+    const etoiles = [[30, 40], [70, 24], [112, 50], [160, 34], [204, 54], [246, 30], [96, 86], [186, 92], [262, 78], [20, 110], [140, 120], [228, 116]]
+      .map(([x, y], i) => '<circle class="' + (i % 3 ? '' : 'etoile') + '" cx="' + x + '" cy="' + y + '" r="' + (i % 2 ? 1.2 : 1.7) + '" fill="#fff" opacity=".8"/>').join('');
+    const pins = [[24, 196, 1], [62, 186, .8], [228, 188, .9], [270, 182, .7], [176, 200, .6]]
+      .map(([x, y, s]) => '<path d="M' + x + ' ' + r1(y - 26 * s) + 'L' + r1(x - 9 * s) + ' ' + y + 'H' + r1(x + 9 * s) + 'Z" fill="#2e5a74"/>').join('');
+    const decor = '<rect width="360" height="300" fill="url(#vt-ciel)"/>' + etoiles
+      + '<path d="M54 40A13 13 0 1 0 66 60A10 10 0 1 1 54 40Z" fill="#f6eec2"/>' + pins
+      + '<path d="M0 206Q60 170 120 196Q180 164 250 192Q310 172 360 198V300H0Z" fill="#dfe9f7"/><path d="M0 228Q80 202 160 222Q240 198 360 226V300H0Z" fill="#eef4fb"/>';
+    // la guirlande, en haut de la vitrine
+    const pts = Array.from({ length: 13 }, (_, i) => { const t = i / 12, x = 6 + t * 348, y = 12 + 14 * Math.sin(Math.PI * ((t * 2) % 1)); return [r1(x), r1(y)]; });
+    const guirlande = '<path d="M' + pts.map((p) => p.join(' ')).join('L') + '" stroke="#2a3346" stroke-width="1.4" fill="none"/>'
+      + '<g class="guirl">' + pts.map(([x, y], i) => '<ellipse cx="' + x + '" cy="' + r1(y + 4) + '" rx="3" ry="4.2" fill="' + ['#ff5a4a', '#ffd84a', '#6fd3ff', '#8fe39a'][i % 4] + '"/>').join('') + '</g>';
+    // la machine à neige et sa manivelle
+    const machine = '<rect x="290" y="44" width="58" height="34" rx="6" fill="#d7dfea" stroke="#7d8da6" stroke-width="2"/><rect x="272" y="52" width="20" height="16" rx="3" fill="#aab6c8" stroke="#7d8da6" stroke-width="1.4"/>'
+      + '<text x="319" y="65" text-anchor="middle" font-family="Figtree,Arial,sans-serif" font-weight="900" font-size="8.4" letter-spacing=".6" fill="#3b4a66">NEIGE</text>'
+      + '<rect x="327" y="77" width="6" height="9" fill="#7d8da6"/>'
+      + '<g class="manivelle" id="vt-manivelle" style="transform-origin:330px 86px"><path d="M330 86H344" stroke="#5b6479" stroke-width="3.6" stroke-linecap="round"/><circle cx="345" cy="86" r="4.8" fill="#e8453c"/></g>'
+      + '<circle cx="330" cy="86" r="3.2" fill="#3b4a66"/>';
+    const sol = '<path d="M0 252Q30 243 60 250Q100 241 140 250Q180 243 220 250Q260 242 300 250Q330 244 360 250V300H0Z" fill="#fbfdff"/><path d="M20 262Q60 256 100 262M180 266Q220 260 260 266" stroke="#dbe6f3" stroke-width="2" fill="none"/>';
+    // le tuteur ; son costume de mouton (la laine sur le corps, une capuche à oreilles)
+    const laine = [[40, 222, 8], [50, 216, 8], [62, 216, 8], [73, 222, 8], [38, 234, 8], [48, 230, 9], [60, 229, 9], [72, 233, 8], [44, 243, 8], [56, 242, 9], [68, 243, 8], [78, 240, 7],
+      [37, 183, 7], [45, 175, 7.4], [57, 172, 7.6], [69, 175, 7.4], [77, 183, 7]];
+    const chien = '<g class="perso" data-p="chien"><use href="#dessin-tuteur" xlink:href="#dessin-tuteur" x="14" y="164" width="86" height="86"/>'
+      + '<g class="cost" data-c="mouton"><g fill="#fbfaf6" stroke="#ddd6c8" stroke-width="1">' + laine.map(([x, y, r]) => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '"/>').join('') + '</g>'
+      + '<ellipse cx="31" cy="190" rx="7" ry="3.4" fill="#2b2f38" transform="rotate(-30 31 190)"/><ellipse cx="84" cy="190" rx="7" ry="3.4" fill="#2b2f38" transform="rotate(30 84 190)"/></g></g>';
+    // le secrétaire ; son costume de sapin (ses guirlandes, ses boules ; sa tête et sa casquette du 2 dépassent)
+    const tete2 = '<use href="#cq-' + o.cq + '" xlink:href="#cq-' + o.cq + '" x="111" y="123" width="41" height="30"/>'
+      + (o.cq === 'chad' ? '<use href="#lunettes-chad" xlink:href="#lunettes-chad" x="105" y="131" width="50" height="50"/>' : '');
+    const boules = [[118, 190, '#e8453c'], [142, 186, '#6fb3d9'], [112, 214, '#f2cf3b'], [147, 212, '#e8453c'], [128, 228, '#6fb3d9'], [104, 240, '#e8453c'], [155, 238, '#f2cf3b'], [126, 246, '#e8453c']];
+    const secretaire = '<g class="perso" data-p="secretaire"><g transform="translate(130 250) scale(.5)">' + corpsE('', 'vt-ec') + '</g>' + tete2
+      + '<g class="cost" data-c="sapin"><path d="M130 204L92 250H168Z" fill="#256f3f"/><path d="M130 180L98 224H162Z" fill="#2a7d46"/><path d="M130 160L104 198H156Z" fill="#2f8a4e"/>'
+      + '<path d="M110 195Q130 205 150 193M104 221Q130 233 156 219M98 246Q130 256 162 244" stroke="#f2cf3b" stroke-width="2" fill="none"/>'
+      + '<g class="boules">' + boules.map(([x, y, c]) => '<circle cx="' + x + '" cy="' + y + '" r="3.2" fill="' + c + '"/>').join('') + '</g>'
+      + '<g transform="translate(130 154) scale(.5)">' + teteE('fier') + '</g>' + tete2 + '</g></g>';
+    // Gérard, sur son socle de mannequin ; son costume de renne (les bois, le nez rouge)
+    const gerard = '<g class="perso" data-p="gerard"><ellipse cx="212" cy="251" rx="22" ry="5" fill="#8a8f9a"/><rect x="209.5" y="238" width="5" height="12" fill="#8a8f9a"/>'
+      + '<rect x="202" y="210" width="9" height="32" fill="#4a3b30"/><rect x="213" y="210" width="9" height="32" fill="#4a3b30"/><ellipse cx="205" cy="242" rx="7" ry="3" fill="#1e1a16"/><ellipse cx="219" cy="242" rx="7" ry="3" fill="#1e1a16"/>'
+      + '<rect x="183" y="189" width="8" height="30" rx="4" fill="#94734b"/><rect x="233" y="189" width="8" height="30" rx="4" fill="#94734b"/><circle cx="187" cy="220" r="4.2" fill="#f2caa7"/><circle cx="237" cy="220" r="4.2" fill="#f2caa7"/>'
+      + '<g transform="translate(212 172) scale(.58)">' + GERARD_CORPS + teteG('non') + '</g>'
+      + '<g class="cost" data-c="renne"><path d="M203 152Q192 136 198 120M197 138L188 134M199 128L191 120M221 152Q232 136 226 120M227 138L236 134M225 128L233 120" stroke="#7a4a2a" stroke-width="3.2" fill="none" stroke-linecap="round"/>'
+      + '<circle class="nez-r" cx="212" cy="174" r="4" fill="#d63a2e" stroke="#9e2820" stroke-width="1"/><circle class="nez-halo" cx="212" cy="174" r="9" fill="#ff5a4a" opacity="0"/></g></g>';
+    // Kiki, sur un paquet cadeau (son étoile, derrière lui ; il grimpera en haut du sapin)
+    const kiki = '<g class="perso" data-p="kiki"><rect x="254" y="226" width="36" height="24" rx="2" fill="#d6453b"/><rect x="269" y="226" width="6" height="24" fill="#f2cf3b"/><rect x="254" y="235" width="36" height="5" fill="#f2cf3b"/>'
+      + '<path d="M272 226Q262 214 266 222Q270 228 272 226Q282 214 278 222Q274 228 272 226Z" fill="#f2cf3b"/>'
+      + '<g id="vt-k" transform="translate(272 227)"><g class="cost" data-c="etoile"><path d="' + etoile5(0, -38, 28, 12.6) + '" fill="#f2cf3b" stroke="#c9a51e" stroke-width="2" stroke-linejoin="round"/></g>'
+      + (o.boude ? CS_KIKI_DOS : KIKI_FACE) + '</g></g>';
+    // Skouat ; son costume de bébé lutin (le berceau, le bonnet)
+    const skouat = '<g class="perso" data-p="skouat"><g class="cost" data-c="berceau"><path d="M296 238Q322 260 348 238L347 248Q322 266 297 248Z" fill="#8a5530"/></g>'
+      + '<use href="#skouat-dort" xlink:href="#skouat-dort" x="298" y="210" width="48" height="38"/>'
+      + '<g class="cost" data-c="berceau"><path d="M292 244Q322 262 352 244L350 254Q322 272 294 254Z" fill="#a86b3c"/><path d="M290 262Q322 276 354 262" stroke="#7a4a2a" stroke-width="3" fill="none" stroke-linecap="round"/>'
+      + '<path d="M326 229L343 209L342 228Z" fill="#2f8a4e"/><circle cx="344" cy="208" r="3.2" fill="#fff"/><rect x="324" y="226" width="20" height="5" rx="2.5" fill="#fff" transform="rotate(-8 334 228)"/></g>'
+      + '<g class="zz" fill="#5b6f94" font-family="Fraunces,Georgia,serif" font-style="italic" font-weight="800"><text x="344" y="200" font-size="12">z</text><text x="352" y="190" font-size="9">z</text></g></g>';
+    // la neige qui tombe (de plus en plus fort), la congère, le nez de Gérard qui clignote par-dessus
+    const flocons = '<g class="flocons" pointer-events="none">' + Array.from({ length: 46 }, (_, i) => '<circle class="fl" cx="' + ((i * 83) % 356 + 2) + '" cy="' + (-8 - (i * 37) % 60) + '" r="' + (1.4 + (i % 3) * 0.6) + '" fill="#fff" style="animation-delay:-' + ((i * 0.37) % 3).toFixed(2) + 's"/>').join('') + '</g>';
+    const congere = '<g class="congere" id="vt-congere" pointer-events="none"><path d="M0 300V146Q20 108 50 132Q76 70 106 84Q132 34 162 74Q186 70 212 102Q240 90 262 120Q290 104 314 134Q340 122 360 140V300Z" fill="#fbfdff" stroke="#d6e4f2" stroke-width="2"/>'
+      + '<path d="M30 170Q60 160 90 172M150 140Q180 130 210 144M250 168Q280 160 320 172" stroke="#dbe6f3" stroke-width="3" fill="none" stroke-linecap="round"/></g>'
+      + '<g class="nez2" id="vt-nez2" pointer-events="none"><circle cx="212" cy="174" r="15" fill="#ff5a4a" opacity=".3"/><circle cx="212" cy="174" r="9" fill="#ff5a4a" opacity=".45"/><circle cx="212" cy="174" r="5.4" fill="#ff2a1f"/><circle cx="210.4" cy="172.4" r="1.6" fill="#fff" opacity=".8"/></g>';
+    // la malle des costumes, en bas
+    const malle = '<rect x="0" y="262" width="360" height="38" fill="#6b3f22"/><path d="M0 262H360" stroke="#8a5a34" stroke-width="3"/><path d="M0 296H360" stroke="#4e2e18" stroke-width="2"/>'
+      + Object.keys(VT_SLOTS).map((c) => '<rect x="' + (VT_SLOTS[c] - 26) + '" y="266" width="52" height="30" rx="7" fill="#4e2e18" opacity=".55"/>').join('')
+      + Object.keys(VT_SLOTS).map((c) => '<g class="costume" data-c="' + c + '" transform="translate(' + VT_SLOTS[c] + ' 281)"><rect x="-26" y="-17" width="52" height="34" rx="8" fill="#fff" fill-opacity="0"/>' + VT_ICONES[c] + '</g>').join('');
+    // le pull moche (son cadeau) : le corps, les manches, les côtes, deux bandes de zigzags, le comité au milieu, l'étiquette
+    const zig = (y) => '<path d="M86 ' + y + Array.from({ length: 47 }, (_, i) => 'l4 ' + (i % 2 ? 6 : -6)).join('') + '" stroke="#fffdf8" stroke-width="2.4" fill="none" stroke-linejoin="round"/>';
+    const mailles = PULL_MAILLES.map((m, k) => m.map((ligne, j) => [...ligne].map((c, i) => c === '.' ? '' : '<rect x="' + r1(92 + k * 36 + i * 4.6) + '" y="' + r1(140 + j * 4.6) + '" width="4.7" height="4.7" fill="' + PULL_C[c] + '"/>').join('')).join('')).join('');
+    const pull = '<g class="cadeau-v" id="vt-cadeau" pointer-events="none"><rect width="360" height="300" fill="#0c0816" opacity=".78"/>'
+      + '<g class="pull-v"><path d="M124 62Q180 52 236 62L288 84L314 150L288 160L276 120V236Q180 250 84 236V120L72 160L46 150L72 84Z" fill="#c43a3a"/>'
+      + '<path d="M124 62Q180 52 236 62L288 84L314 150L288 160L276 120V236Q180 250 84 236V120L72 160L46 150L72 84Z" fill="url(#vt-maille)"/>'
+      + '<path d="M150 60Q180 82 210 60" stroke="#8f2828" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M86 230Q180 244 274 230" stroke="#8f2828" stroke-width="11" fill="none"/>'
+      + '<path d="M46 150L72 160M314 150L288 160" stroke="#8f2828" stroke-width="9" stroke-linecap="round"/>'
+      + zig(104) + zig(206) + '<g fill="#fffdf8">' + [[100, 120], [140, 122], [220, 120], [260, 122], [120, 188], [240, 190], [180, 124]].map(([x, y]) => '<path d="M' + x + ' ' + (y - 4) + 'V' + (y + 4) + 'M' + (x - 4) + ' ' + y + 'H' + (x + 4) + '" stroke="#fffdf8" stroke-width="1.6"/>').join('') + '</g>'
+      + mailles + '</g>'
+      + '<g class="etiq-v" id="vt-etiq"><g transform="translate(120 250) rotate(-4)"><rect width="120" height="30" rx="3" fill="#ffe14d" stroke="#d6b21a" stroke-width="1"/>'
+      + '<text x="60" y="12.6" text-anchor="middle" font-family="Figtree,Arial,sans-serif" font-weight="900" font-size="7.8" fill="#1e2944">Tricoté par Gérard.</text>'
+      + '<text x="60" y="23.6" text-anchor="middle" font-family="Figtree,Arial,sans-serif" font-weight="700" font-size="6.8" fill="#1e2944">Contraint et forcé.</text></g></g></g>';
+    return '<svg viewBox="0 0 360 300" aria-hidden="true">' + defs + decor + guirlande + machine + sol + chien + secretaire + gerard + kiki + skouat
+      + '<circle id="vt-man-zone" cx="330" cy="86" r="30" fill="#fff" fill-opacity="0"/>' + flocons + congere + malle + pull + '</svg>';
+  }
+  // Gérard en pied (pour l'ouverture : il tombe, raide), les pieds en 0,0
+  const GERARD_PIED = '<rect x="-10" y="-40" width="9" height="38" fill="#4a3b30"/><rect x="1" y="-40" width="9" height="38" fill="#4a3b30"/><ellipse cx="-6" cy="-2" rx="7" ry="3" fill="#1e1a16"/><ellipse cx="7" cy="-2" rx="7" ry="3" fill="#1e1a16"/>'
+    + '<rect x="-30" y="-74" width="8" height="32" rx="4" fill="#94734b"/><rect x="22" y="-74" width="8" height="32" rx="4" fill="#94734b"/><circle cx="-26" cy="-42" r="4.4" fill="#f2caa7"/><circle cx="26" cy="-42" r="4.4" fill="#f2caa7"/>'
+    + '<g transform="translate(0 -92) scale(.7)">' + GERARD_CORPS + teteG('non') + '</g>';
+  // son ouverture : le canon à neige souffle hors du casier ; Gérard est projeté au milieu de l'écran, et tombe, raide
+  async function ouvertureNeige(b) {
+    b.classList.add('neige-o');
+    buzz([20, 30, 60]);
+    joue('canon'); joue('boum', 1.35);
+    let el = null;
+    if (!reduce) {
+      el = document.createElement('div');
+      el.className = 'neige-ecran'; el.setAttribute('aria-hidden', 'true');
+      el.innerHTML = '<i class="voile-n"></i>' + Array.from({ length: 44 }, () => '<i class="flocon-o"></i>').join('')
+        + '<div class="g-o"><svg viewBox="-50 -122 100 126" aria-hidden="true"><g class="raide">' + GERARD_PIED + '</g></svg></div>';
+      document.body.appendChild(el);
+      const r = el.getBoundingClientRect(), W = Math.round(r.width || innerWidth), H = Math.round(r.height || innerHeight);
+      const c = b.getBoundingClientRect(), cx = c.left - r.left + c.width / 2, cy = c.top - r.top + c.height / 2;
+      el.querySelectorAll('.flocon-o').forEach((fl, i) => {
+        const a = (-160 + (i * 47) % 140) * Math.PI / 180, d = 120 + (i * 61) % 240;
+        fl.style.left = Math.round(cx - 5) + 'px'; fl.style.top = Math.round(cy - 5) + 'px';
+        fl.style.setProperty('--x', Math.round(Math.cos(a) * d) + 'px'); fl.style.setProperty('--y', Math.round(Math.sin(a) * d) + 'px');
+        fl.style.animationDelay = ((i % 11) * 0.035).toFixed(2) + 's';
+      });
+      // Gérard : 100 px de large ; ses pieds (0, 0) tombent à (50, 122) px
+      const g = el.querySelector('.g-o');
+      const pose = (x, y, s, t) => { g.style.transition = t || 'none'; g.style.transformOrigin = '50px 122px'; g.style.transform = 'translate(' + Math.round(x - 50) + 'px,' + Math.round(y - 122) + 'px) scale(' + s + ')'; };
+      pose(cx, cy, 0.2);
+      void el.offsetWidth;
+      el.classList.add('vu');
+      setTimeout(() => { if (el.isConnected) pose(W * 0.42, H * 0.6, 1, 'transform .55s cubic-bezier(.2,.9,.3,1)'); }, 250);
+      setTimeout(() => { if (el.isConnected) el.querySelector('.raide').classList.add('tombe'); }, 1000);
+    }
+    await wait(2700);
+    if (el) { el.classList.add('fin'); setTimeout(() => el.remove(), 700); }
+    setTimeout(() => b.classList.remove('neige-o'), 2900);
+  }
+  CASES[15] = {
+    // la veille, le casier s'agite : de la neige tombe de sous sa porte, une guirlande clignote dessus
+    teaser: { cls: 'neige', son: [['grelots']], dit: 'Demain. Il neige à l’intérieur.', annonce: 'Le casier n°15 fait tinter des grelots.' },
+    // il s'ouvre sur un canon à neige ; Gérard en tombe, raide comme un mannequin
+    ouverture: (b) => ouvertureNeige(b),
+    icone: '<svg viewBox="0 0 100 90" aria-hidden="true"><path d="M36 16Q50 10 64 16L84 26L92 50L82 54L76 38V80Q50 86 24 80V38L18 54L8 50L16 26Z" fill="#c43a3a"/>'
+      + '<path d="M26 44' + Array.from({ length: 12 }, (_, i) => 'l4.2 ' + (i % 2 ? 5 : -5)).join('') + '" stroke="#fffdf8" stroke-width="2.4" fill="none"/>'
+      + '<path d="' + etoile5(50, 62, 9, 4) + '" fill="#f2cf3b"/><path d="M42 16Q50 24 58 16" stroke="#8f2828" stroke-width="4" fill="none"/></svg>',
+    html: '<div class="f-sur">Casier n°15 · mardi 15 décembre</div>'
+      + '<h2 class="f-titre" id="f-titre">La vitrine de Noël</h2>'
+      + '<p class="f-dit">Ce soir, c’est toi qui fais la vitrine. Le comité sert de mannequins. Gérard, surtout.</p>'
+      + '<div class="vt" id="vt" data-etat="occupe"></div>'
+      + '<p class="indice" id="vt-indice"></p>'
+      + '<div class="vt-choix" id="vt-choix" hidden><p class="f-dit">Qui garde son costume jusqu’au 24' + FIN + '?</p><div class="options">'
+      + ['gerard', 'skouat', 'kiki', 'chien', 'secretaire'].map((p) => '<button class="opt" type="button" data-c="' + p + '"><svg viewBox="-26 -22 52 44" aria-hidden="true">' + VT_ICONES[Object.keys(VT_QUI).find((c) => VT_QUI[c] === p)] + '</svg><span></span></button>').join('')
+      + '</div></div>'
+      + '<p class="com" id="vt-com"></p>'
+      + '<div class="vente" id="vt-fin" hidden><svg class="av" viewBox="0 0 100 100" aria-hidden="true"><use href="#av-enzo" xlink:href="#av-enzo"/></svg>'
+      + '<p><small>Le secrétaire</small><span id="vt-fin-t"></span></p></div>'
+      + '<button class="f-btn" type="button" hidden>Au boulot</button>',
+    apres(f) {
+      // ses choix d'avant : Kiki qui boude (le 3 : de dos, même en étoile), la casquette du 2, le nom du tuteur (le 4)
+      const boude = memo.boule === 'elle';
+      const cq = ['magasin', 'bob', 'lutin', 'chad'].indexOf(memo.casquette) >= 0 ? memo.casquette : 'magasin';
+      const zone = f.querySelector('#vt');
+      zone.innerHTML = sceneVitrine({ boude, cq });
+      const svg = zone.querySelector('svg');
+      const $s = (s) => svg.querySelector(s);
+      const choix = f.querySelector('#vt-choix'), com = f.querySelector('#vt-com'), indice = f.querySelector('#vt-indice');
+      const fin = f.querySelector('#vt-fin'), fb = f.querySelector('.f-btn');
+      const vit = () => zone.isConnected && !feuille.hidden;
+      // où en est la case (pour les essais) : habille (les costumes), neige (la manivelle), choix, fin, ou occupe
+      let etat = 'occupe';
+      const poser = (e) => { etat = e; zone.dataset.etat = e; };
+      const dire = (t) => { com.textContent = t; if (t && vit()) com.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' }); };
+      const bulles = [];
+      const bulle = (t, x, y, qui, q) => {
+        const b = document.createElement('div'); b.className = 'tal-voix'; b.textContent = t;
+        if (qui) { const s = document.createElement('small'); s.textContent = qui; b.appendChild(s); }
+        if (x < 0) { b.classList.add('d'); b.style.right = (-x) + '%'; } else b.style.left = x + '%';
+        b.style.top = y + '%'; if (q) b.style.setProperty('--q', q);
+        zone.appendChild(b); bulles.push(b);
+      };
+      const effacer = () => { bulles.splice(0).forEach((b) => b.remove()); };
+      const rejoue = (el, c) => { el.classList.remove(c); void el.getBoundingClientRect(); el.classList.add(c); };
+      const nom = leTuteur(true);
+      const NOMS = { gerard: 'Gérard, en renne', skouat: 'Skouat, en bébé lutin', kiki: 'Kiki, en étoile', chien: nom + ', en mouton', secretaire: 'Le secrétaire, en sapin' };
+      choix.querySelectorAll('.opt').forEach((b) => { b.querySelector('span').textContent = NOMS[b.dataset.c]; });
+      // les costumes : ceux qu'elle a mis ; Kiki grimpe en haut du sapin s'il est en étoile et le secrétaire en sapin
+      const habille = {};
+      const costume = (c, oui) => svg.querySelectorAll('.cost[data-c="' + c + '"]').forEach((g) => g.classList.toggle('vu', oui));
+      const kEl = $s('#vt-k');
+      let kikiHaut = false;
+      const tween = (ms, fn) => new Promise((res) => { const t0 = performance.now(); const pas = (now) => { const k = Math.min(1, (now - t0) / (reduce ? 1 : ms)); fn(k); if (k < 1) requestAnimationFrame(pas); else res(); }; requestAnimationFrame(pas); });
+      async function kikiSaute(haut) {
+        if (kikiHaut === haut) return;
+        kikiHaut = haut;
+        const [x0, y0, s0] = haut ? [272, 227, 1] : [130, 124, 0.72], [x1, y1, s1] = haut ? [130, 124, 0.72] : [272, 227, 1];
+        joue('envol');
+        await tween(620, (k) => { const e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; kEl.setAttribute('transform', 'translate(' + r1(x0 + (x1 - x0) * e) + ' ' + r1(y0 + (y1 - y0) * e - 60 * Math.sin(Math.PI * k)) + ') scale(' + (s0 + (s1 - s0) * e).toFixed(3) + ')'); });
+        joue('toc');
+      }
+      // 1. l'intro : Gérard, mannequin malgré lui
+      async function intro() {
+        poser('occupe');
+        dire('Gérard est tombé raide. Il servira de mannequin.');
+        await wait(900); if (!vit()) return;
+        bulle('Contraint et forcé.', 59, 34, 'Gérard', '50%'); joue('gerard', 0, 7);
+        await wait(2100); if (!vit()) return;
+        effacer(); dire('');
+        indice.textContent = 'Fais glisser chaque costume de la malle sur quelqu’un.';
+        poser('habille');
+      }
+      // un costume sur la bonne personne : il l'enfile (et sa réaction)
+      async function habiller(c) {
+        if (habille[c]) return;
+        habille[c] = true;
+        const ic = $s('.costume[data-c="' + c + '"]'); ic.classList.add('pris');
+        costume(c, true); joue('grelots'); buzz(12);
+        if (c === 'renne') {
+          bulle('Contraint et forcé.', 59, 34, 'Gérard', '50%'); joue('gerard', 0.3, 7); joue('nez', 0.9);
+          setTimeout(() => { if (vit()) rejoue($s('.cost[data-c="renne"]'), 'allume'); }, 900);
+          dire('Gérard en renne. Son nez s’allume quand il râle.');
+          setTimeout(effacer, 2200);
+        } else if (c === 'berceau') { joue('ronfle', 0.3); dire('Skouat en bébé lutin, dans son berceau. Il dort toujours.'); }
+        else if (c === 'mouton') { joue('bele', 0.3); dire(nom + ' en mouton. Il bêle. Presque.'); }
+        else if (c === 'etoile') {
+          joue('mrrp', 0.2);
+          if (habille.sapin) { dire(boude ? 'Kiki en étoile. Il boude, mais il grimpe en haut du sapin.' : 'Kiki en étoile. Il grimpe tout en haut du sapin.'); await wait(500); kikiSaute(true); }
+          else dire('Kiki en étoile. Il attend son sapin.');
+        } else {
+          joue('rougit', 0.3, 2);
+          if (habille.etoile) { dire('Le secrétaire en sapin. Kiki lui saute sur la tête.'); await wait(500); kikiSaute(true); }
+          else dire('Le secrétaire en sapin. Il rougit. Il clignote.');
+        }
+        if (Object.keys(habille).length < 5) return;
+        poser('occupe');
+        await wait(2400); if (!vit()) return;
+        dire('La vitrine est prête. Il manque la neige.');
+        indice.textContent = 'Tourne la manivelle de la machine à neige.';
+        $s('#vt-manivelle').classList.add('appelle');
+        poser('neige');
+      }
+      // un costume sur la mauvaise personne : elle refuse (et le costume retourne dans la malle)
+      const REFUS_V = {
+        gerard: () => { joue('hmhm'); bulle('Pas ça.', 59, 34, 'Gérard', '50%'); setTimeout(effacer, 1600); return 'Gérard refuse.'; },
+        kiki: () => { joue('feule'); return 'Kiki refuse. Il vise plus haut.'; },
+        chien: () => { joue('wouf'); return nom + ' le renifle. Non.'; },
+        skouat: () => { joue('ronfle'); return 'Skouat dort. Il n’a rien vu.'; },
+        secretaire: () => { joue('rougit', 0, 1); return 'Le secrétaire rougit. Pas son style.'; },
+      };
+      // la malle : on fait glisser un costume, du doigt, jusqu'à quelqu'un
+      const pt = (e) => { const m = svg.getScreenCTM(); if (!m) return null; const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(m.inverse()); };
+      const qui = (p) => Object.keys(VT_ZONES).find((s) => { const [x, y, w, h] = VT_ZONES[s]; return p.x >= x && p.x <= x + w && p.y >= y && p.y <= y + h; }) || null;
+      const poseIc = (ic, x, y, s) => ic.setAttribute('transform', 'translate(' + r1(x) + ' ' + r1(y) + ')' + (s && s !== 1 ? ' scale(' + s + ')' : ''));
+      const rentre = (ic, x, y) => { const c = ic.dataset.c; return tween(260, (k) => poseIc(ic, x + (VT_SLOTS[c] - x) * k, y + (281 - y) * k, 1.15 - 0.15 * k)); };
+      let tient = null, tourne = null;
+      zone.addEventListener('pointerdown', (e) => {
+        const p = pt(e); if (!p) return;
+        if (etat === 'habille') {
+          const ic = e.target.closest && e.target.closest('.costume'); if (!ic || habille[ic.dataset.c]) return;
+          e.preventDefault(); try { zone.setPointerCapture(e.pointerId); } catch (x) {}
+          tient = { ic, dx: VT_SLOTS[ic.dataset.c] - p.x, dy: 281 - p.y, x: VT_SLOTS[ic.dataset.c], y: 281 };
+          poseIc(ic, tient.x, tient.y, 1.15); joue('fwip');
+        } else if (etat === 'neige' && Math.hypot(p.x - 330, p.y - 86) < 34) {
+          e.preventDefault(); try { zone.setPointerCapture(e.pointerId); } catch (x) {}
+          tourne = { a: Math.atan2(p.y - 86, p.x - 330), chemin: 0 };
+        }
+      });
+      zone.addEventListener('pointermove', (e) => {
+        const p = pt(e); if (!p) return;
+        if (tient) { tient.x = p.x + tient.dx; tient.y = p.y + tient.dy; poseIc(tient.ic, tient.x, tient.y, 1.15); }
+        else if (tourne && etat === 'neige') {
+          const a = Math.atan2(p.y - 86, p.x - 330);
+          let d = a - tourne.a; if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI;
+          tourne.a = a; tourne.chemin += Math.abs(d);
+          tourner(Math.abs(d) * 180 / Math.PI);
+        }
+      });
+      const lacher = async () => {
+        if (tourne) {
+          const t = tourne; tourne = null;
+          if (t.chemin < 0.3 && etat === 'neige') tourner(90);   // un simple toucher : un quart de tour
+          return;
+        }
+        if (!tient) return;
+        const { ic, x, y } = tient; tient = null;
+        const c = ic.dataset.c, s = qui({ x, y: y - 6 });
+        if (s && VT_QUI[c] === s) { ic.classList.add('pris'); habiller(c); return; }
+        if (s) dire(REFUS_V[s]());
+        await rentre(ic, x, y);
+      };
+      zone.addEventListener('pointerup', lacher);
+      zone.addEventListener('pointercancel', lacher);
+      // 2. la manivelle : un cran tous les 90° ; la neige tombe de plus en plus fort ; au troisième tour, elle s'emballe
+      const man = $s('#vt-manivelle');
+      let angle = 0, crans = 0, neigeDouce = false;
+      function tourner(deg) {
+        if (etat !== 'neige') return;
+        man.classList.remove('appelle');
+        angle += deg; man.style.transform = 'rotate(' + r1(angle) + 'deg)';
+        const n = Math.floor(angle / 90);
+        while (crans < n) { crans++; joue('manivelle', 0, Math.min(1, crans / 10)); }
+        if (angle >= 120 && !neigeDouce) { neigeDouce = true; zone.classList.add('doux'); joue('flocons'); dire('Il neige dans la vitrine.'); }
+        if (angle >= 480) { if (!zone.classList.contains('fort')) dire('Encore.'); zone.classList.add('fort'); }
+        if (angle >= 860) emballer();
+      }
+      // 3. elle s'emballe : tout le monde est enseveli, sauf le nez de Gérard, qui clignote
+      async function emballer() {
+        if (etat !== 'neige') return;
+        poser('occupe'); indice.textContent = '';
+        zone.classList.add('doux', 'fort', 'tempete'); man.classList.add('emballe');
+        joue('avalanche'); buzz([30, 30, 30, 30, 80]);
+        dire('La machine s’emballe.');
+        await wait(1700); if (!vit()) return;
+        $s('#vt-congere').classList.add('monte');
+        dire('Tout le monde est enseveli.');
+        await wait(2300); if (!vit()) return;
+        zone.classList.remove('tempete'); man.classList.remove('emballe');
+        $s('#vt-nez2').classList.add('clignote'); [0, 0.9, 1.8].forEach((d) => joue('nez', d));
+        dire('Sauf le nez de Gérard. Il clignote.');
+        await wait(2600); if (!vit()) return;
+        zone.classList.remove('doux', 'fort');
+        choix.hidden = false; choix.classList.add('appear');
+        choix.querySelectorAll('.opt').forEach((b) => { b.disabled = false; b.classList.remove('choisi'); });
+        choix.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
+        poser('choix');
+      }
+      // pour les essais (un clic sans pointeur) : un costume s'enfile tout seul ; la manivelle s'emballe
+      zone.addEventListener('click', (e) => {
+        if (e.pointerType || e.detail) return;
+        const ic = e.target.closest && e.target.closest('.costume');
+        if (ic && etat === 'habille') { habiller(ic.dataset.c); return; }
+        if (e.target.id === 'vt-man-zone' && etat === 'neige') emballer();
+      });
+      // 4. son choix : qui garde son costume jusqu'au 24 ; la neige fond, les autres se changent ; puis le pull moche
+      const DIT_V = {
+        gerard: 'Gérard reste un renne jusqu’au 24. Son nez aussi.',
+        skouat: 'Skouat reste un bébé lutin jusqu’au 24. Il ne s’en rendra pas compte.',
+        kiki: 'Kiki reste une étoile jusqu’au 24. Il brille.',
+        chien: nom + ' reste un mouton jusqu’au 24. Il bêle mieux.',
+        secretaire: 'Le secrétaire reste un sapin jusqu’au 24. Ne l’arrose pas.',
+      };
+      const FIN_V = {
+        gerard: 'Un renne jusqu’au 24. Il ne nous le pardonnera jamais.',
+        skouat: 'Un bébé lutin jusqu’au 24. Il dort, il s’en fiche.',
+        kiki: 'Kiki en étoile jusqu’au 24. Il le savait déjà.',
+        chien: 'Un mouton jusqu’au 24. Il bêle faux.',
+        secretaire: 'Je reste un sapin. Ne me décorez plus.',
+      };
+      async function choisir(c) {
+        if (etat !== 'choix') return;
+        poser('occupe');
+        memo.costume = c; sauver();
+        choix.querySelectorAll('.opt').forEach((b) => { b.classList.toggle('choisi', b.dataset.c === c); b.disabled = true; });
+        joue('toc'); buzz([10, 40, 10]);
+        await wait(600); if (!vit()) return;
+        choix.hidden = true;
+        $s('#vt-nez2').classList.remove('clignote'); $s('#vt-congere').classList.remove('monte'); joue('feutrine');
+        Object.keys(VT_QUI).forEach((k) => { if (VT_QUI[k] !== c) costume(k, false); });
+        if (c !== 'kiki' || kikiHaut) kikiSaute(false);
+        if (c === 'gerard') setTimeout(() => { if (vit()) { rejoue($s('.cost[data-c="renne"]'), 'allume'); joue('nez'); } }, 900);
+        if (c === 'chien') joue('bele', 0.9);
+        dire(DIT_V[c]);
+        await wait(2800); if (!vit()) return;
+        // le cadeau : un pull de Noël moche, le comité tricoté dessus
+        $s('#vt-cadeau').classList.add('vu'); joue('tada');
+        dire('Ton cadeau' + FIN + ': un pull de Noël moche. Le comité est tricoté dessus.');
+        await wait(2400); if (!vit()) return;
+        $s('#vt-etiq').classList.add('vu'); joue('pop');
+        dire('Taille unique.');
+        await wait(1800); if (!vit()) return;
+        f.querySelector('#vt-fin-t').textContent = '«' + FIN + FIN_V[c] + FIN + '»';
+        fin.hidden = false; fin.classList.add('appear'); joue('bulle');
+        await wait(900); if (!vit()) return;
+        fb.hidden = false; fb.classList.add('appear');
+        fb.scrollIntoView({ block: 'end', behavior: reduce ? 'auto' : 'smooth' });
+        poser('fin');
+      }
+      choix.querySelectorAll('.opt').forEach((b) => b.addEventListener('click', () => choisir(b.dataset.c)));
+      intro();
     },
   };
 
@@ -7509,7 +9291,7 @@ a.f-btn{text-align:center;text-decoration:none}
     // les essais du son, hors ligne : chaque son mesuré (pic et niveau moyen sur 3 s, de 0 à 1), chaque variante à part…
     sons: async () => {
       const r = {};
-      const VAR = { casquette: CQ.map((c) => c.id), rougit: [1, 2, 3, 4, 5], objet: ['boule', 'poches', 'plaid', 'choco'], thermo: [[11, 16], [16, 21]], etire: [1, 2, 3], boing: [1, 2, 3], appel: [1, 2], coup: BRUITS, sanglot: [0, 1, 2, 3], bip: [1, 2], caisse: [2, 1], gerard: [1, 2, 3, 4, 5, 6, 7, 8, 9], applaudit: [0.2, 1] };
+      const VAR = { casquette: CQ.map((c) => c.id), rougit: [1, 2, 3, 4, 5], objet: ['boule', 'poches', 'plaid', 'choco'], thermo: [[11, 16], [16, 21]], etire: [1, 2, 3], boing: [1, 2, 3], appel: [1, 2], coup: BRUITS, sanglot: [0, 1, 2, 3], bip: [1, 2], caisse: [2, 1], gerard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16], applaudit: [0.2, 1] };
       for (const nom of Object.keys(SONS)) for (const p of VAR[nom] || [undefined]) {
         const a = new OfflineAudioContext(1, 44100 * 3, 44100);
         SONS[nom](a, a.destination, 0.02, p);
