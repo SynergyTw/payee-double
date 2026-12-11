@@ -7723,7 +7723,8 @@ a.f-btn{text-align:center;text-decoration:none}
     },
   };
 
-  /* casier n°12 : la photo du badge (le photomaton refait). Il lui faut une photo pour son badge, et la règle de Gérard est
+  /* (retirée le 11/12 : la vitrine a pris le 12 ; ces dessins servent encore au badge que la 13 pose sur sa couverture)
+     casier n°12 : la photo du badge (le photomaton refait). Il lui faut une photo pour son badge, et la règle de Gérard est
      « Ne pas sourire ». À chaque compte à rebours, le comité entre dans le cadre ; elle les en sort du doigt (un toucher),
      ils reviennent, de plus en plus vite : Skouat qui s'endort sur sa tête, Laurène qui fait la même tête qu'elle, la
      truffe du tuteur sur l'objectif, la queue de Kiki, le secrétaire s'il est sorti des toilettes (le 11). Quatre photos ;
@@ -7836,193 +7837,6 @@ a.f-btn{text-align:center;text-decoration:none}
     { entrent: [['queue', 0.3], ['skouat', 0.8], [libre ? 'secretaire' : 'laurene', 1.4]], retour: 0.75 },
     { entrent: [['skouat', 0.15], ['laurene', 0.3], ['truffe', 0.45], ['queue', 0.6]].concat(libre ? [['secretaire', 0.75]] : []).concat([['gerard', 2.2]]), retour: 0, tous: true },
   ];
-  CASES[12] = {
-    // la veille, le casier s'agite : son indice
-    teaser: { cls: 'flash', son: [['flash']], dit: 'Demain. Ne souris pas.', annonce: 'Le casier n°12 fait des flashs.' },
-    // il s'ouvre en trois flashs, et le rideau du photomaton tombe
-    ouverture: (b) => ouvertureFlash(b),
-    icone: '<svg viewBox="0 0 100 90" aria-hidden="true"><path d="M50 4V22" stroke="#e8453c" stroke-width="5"/><rect x="18" y="20" width="64" height="44" rx="5" fill="#fffdf8" stroke="#c9c2b6" stroke-width="2"/>'
-      + '<rect x="18" y="20" width="64" height="10" rx="4" fill="#e8453c"/><rect x="24" y="35" width="22" height="22" fill="#cfe3f7"/><circle cx="35" cy="44" r="6" fill="#f3d0b2"/><path d="M27 57Q35 49 43 57Z" fill="#f2cf3b"/>'
-      + '<path d="M51 40H74M51 47H68" stroke="#1e2944" stroke-width="2.6" stroke-linecap="round"/></svg>',
-    html: '<div class="f-sur">Casier n°12 · samedi 12 décembre</div>'
-      + '<h2 class="f-titre" id="f-titre">La photo du badge</h2>'
-      + '<p class="f-dit">Il te faut une photo pour ton badge. Règle de Gérard' + FIN + ': ne pas sourire. Le comité veut en être.</p>'
-      + '<div class="ph" id="ph" data-etat="occupe"><div class="ph-flash" id="ph-flash"></div></div>'
-      + '<p class="indice" id="ph-indice"></p>'
-      + '<button class="suite" type="button" id="ph-b" hidden>Prendre la photo</button>'
-      + '<div class="options ph-choix" id="ph-choix" hidden></div>'
-      + '<p class="com" id="ph-com"></p>'
-      + '<button class="suite" type="button" id="ph-refaire" hidden>Refaire les photos</button>'
-      + '<div class="vente" id="ph-fin" hidden><svg class="av" viewBox="0 0 100 100" aria-hidden="true"><use href="#av-enzo" xlink:href="#av-enzo"/></svg>'
-      + '<p><small>Le secrétaire</small><span id="ph-fin-t"></span></p></div>'
-      + '<button class="f-btn" type="button" hidden>Au boulot</button>',
-    apres(f) {
-      // ses choix d'avant : le secrétaire n'entre dans le cadre que s'il est sorti des toilettes (« Rideau », le 11) ;
-      // Skouat en gilet s'il garde le sapin (le 9) ; Kiki qui boude (le 3) ; la casquette du 2 ; le nom du tuteur (le 4)
-      const sapin = memo.skouat === 'sapin', libre = memo.duo !== 'rappel';
-      const cq = ['magasin', 'bob', 'lutin', 'chad'].indexOf(memo.casquette) >= 0 ? memo.casquette : 'magasin';
-      const zone = f.querySelector('#ph');
-      zone.insertAdjacentHTML('afterbegin', sceneBadge(sapin, cq));
-      const svg = zone.querySelector('svg');
-      const bouton = f.querySelector('#ph-b'), choix = f.querySelector('#ph-choix'), com = f.querySelector('#ph-com'), indice = f.querySelector('#ph-indice');
-      const refaire = f.querySelector('#ph-refaire'), fin = f.querySelector('#ph-fin'), fb = f.querySelector('.f-btn');
-      const live = svg.querySelector('#ph-live'), dec = svg.querySelector('#ph-dec');
-      const vit = () => zone.isConnected && !feuille.hidden;
-      // où en est la case (pour les essais) : pret, prise, choix, fin, ou occupe
-      let etat = 'occupe';
-      const poser = (e) => { etat = e; zone.dataset.etat = e; };
-      const dire = (t) => { com.textContent = t; if (t && vit()) com.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' }); };
-      const montrer = (n) => svg.querySelectorAll('.etape').forEach((g) => g.classList.toggle('vu', g.dataset.e === String(n)));
-      const flash = () => { const e = f.querySelector('#ph-flash'); e.classList.remove('part'); void e.offsetWidth; e.classList.add('part'); };
-      const intrus = (q) => svg.querySelector('.intrus[data-q="' + q + '"]');
-      const dedans = new Set();
-      let rit = false;
-      const visage = () => { const r = dedans.size > 0; if (r !== rit) { rit = r; live.innerHTML = bustePhoto(r ? 'rit' : ''); } };
-      const entrer = (q) => {
-        const el = intrus(q); if (!el || dedans.has(q)) return;
-        dedans.add(q); el.classList.add('dedans'); el.style.transform = 'translate(0px,0px)';
-        const I = BADGE_INTRUS[q]; joue(I.son, 0.15, q === 'secretaire' ? 1 : undefined); dire(I.entre); visage();
-      };
-      const sortir = (q) => {
-        const el = intrus(q); if (!el || !dedans.has(q)) return;
-        dedans.delete(q); el.classList.remove('dedans'); el.style.transform = 'translate(' + BADGE_INTRUS[q].de[0] + 'px,' + BADGE_INTRUS[q].de[1] + 'px)';
-        visage();
-      };
-      let k = 0, prise = null, minuteurs = [];
-      const plus = (fn, s) => { minuteurs.push(setTimeout(() => { if (vit()) fn(); }, s * 1000)); };
-      const PRISES = BADGE_PRISES(libre);
-      const photos = [];
-      function debut() {
-        k = 0; photos.length = 0; minuteurs.forEach(clearTimeout); minuteurs = [];
-        [...dedans].forEach(sortir); rit = true; visage();
-        montrer(1); dec.classList.remove('part');
-        svg.querySelectorAll('.vignette').forEach((v) => v.classList.remove('prise'));
-        choix.hidden = true; refaire.hidden = true; fin.hidden = true; fb.hidden = true; com.textContent = '';
-        indice.textContent = 'Photo 1 sur 4. Si quelqu’un entre dans le cadre, touche-le' + FIN + ': il sort.';
-        bouton.textContent = 'Prendre la photo'; bouton.hidden = false;
-        joue('gerard', 0.4, 13);
-        poser('pret');
-      }
-      // une prise : le compte à rebours ; ceux qui entrent ; ceux qu'elle sort reviennent (sauf au dernier moment) ; le flash
-      function prendre() {
-        if (etat !== 'pret') return;
-        poser('prise'); bouton.hidden = true;
-        prise = PRISES[k];
-        indice.textContent = 'Photo ' + (k + 1) + ' sur 4.' + (prise.tous ? '' : ' Touche ceux qui entrent dans le cadre.');
-        joue('envoi');
-        prise.entrent.forEach(([q, t]) => plus(() => entrer(q), t));
-        [3, 2, 1].forEach((n, i) => plus(() => { dec.textContent = String(n); dec.classList.remove('part'); void dec.getBoundingClientRect(); dec.classList.add('part'); joue('bip', 0, n === 1 ? 2 : 1); }, 0.6 + i * 1.0));
-        plus(() => joue('charge'), 3.0);
-        // la dernière : Gérard éternue pile au flash (« a… a… » avant)
-        if (prise.tous) plus(() => joue('atchoum'), 2.98);
-        plus(clic, 3.6);
-      }
-      function clic() {
-        poser('occupe');
-        minuteurs.forEach(clearTimeout); minuteurs = [];
-        flash(); joue('flash'); buzz(15);
-        const qui = BADGE_ORDRE.filter((q) => dedans.has(q));
-        photos[k] = { qui, rit: qui.length > 0 };
-        svg.querySelector('#ph-p-' + k).innerHTML = photoBadge(qui, qui.length > 0, sapin, cq);
-        svg.querySelector('.vignette[data-k="' + k + '"]').classList.add('prise');
-        let t;
-        if (!qui.length) { t = 'Parfaite. Pas un sourire.'; joue('gerard', 0.5, 14); }
-        else if (qui.indexOf('gerard') >= 0) t = 'Tout le monde dans la cabine. Et Gérard éternue.';
-        else t = 'Raté' + FIN + ': ' + qui.map((q) => q === 'truffe' ? leTuteur(false) : BADGE_INTRUS[q].nom).join(', ').replace(/, ([^,]*)$/, ' et $1') + ' sur la photo. Et tu souris.';
-        dire(t);
-        k++;
-        setTimeout(() => {
-          if (!vit()) return;
-          if (k < 4) {
-            [...dedans].forEach(sortir);
-            indice.textContent = 'Photo ' + (k + 1) + ' sur 4.' + (k === 3 ? ' La dernière.' : '');
-            bouton.hidden = false; poser('pret');
-            return;
-          }
-          // les quatre photos sortent : elle choisit celle de son badge
-          [...dedans].forEach(sortir); indice.textContent = ''; joue('imprime');
-          setTimeout(() => { if (vit()) proposer(); }, 1500);
-        }, k < 4 ? 1900 : 2600);
-      }
-      // touché : celui qui est dans le cadre en sort (au dernier essai, ils sont trop nombreux). On cherche, sous le doigt,
-      // le plus en avant de ceux qui sont dans le cadre (avec une marge : un doigt n'est pas une souris)
-      const viseur = svg.querySelector('svg');
-      const sousLeDoigt = (cx, cy) => {
-        const m = viseur.getScreenCTM(); if (!m) return null;
-        const pt = viseur.createSVGPoint(); pt.x = cx; pt.y = cy;
-        const p = pt.matrixTransform(m.inverse());
-        return BADGE_ORDRE.slice().reverse().find((x) => {
-          if (!dedans.has(x)) return false;
-          const b = intrus(x).getBBox();
-          return p.x >= b.x - 10 && p.x <= b.x + b.width + 10 && p.y >= b.y - 10 && p.y <= b.y + b.height + 10;
-        }) || null;
-      };
-      zone.addEventListener('pointerdown', (e) => {
-        if (etat !== 'prise' || !prise) return;
-        const q = sousLeDoigt(e.clientX, e.clientY);
-        if (!q) return;
-        if (prise.tous) { dire('Ils sont trop nombreux.'); joue('pff'); return; }
-        sortir(q); joue('fwip'); buzz(8);
-        dire(BADGE_INTRUS[q].sort);
-        plus(() => { if (etat === 'prise') entrer(q); }, prise.retour);
-      });
-      // pour les essais (un clic sans pointeur) : sortir le premier qui est dans le cadre
-      zone.addEventListener('click', (e) => {
-        if (e.pointerType || e.detail || etat !== 'prise' || !prise || prise.tous) return;
-        const q = BADGE_ORDRE.find((x) => dedans.has(x)); if (!q) return;
-        sortir(q); joue('fwip'); dire(BADGE_INTRUS[q].sort); plus(() => { if (etat === 'prise') entrer(q); }, prise.retour);
-      });
-      function proposer() {
-        choix.innerHTML = '<p class="f-dit">Choisis la photo de ton badge.</p>' + photos.map((p, i) => '<button class="opt" type="button" data-i="' + i + '"><svg viewBox="0 0 200 200" aria-hidden="true">'
-          + photoBadge(p.qui, p.rit, sapin, cq) + '</svg>Photo ' + (i + 1) + '</button>').join('');
-        choix.hidden = false; choix.classList.add('appear');
-        choix.querySelectorAll('.opt').forEach((b) => b.addEventListener('click', () => choisir(Number(b.dataset.i))));
-        choix.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
-        poser('choix');
-      }
-      // 2. son badge (gardé : on le reverra), puis celui de Gérard
-      function badge(p, nouveau) {
-        montrer(2);
-        svg.querySelector('#bd-carte').innerHTML = carteBadge(photoBadge(p.qui, p.rit, sapin, cq), 'Clémence', ['Équipe de Noël', 'Salaire' + FIN + ': double'], '#e8453c');
-        svg.querySelector('#bd-carte-g g').innerHTML = carteBadge(photoGerard(), 'Gérard', ['Doyen', 'Contraint et forcé'], '#5b6479');
-        const c = svg.querySelector('#bd-carte'), g = svg.querySelector('#bd-carte-g');
-        c.classList.remove('vu'); g.classList.remove('vu'); void c.getBoundingClientRect(); c.classList.add('vu');
-        if (nouveau) { joue('badge'); dire(p.qui.length ? 'Ton badge. Le comité est dessus. Tu souris. Gérard refuse de regarder.' : 'Ton badge. Pas un sourire. Gérard est fier de toi.'); }
-        else dire('Ton badge, fait le 12.');
-      }
-      async function choisir(i) {
-        if (etat !== 'choix') return;
-        poser('occupe');
-        const p = photos[i];
-        choix.querySelectorAll('.opt').forEach((b) => { b.classList.toggle('choisi', Number(b.dataset.i) === i); b.disabled = true; });
-        memo.badge = { n: i + 1, qui: p.qui.slice(), rit: p.rit }; sauver();
-        joue('toc'); buzz([10, 40, 10]);
-        await wait(600); if (!vit()) return;
-        choix.hidden = true;
-        badge(p, true);
-        await wait(2600); if (!vit()) return;
-        svg.querySelector('#bd-carte-g').classList.add('vu'); joue('atchoum'); joue('gerard', 0.9, 7);
-        dire('Et celui de Gérard. Pris en plein éternuement. Contraint et forcé.');
-        await wait(2600); if (!vit()) return;
-        finir();
-      }
-      function finir() {
-        f.querySelector('#ph-fin-t').textContent = libre ? '«' + FIN + 'Belle photo. Gérard n’est pas d’accord.' + FIN + '»' : '«' + FIN + 'Je l’ai vue. Depuis les toilettes.' + FIN + '»';
-        fin.hidden = false; fin.classList.add('appear'); joue('bulle');
-        refaire.hidden = false;
-        fb.hidden = false; fb.classList.add('appear');
-        setTimeout(() => { if (vit()) fb.scrollIntoView({ block: 'end', behavior: reduce ? 'auto' : 'smooth' }); }, 300);
-        poser('fin');
-      }
-      bouton.addEventListener('click', prendre);
-      refaire.addEventListener('click', () => { joue('clac'); debut(); });
-      // déjà fait : son badge, tout de suite (et « Refaire les photos »)
-      const b0 = memo.badge;
-      if (b0 && Array.isArray(b0.qui)) { badge({ qui: b0.qui.filter((q) => BADGE_INTRUS[q]), rit: !!b0.rit }, false); svg.querySelector('#bd-carte-g').classList.add('vu'); finir(); }
-      else debut();
-    },
-  };
-
   /* casier n°13 : le bar à sieste. Il existe : au fond du magasin. Elle a droit à une sieste, à une condition : que tout
      le monde dorme. Chacun s'endort à sa façon : Gérard, si on lui retire ses lunettes (il s'éteint net, sa lampe aussi) ;
      le tuteur, si on lui gratte le ventre (des cercles) ; Kiki, caressé dans le sens du poil (plus longtemps s'il boude
@@ -8817,7 +8631,7 @@ a.f-btn{text-align:center;text-decoration:none}
     },
   };
 
-  /* casier n°15 : la vitrine de Noël. Un canon à neige souffle hors du casier ; Gérard en tombe, raide comme un mannequin :
+  /* casier n°12 (d’abord prévue le 15, avancée le 11/12 à la place du badge) : la vitrine de Noël. Un canon à neige souffle hors du casier ; Gérard en tombe, raide comme un mannequin :
      il servira de mannequin. Elle habille le comité en faisant glisser les costumes de la malle : Gérard en renne (son
      nez s'allume quand il râle), Skouat en bébé lutin dans un berceau, Kiki en étoile (il grimpe en haut du sapin), le
      tuteur en mouton, le secrétaire en sapin. Puis elle tourne la manivelle de la machine à neige : elle s'emballe, tout
@@ -8969,15 +8783,15 @@ a.f-btn{text-align:center;text-decoration:none}
     if (el) { el.classList.add('fin'); setTimeout(() => el.remove(), 700); }
     setTimeout(() => b.classList.remove('neige-o'), 2900);
   }
-  CASES[15] = {
+  CASES[12] = {
     // la veille, le casier s'agite : de la neige tombe de sous sa porte, une guirlande clignote dessus
-    teaser: { cls: 'neige', son: [['grelots']], dit: 'Demain. Il neige à l’intérieur.', annonce: 'Le casier n°15 fait tinter des grelots.' },
+    teaser: { cls: 'neige', son: [['grelots']], dit: 'Demain. Il neige à l’intérieur.', annonce: 'Le casier n°12 fait tinter des grelots.' },
     // il s'ouvre sur un canon à neige ; Gérard en tombe, raide comme un mannequin
     ouverture: (b) => ouvertureNeige(b),
     icone: '<svg viewBox="0 0 100 90" aria-hidden="true"><path d="M36 16Q50 10 64 16L84 26L92 50L82 54L76 38V80Q50 86 24 80V38L18 54L8 50L16 26Z" fill="#c43a3a"/>'
       + '<path d="M26 44' + Array.from({ length: 12 }, (_, i) => 'l4.2 ' + (i % 2 ? 5 : -5)).join('') + '" stroke="#fffdf8" stroke-width="2.4" fill="none"/>'
       + '<path d="' + etoile5(50, 62, 9, 4) + '" fill="#f2cf3b"/><path d="M42 16Q50 24 58 16" stroke="#8f2828" stroke-width="4" fill="none"/></svg>',
-    html: '<div class="f-sur">Casier n°15 · mardi 15 décembre</div>'
+    html: '<div class="f-sur">Casier n°12 · samedi 12 décembre</div>'
       + '<h2 class="f-titre" id="f-titre">La vitrine de Noël</h2>'
       + '<p class="f-dit">Ce soir, c’est toi qui fais la vitrine. Le comité sert de mannequins. Gérard, surtout.</p>'
       + '<div class="vt" id="vt" data-etat="occupe"></div>'
