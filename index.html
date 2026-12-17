@@ -17512,10 +17512,12 @@ a.f-btn{text-align:center;text-decoration:none}
   // la partie où elle en était (si elle referme la case en route, elle reprend là ; gardée aussi dans le téléphone)
   const SU_CLE = 'payee-double-su';
   let suReprise = 0;
-  // son cadeau, dans la bûche (à changer si le secrétaire y glisse un vrai cadeau)
+  // son cadeau, dans la bûche : l'arlequin à la framboise (Enzo, 17/12 : pas de vrai cadeau). Sa phrase suit le 19, où
+  // « il n'en restait qu'un » : croqué, le secrétaire a refait la queue ; sous cloche « jusqu'au 24 », c'est le même
   const SU_CADEAU = {
     dessin: PD_ARLEQUIN,
-    dit: () => 'Dedans' + FIN + ': un arlequin à la framboise. ' + (memo.arlequin === 'mange' ? 'Il en restait un autre.' : memo.arlequin === 'cloche' ? 'Un deuxième, pour aller avec celui sous cloche.' : 'Thurins, capitale de la framboise.'),
+    dit: () => 'Dedans' + FIN + ': ' + (memo.arlequin === 'cloche' ? 'l’arlequin de la cloche. On est le 24' + FIN + ': tu peux le croquer.'
+      : 'un arlequin à la framboise. ' + (memo.arlequin === 'mange' ? 'Le secrétaire a refait deux heures de queue.' : 'Thurins, capitale de la framboise.')),
   };
   // (le 24) le repaire : l'intérieur du casier n°24 (360 × 420), où Gepeto et Claude les retiennent tous depuis le 23. Le
   // fond : la tôle, la lumière rouge (elle s'éteint avec eux), une lumière chaude (après) ; l'ombre d'une panthère (cachée).
